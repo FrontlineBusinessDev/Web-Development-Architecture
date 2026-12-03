@@ -138,6 +138,19 @@ Each of People and Pay checks every night (People 01:35 Asia/Manila, `fbs-sync:s
 - Fields: exactly the contract fields the app sends for that type (`schedule.v1`, `pay-calendar.v1`, `pay-rates.v1`, `holidays.v1`, `shared-lists.v1`), `status` left out. People leaves out `effective_on` of pay rates (each app dates the same rates its own way); a field one app does not send is not compared.
 - Hash per field: the first 16 hex of HMAC-SHA256(salt) over the JSON of the normalized value: lists sorted, maps by key, booleans `"1"` / `"0"`, null `""`, numbers to at most 4 decimals without trailing zeros, text lower case, trimmed, single spaces (`App\FbsSync\SetupTally::hash`, the same code in both apps).
 - Compare: per area `same`, `differs` with `first` (`Only in FBS People: <key>`, `Only in FBS Pay: <key>` or `<key>: <field>`, in key order), `not_shared` (the hub's `connector-peers` types lack the area; the mixed switch counts as shared with `person`), or `error`. Kept per company and peer (People: `app_fbs_setup_tallies`) for the Shared setup card, which also lists every setup change the other app refused, held or took in part with its `reasons` (A19). Nothing is changed by a tally.
+- A change sent again under a change id the receiver already has is answered with what became of it (A19, 2026-12-04): `held` while it waits for its person, `accepted` or `partial` once taken (Pay: after someone linked the person), else `unchanged`. So the sender may send a `held` change again to learn when it was applied.
+
+## Money tally (People ⇄ Pay, plan B, B20, 2026-12-04)
+
+FBS People asks FBS Pay every night whether the pay items People sent are the same in Pay, without any amount crossing. Same endpoint and token as the tally (scope `connector.person.read`), body `{"type": "money", "salt": "<32 to 64 hex>"}`; Pay answers FBS People only (403 to any other app).
+
+```json
+{"success": true, "message": "", "data": {"records": {"connect-commission:4:2026-11": "<16 hex>", "people-loan:3": "<16 hex>"}, "truncated": false}}
+```
+
+- One entry per item People sent, under People's reference, at most 5000 (`truncated` beyond): Payroll Adjustments with an `external_ref` (a withdrawn one is deleted, so absent; a `{ref}:de-minimis` split counts with its item), People's loans (`people-loan:{id}`), its HMO enrolments on Pay's HMO page (`people-hmo:{id}`).
+- Hash: `SetupTally::hash` (above) of one map. An item priced from time (People sent `days`, or `minutes` = days × 480) is `{"days": "<days, 2 decimals>", "kind": "earning" | "deduction"}`, the days of the item and its de minimis split together; any other Payroll Adjustment is `{"amount": "<amount, 2 decimals>", "kind": …}`, the split's amount added; a loan is `{"amount": "<principal>", "kind": "loan"}`; an HMO enrolment `{"amount": "<monthly deduction>", "kind": "hmo"}`. People hashes what it sent the same way (minutes as `round(minutes / 480, 2)` days).
+- People compares by reference: the same hash, a different one, only in People (not taken or withdrawn in Pay) or only in Pay. Nothing is changed by a tally.
 
 ## Settings › FBS apps (built 2026-11-18: Work, Stock, Connect)
 
