@@ -123,6 +123,21 @@ The type's center (People for `person`) checks every night that the linked apps 
 - One entry per record another app knows (Learn: every staff member under `people_external_id`, else its own id; Pay: employees with an `external_id`; Work, Stock, Connect: their synced accounts), at most 5000.
 - Per field it holds of `first_name`, `middle_name`, `last_name`, `email`, `mobile`, `employee_number`, `department`, `position`, `date_hired`, `status`: the first 16 hex of HMAC-SHA256 of the value with the salt, after lower case, trimming and single spaces; `status` is `active` or `inactive`; null is the empty string. `employment_type` is left out (each app words it its own way).
 - The asker finds each id with its own `PersonType::find`, hashes its own fields the same way, and keeps only the ids and field names that differ, plus how many ids it could not find (People: `app_fbs_tallies`, `sync_status`). It reports the counts to the hub with its sync health (`connector-report` `peers.*.tally`), never the ids' values. Nothing is changed by a tally.
+- People and Pay only (audit B20, 2026-12-03): Pay also answers People `salary` and the government ids and bank account (`tin`, `sss`, `philhealth`, `pagibig`, `bank_account`), hashed after keeping only lower-case letters and digits (`123-456` = `123456`). People keeps Pay's `truncated` and counts the people Pay took (`fbs_pay_taken_at`) that are missing from a whole answer.
+
+## Setup tally (People ⇄ Pay, plan B, B6, 2026-12-03)
+
+Each of People and Pay checks every night (People 01:35 Asia/Manila, `fbs-sync:setup-tally`) that the setup they share is the same in both, without any value crossing. Same endpoint and token as the tally (scope `connector.person.read`), body `{"type": "setup", "salt": "<32 to 64 hex>"}`; 422 for a bad type or salt.
+
+```json
+{"success": true, "message": "", "data": {"areas": {"schedule": {"store 10-7": {"starts_at": "<16 hex>", "rest_days": "<16 hex>"}}, "pay_rates": {"company": {"night": "…", "rates": "…"}}}}}
+```
+
+- Areas: `pay_calendar`, `schedule`, `holiday`, `branch`, `department`, `leave_type`, `pay_rates`, `mixed_compensation`. Active records only.
+- Key: the name for schedule, branch, department and leave type; `Y-m-d|name` for a holiday; `company` for pay calendar, pay rates and the mixed switch (one field `value`). Lower case, trimmed, single spaces. Keys are names, not personal data, so they may show; values never do.
+- Fields: exactly the contract fields the app sends for that type (`schedule.v1`, `pay-calendar.v1`, `pay-rates.v1`, `holidays.v1`, `shared-lists.v1`), `status` left out. People leaves out `effective_on` of pay rates (each app dates the same rates its own way); a field one app does not send is not compared.
+- Hash per field: the first 16 hex of HMAC-SHA256(salt) over the JSON of the normalized value: lists sorted, maps by key, booleans `"1"` / `"0"`, null `""`, numbers to at most 4 decimals without trailing zeros, text lower case, trimmed, single spaces (`App\FbsSync\SetupTally::hash`, the same code in both apps).
+- Compare: per area `same`, `differs` with `first` (`Only in FBS People: <key>`, `Only in FBS Pay: <key>` or `<key>: <field>`, in key order), `not_shared` (the hub's `connector-peers` types lack the area; the mixed switch counts as shared with `person`), or `error`. Kept per company and peer (People: `app_fbs_setup_tallies`) for the Shared setup card, which also lists every setup change the other app refused, held or took in part with its `reasons` (A19). Nothing is changed by a tally.
 
 ## Settings › FBS apps (built 2026-11-18: Work, Stock, Connect)
 
