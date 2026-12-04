@@ -72,6 +72,7 @@ Sentence case everywhere (D10). Button labels carry no trailing arrow except the
 - **Right, left to right:** theme switch (icon) · **Try the demo** (secondary, outline; only when the app has a demo) · **Sign in** (text link) · **Start free** (primary, filled, always last).
 - **Signed in:** Sign in and Start free become one primary **Open FBS {App}**.
 - **Tablet and phone (below 1024 px):** the section links move into a menu button at the far right. The bar keeps the logo, theme switch, **Sign in** and **Start free**; Try the demo moves into the menu (a phone may show it as a strip under the bar). Sign in never hides only inside the menu.
+- **Small phones (360 px and under, or a zoomed-in window; decided 2026-12-04):** the bar keeps every item and tightens instead: smaller gaps and 34 px round buttons, a smaller Start free (32 px buttons under 300 px). The page never scrolls sideways at any width from 280 px.
 - **Menu:** the section links, then Start free (filled, full width), Try the demo, Sign in.
 
 ## Landing buttons
@@ -186,6 +187,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
+- [ ] The landing page at 280, 320, 360, 390, 768, 1024 and 1920 px (scrolled through, so every reveal has played): no sideways scroll, nothing outside the screen, and the bar keeps the logo, theme, Sign in, Start free and the menu button below 1024 px.
 - [ ] The sidebar and drawer at 280, 375 and 667 x 375 px and a 1280 x 320 window: every menu item and the plan card can be reached by scrolling, nothing is cut sideways, the close button shows and the backdrop can be tapped; folded, every icon fits in 72 px.
 - [ ] Drag the window from 1920 px down to 280 px (and zoom 50% to 400%), with the Lumi panel shut and open: no button or crumb overlaps another or leaves the bar, the page title always shows (on its own row below 640 px), and the earlier crumbs and labels fold as in [Header](#header-inside-the-app).
 - [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
@@ -206,6 +208,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Launcher: the sidebar logo's hover panel and chevron are gone; the header's FBS apps grid is the only one, on a phone too (2026-12-04).
 - [x] Header responsive by its own width: breadcrumbs on a second row below 40 rem, labels from 64 rem, search box from 80 rem, nothing overlaps from 280 to 1920 px (2026-12-04).
 - [x] Sidebar on short and narrow screens: one scrolling column under 640 px tall, the drawer at most the screen less 48 px wide (2026-12-04).
+- [x] Landing bar fits small phones (360 px and under tightens, never hides Sign in); no sideways scroll from 280 px (2026-12-04).
 - [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
 
 ### FBS Pay
