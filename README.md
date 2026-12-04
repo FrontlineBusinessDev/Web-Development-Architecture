@@ -23,6 +23,7 @@ This repo is the source of truth. Every project's `CLAUDE.md` links here. When a
 | How do pages fetch data, show forms, toasts and skeletons? | [structure/frontend-patterns.md](structure/frontend-patterns.md) |
 | Which colours, fonts and tokens? | [structure/design-system.md](structure/design-system.md) |
 | What do the landing header, sign-in and sign-up pages, header, sidebar, avatar menu, sign-out and theme switch look like in every app? | [structure/app-shell.md](structure/app-shell.md) |
+| What does Lumi look like, inside the app and on the landing and sign-in pages? | [structure/lumi.md](structure/lumi.md) |
 | How do tenants, roles and sign-in work? | [structure/tenancy-and-auth.md](structure/tenancy-and-auth.md) |
 | What runs on the server? | [deployment/architecture.md](deployment/architecture.md) |
 | What goes in the Docker image? | [deployment/docker-image.md](deployment/docker-image.md) |

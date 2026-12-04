@@ -7,7 +7,7 @@ How an FBS app adds agentic AI: an assistant called **Lumi** (every FBS app; own
   - FBS Learn: `docs/ai-agent-codemap.md`, specs `docs/superpowers/specs/2026-10-06-ai-agent-design.md` and `2026-10-22-platform-ai-control-design.md`, `app/Ai/*`, `app/Jobs/RunAgentTurn.php`, `config/ai.php`, `tests/Support/FakeClaude.php`, `tests/AiEval`.
   - FBS People: `docs/subscription/REQUIREMENTS.md` §13, `tasks/plan-ai-*.md`, `app/Ai/*` (`Claude`, `Runner`, `Agents`, `Tools`, `Actions`, `Credits`, `Switches`, `Redact`), `app/Http/Controllers/McpController.php`, `tests/Evals`.
   - Rules 7, 12, 14, 18, 20, 24, 31, 32, 33, 34, 47, 60 and 63 in [../rules/system-rules.md](../rules/system-rules.md).
-- **Last updated:** 2026-11-18 (planned shared MCP tools and proposal rules, §5.1). Before: 2026-11-17 (the assistant is called Lumi; Work: Anthropic only, proposals)
+- **Last updated:** 2026-12-04 (the look of Lumi moves to structure/lumi.md, rule 81). Before: 2026-11-18 (planned shared MCP tools and proposal rules, §5.1). Before: 2026-11-17 (the assistant is called Lumi; Work: Anthropic only, proposals)
 
 The MCP side (an outside AI client calling the app through the FBS Suites gateway) is in [fbs-suites-hub.md, section 11](fbs-suites-hub.md#11-ai-keys-for-the-mcp-gateway). Both sides use the same tool classes (section 5).
 
@@ -243,7 +243,7 @@ Optional: `app_ai_memories` (per-person notes), `app_ai_facts` (tenant facts an 
 
 ## 12. Frontend
 
-- **Lumi** is in the shell on every page where the app has it (D10): a sheet or drawer opened from the top bar, state in the URL (`?ask=…`, rule 34), lazy-loaded.
+- **Lumi** is in the shell on every page where the app has it (D10): the panel opened from the header's Ask Lumi pill, state in the URL (`?ask=…`, rule 34), lazy-loaded. Its look (character, button, panel, bubbles, cards, composer, and the signed-out Lumi on landing and auth pages) is [../structure/lumi.md](../structure/lumi.md) (rule 81).
 - It polls the reply with the app's data client (rule 38), shows a skeleton while loading (rule 3) and the running tool's friendly label ("Looking up overdue invoices…").
 - Cards: proposal (Confirm / Reject, with the summary and diff from the server), chart, table with Excel export, page link.
 - Starter questions per role, a credits indicator, and "why is this off" when a switch blocks it.

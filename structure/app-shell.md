@@ -33,7 +33,8 @@ The shell is one set of shared components, not five copies of a description. Cop
 | `AppShell` | Header, sidebar frame, phone drawer, collapse |
 | `AccountMenu` | Avatar menu, Switch FBS app, kept accounts, Sign out |
 | `ThemeSwitch` | Light / Dark / System, one stored choice |
-| Shared parts | FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)), bell, search (`Ctrl K`), Lumi button, breadcrumbs |
+| Shared parts | FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)), bell, search (`Ctrl K`), breadcrumbs |
+| Lumi | The Ask Lumi pill, panel and the signed-out Lumi bubble on landing and auth pages: [lumi.md](lumi.md) (rule 81) |
 
 An app passes in only:
 
@@ -106,6 +107,7 @@ Sign-up has one name, one look and one place in every button group on the landin
     9. "New to FBS {App}? **Create an account**" (when the app has public sign-up)
 - **Footer:** © year, Privacy, Terms.
 - The two-step code page, forgot password and reset password use the same layout, heading style and button.
+- The signed-out **Lumi** bubble sits at the bottom right of every auth page and the landing page ([lumi.md](lumi.md#signed-out-lumi-landing-and-auth-pages)).
 
 ## Sign up
 
@@ -125,7 +127,7 @@ Sign-up has one name, one look and one place in every button group on the landin
     3. **Search** with `Ctrl K` (240–320 px; an icon below 1024 px)
     4. *spacer*
     5. **App slot**: the app's own items (school year, trial or plan pill, timer). Empty in most apps.
-    6. **Lumi** (where the app has AI, D10)
+    6. **Ask Lumi** pill (where the app has AI; `Ctrl J`; [lumi.md](lumi.md))
     7. **Help** (?) and the page tour
     8. **Theme switch** (icon)
     9. **Bell**

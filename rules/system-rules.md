@@ -100,6 +100,7 @@ Search for `## Rule N.` to jump to a rule.
 78. A person's login lives on the person
 79. Connected assistants and FBS Suites are FBS staff's only
 80. One app shell: only the menu and the page differ
+81. Lumi looks and works the same in every app, signed in or out
 
 Design profile: D1 Shell, D2 Grid and cards, D3 Type, D4 Color, D5 Controls, D6 Lists and tables, D7 Stats and charts, D8 Steppers, inboxes, dialogs, D9 Pickers, loading and empty states, D10 Copy, AI and tours, D11 Dark mode and phone, D12 Each app's product profile.
 
@@ -2034,6 +2035,22 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 
 ---
 
+## Rule 81. Lumi looks and works the same in every app, signed in or out
+
+- **Rule:** Every FBS app's assistant is Lumi, drawn and laid out the same way: the Ask Lumi pill and panel inside the app, and the Lumi bubble and window on the landing page and every auth page (sign in, sign up, forgot and reset password, two-step). Only the app's colour, Lumi's prop and the app's own words differ. The standard is [../structure/lumi.md](../structure/lumi.md); FBS Learn and FBS Pay are the reference.
+- **Why:** Decided 2026-12-04 after an audit: Lumi was a graduation-cap ball in Learn, a money-bag picture in Pay, glasses and a tie in People, a headset in Connect, and "AI Assistant" with sparkles in Work; the signed-out chat was "Support" in one app, "Ask about FBS Connect" in another and missing from most sign-in pages.
+- **Do:**
+    - Draw Lumi with the shared animated character (moods still, blink, idle, think) in the app's accent, with the app's one prop.
+    - Open it from the outlined Ask Lumi pill or `Ctrl J`; use the shared panel, header, bubbles, cards and composer line.
+    - Put the signed-out Lumi on the landing page and every auth page, with that page's question set.
+- **Don't:**
+    - Name an assistant anything but Lumi ("AI Assistant", "Ask AI", "Support", "Chat with us").
+    - Draw it as a picture file, robot, sparkles or a generic icon, or give one app its own panel or chat layout.
+- **Reference:** FBS Learn `components/agent/LumiMascot.tsx`, `AgentPanel.tsx`, `components/auth/SupportChat.tsx`; FBS Pay `ops/features/lumi/components/LumiHeader.tsx` (header and Make wider). Each app's change list is in lumi.md.
+- **Check:** lumi.md's Check list, with the apps side by side, signed in and out, in light, dark and at 390 px.
+
+---
+
 ## Design profile
 
 D1–D11 are the shared design system of every FBS app: layout, sizes, controls and behaviour, taken from FBS People UI 3.0 (approved by the owner on Nov 6, 2026). They hold no brand values. Colour token names, the light and dark values each app sets, and the kit components that draw them are in [../structure/design-system.md](../structure/design-system.md). D12 is each app's own product profile and lives in that app's repo.
@@ -2111,7 +2128,7 @@ The shell's exact parts, sizes, order and words are in [../structure/app-shell.m
 
 - **Words:** plain words in sentence case, and "they" for people in sample text. Dates carry a computed weekday ("Fri, Oct 30").
 - **Money:** pesos with two decimals on payslips, invoices and receipts; "k" only in charts and stats.
-- **Lumi,** where the app has AI, is on every page. Anything it would change shows as an approval card ("Nothing is filed until you approve", rule 20). The assistant is called **Lumi** and nothing else: no "Ask AI", "Agent" or "AI" in its name, in every FBS app, and a console's staff assistant is Lumi too (owner, Nov 17, 2026). Lumi is a character (the Lumi People design: glasses, necktie, idle tricks while its sheet is open), drawn in code, never a robot icon.
+- **Lumi,** where the app has AI, is on every page, and the signed-out Lumi is on every landing and auth page (rule 81). Anything it would change shows as an approval card ("Nothing is filed until you approve", rule 20). The assistant is called **Lumi** and nothing else: no "Ask AI", "Agent" or "AI" in its name, in every FBS app, and a console's staff assistant is Lumi too (owner, Nov 17, 2026). Lumi is one character drawn in code (FBS Learn's animated ball with the FBS stripes, in the app's colour with one prop of its own), never a picture file, robot, sparkles or headset. Its button, panel, conversation and signed-out window are in [../structure/lumi.md](../structure/lumi.md) (reference: FBS Learn and FBS Pay).
 - **Page tours:** every page has a tour, and the tour catalog is tabbed.
 
 ### D11. Dark mode and phone
@@ -2179,3 +2196,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-11-24:** Rule 77 added (owner): every list is paged on the server, searchable and filterable. Rule 78 added (owner): a person's login is given and deleted on their own record, never on the Users page.
 - **2026-11-26:** Rule 79 added (owner): Connected assistants, personal MCP tokens, gateway keys and the FBS Suites console are FBS staff's only; staff manage every org centrally (FBS Suites Platform › Orgs › Manage), and clients keep FBS ID sign-in.
 - **2026-12-04:** Rule 80 added: one app shell for every FBS app; only the sidebar menu items and the page content differ (with each app's colour and logo). Standard and per-app change list in [../structure/app-shell.md](../structure/app-shell.md). D1 updated to match: sign-out and the signed-in person move from the sidebar footer to the avatar menu at the end of the top bar.
+- **2026-12-04:** Rule 81 added: Lumi has one look in every app, signed in (Ask Lumi pill, panel, chat) and out (a Lumi bubble on every landing and auth page), with FBS Learn and FBS Pay as the reference instead of People's glasses-and-tie design; D10 updated. Standard in [../structure/lumi.md](../structure/lumi.md).

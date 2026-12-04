@@ -1,0 +1,131 @@
+# Lumi: one look in every app
+
+How Lumi, the FBS assistant, looks and behaves wherever it appears: the header button and panel inside the app, and the chat bubble on the landing, sign-in, sign-up, forgot and reset password and two-step pages. What Lumi can *do* (tools, proposals, credits, safety) is in [../integrations/in-app-ai-agent.md](../integrations/in-app-ai-agent.md); this file is what it looks like and how a conversation reads (system rule 81).
+
+- **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every FBS app with an assistant.
+- **Reference:** **FBS Learn** (the character, the chat and the signed-out window) and **FBS Pay** (the panel header and the Make wider toggle). Not FBS People's glasses-and-tie Lumi any more.
+- **Sources:** an audit of the five apps' code on 2026-12-04; Learn `resources/js/components/agent/*` (`LumiMascot`, `AgentLauncher`, `AgentPanel`, `ComposerExtras`), `components/auth/SupportChat.tsx`; Pay `resources/js/ops/features/lumi/*`, `landing/LumiGuide.tsx`; design profile D10 in [../rules/system-rules.md](../rules/system-rules.md); [app-shell.md](app-shell.md).
+- **Last updated:** 2026-12-04
+
+## Decisions (2026-12-04)
+
+| # | Topic | Decision |
+|---|---|---|
+| L1 | Character | One Lumi, drawn the same way in every app (Learn's animated ball), in the app's own colour with one prop that belongs to the app. |
+| L2 | In-app chat | Learn's running chat and cards, with Pay's panel header (name and a line saying what Lumi can see) and Pay's Make wider toggle. |
+| L3 | Header button | An outlined **Ask Lumi** pill; `Ctrl J` opens and closes it (`Ctrl K` stays search). |
+| L4 | Signed-out Lumi | Learn's chat window (today labelled "Support"), named **Lumi**, on every landing and auth page of every app. |
+| L5 | Where | Lumi is on every landing page, every auth page and inside every app that has AI. Nowhere is an assistant called anything but Lumi, or drawn as a robot, sparkles or a generic icon (D10). |
+
+## Character
+
+- **One drawing:** an animated SVG (Learn `components/agent/LumiMascot.tsx`, 120 × 120 viewBox): a round ball in the app's accent gradient, two dark oval eyes, and the two curved FBS stripes cut out of the face. A thin `--color-neutral-0` outline keeps it clear on light and dark.
+- **One prop per app,** small, on or beside the head, recorded in the app's D12:
+
+| App | Colour | Prop |
+|---|---|---|
+| FBS Learn | orange (or the school's accent) | graduation cap with a swinging tassel |
+| FBS Pay | green | peso coins (they fly out while Lumi thinks) |
+| FBS People | crimson | to be chosen (replaces the glasses and tie) |
+| FBS Work | magenta | to be chosen |
+| FBS Connect | blue | to be chosen (replaces the headset) |
+
+- **Moods:** `still`, `blink` (every 2.5–5 s), `idle` (blinks plus a trick every 3–5 s: the prop moves, Lumi looks around, hops), `think` (looks up, bobs; the prop's thinking move). Every mood stops under reduced motion.
+- **Sizes:** 20 px (header button), 32 px (panel header, thinking), 36 px (signed-out bubble), 80 px (empty state).
+- **Never:** a PNG or JPG Lumi, a robot, sparkles, a headset or glasses and tie, or any other assistant icon.
+
+## Header button (inside the app)
+
+- **Place:** in the header after the app slot ([app-shell.md](app-shell.md#header-inside-the-app)), only when the person can use Lumi.
+- **Look:** an outlined pill, 36 px tall, rounded-full: the 20 px Lumi (`still`) and **Ask Lumi** (12.5–13 px semibold). Icon only when the header is narrower than 44 rem.
+- **Open:** Lumi switches to `blink`, the pill takes the accent's soft background and border and a soft glow.
+- **Keyboard:** `Ctrl J` (`⌘ J` on a Mac) opens and closes the panel. Tooltip "Ask Lumi (Ctrl J)".
+- No floating bubble inside the app.
+
+## Panel (inside the app)
+
+- **Side and size:** a right-hand panel, 400 px wide. **Make wider** widens it to `min(44rem, 40vw)` from 1024 px; the choice is remembered.
+- **Docking:** from 1440 px it sits beside the page and the page narrows (width eases over 0.25 s), with no backdrop. Below 1440 px it slides over the page with a `black/20` backdrop that closes it. Below 1024 px it is full screen. `Esc` closes it.
+- **State in the URL:** `?ask=…` (rule 34); the panel is lazy-loaded.
+- **Header (56 px, the same height as the app header):**
+    1. Lumi (32 px, `blink`, a small accent dot)
+    2. **Lumi**, and under it one line saying what Lumi can see, in the app's words: "Sees what you can see in {school}" / "FBS Pay help. I can't see your data."
+    3. Icon buttons, in this order, each with a tooltip, those the app has: What I remember · Saved reports · Chat history · New chat · Make wider / Make narrower · Open full screen · Close
+- **Full screen:** where the app has it, `/assistant` shows the same conversation in the page area.
+
+## Conversation
+
+- **Empty state:** Lumi at 80 px (`idle`), then the greeting and one line: "What's on your mind, {first name}?" / "Happy to dig into whatever is next." (each app may set its own two lines; the format stays), then the starter questions as stacked, full-width rows (3–5, by role).
+- **Your message:** right-aligned bubble, the accent colour with white text, `rounded-2xl` with the bottom-right corner small, at most 85% wide, 14 px text.
+- **Lumi's answer:** left-aligned bubble on the `sub` surface with ink text, bottom-left corner small, at most 85% wide. Markdown subset: bold, lists, links, tables (rule 65). Never the same colour as your bubble.
+- **Thinking:** Lumi at 32 px (`think`) beside a bubble with three bouncing dots, then the running step's friendly label ("Checking attendance…", "Step 2 · Reading invoices…"), or a short line in the app's voice while nothing is named.
+- **Under each answer:** follow-up chips (rounded-full, outlined) · sources · thumbs up / down (down asks "What was wrong? (optional)") · Copy · Answer again.
+- **Cards** (same look in every app): **Action** (white card, 288 px, "Needs your OK" pill; **Confirm** filled, **Cancel** outlined in the danger tone; "Done" / "Cancelled" / "Expired" / "Failed" afterwards), plan (**Confirm all (N)**), report (PDF, Print, Excel, CSV), chart (with "Show data", rule 9), stat tiles, **Open in page** link, and **From the guide** article rows for help answers.
+- **Errors:** a danger-tinted bubble saying what happened and what still works ("Lumi could not be reached. The guide still works.").
+- No timestamps in the thread; the history list has the dates.
+
+## Composer
+
+- An auto-growing textarea, at most 6 lines (144 px), with the send button (square, accent, `Send` icon) on its right.
+- **Placeholder:** "Ask Lumi…", plus " / for commands, @ to name someone" where the app has them.
+- Paperclip (files up to 5 MB, drag and drop, paste) and microphone where the app supports them; up-arrow recalls the last question.
+- **One line under it, always:** "AI can make mistakes. Double-check replies." plus the app's privacy sentence ("Your school can review these chats." / "Lumi can't see your data: don't type names, salaries or IDs."). When credits run low it starts with "{N} AI credits left · ".
+- In a demo: "Demo mode · simulated answers, nothing is sent to the AI." (rule 14).
+
+## Signed-out Lumi (landing and auth pages)
+
+Learn's `SupportChat`, renamed Lumi, in every app.
+
+- **Where:** the landing page and every auth page: sign in, sign up, forgot password, reset password, two-step, account activation or invitation, verify email. Not inside the app (the header button is there).
+- **Bubble:** fixed bottom right (16 px from the edges, 24 px from 640 px), 48 px circle in the accent with a popover shadow, Lumi at 36 px inside. It springs in after 0.4 s, grows to 1.08 on hover, turns into an × while open, and shows a green dot until first opened. Tooltip and `aria-label` "Ask Lumi". It sits above the Back to top button (rule 42), never over it.
+- **Window:** 340 × 460 px, anchored above the bubble, no backdrop; full width minus 16 px on a phone. `Esc` closes it.
+- **Header:** the accent colour, Lumi, **Lumi**, and a subtitle naming the page's topic: landing "Questions about FBS {App}", sign in "Sign-in help", sign up "Sign-up help", forgot and reset "Password help", two-step "Two-step help".
+- **First message:** "Hi! 👋 I'm Lumi. How can I help you with FBS {App}? Pick a question or type your own." (a tenant's own sign-in page names the tenant).
+- **Chips:** rounded-full with an accent border; the page's question set (landing: plans, prices, the free plan, the demo, data safety; sign in: forgot password, no code, locked out, which account; sign up: what it costs, how long it takes, what is needed).
+- **Input:** a pill, placeholder "Type your question…", at most 500 characters, Enter sends.
+- **Answers:** from the page's question list, matched in the browser, with follow-up chips. No sign-in, no personal data asked. An app that already sends landing questions to its AI (Work) keeps that behind this same window, rate-limited.
+
+## Check
+
+- [ ] Open each app's landing page, sign in, sign up and forgot password: the same Lumi bubble, window, header, first message and input.
+- [ ] Inside each app: the same Ask Lumi pill, `Ctrl J`, panel width and docking, header, bubbles, cards and composer line; only the colour, the prop and the app's words differ.
+- [ ] `grep -rniE "ai assistant|ask ai|chat with us|sparkles|support chat" resources/js` finds no assistant that a person sees.
+
+## What each app changes
+
+### FBS Learn (reference)
+
+- [ ] Header button: label **Ask Lumi** (today "Lumi"), `Ctrl J`.
+- [ ] Panel: header 64 → 56 px with the subtitle line; Make wider toggle; Lumi's bubble on the `sub` surface with markdown (today the same orange as yours, plain text).
+- [ ] Signed-out: `SupportChat` header and tooltip say **Lumi** / "Ask Lumi" (today "Support" / "Help & support"); a subtitle per page.
+
+### FBS Pay
+
+- [ ] Character: the PNG money bag becomes the SVG Lumi in green with the peso coins; the coin animation moves into the `think` mood.
+- [ ] Header button: the filled "Ask Lumi" button becomes the outlined pill; `Ctrl K` → `Ctrl J`.
+- [ ] Panel: Learn's chat layout (thread, bubbles, textarea composer, Copy, Answer again) in place of the one question / one answer view; guide answers show as **From the guide** rows inside Lumi's bubble; the header and Make wider stay.
+- [ ] Signed-out: `LumiGuide` becomes the shared window (48 px bubble, 340 × 460), and it is added to the sign-in, forgot and reset password pages.
+
+### FBS People
+
+- [ ] Character: the glasses-and-tie avatar becomes the shared Lumi in crimson with People's prop.
+- [ ] Header button and panel: the 440 px sheet becomes the standard panel and header.
+- [ ] Signed-out: `LumiChat` becomes the shared window, keeping its per-page question sets (they match the standard).
+
+### FBS Work
+
+- [ ] Name and character: "AI Assistant", "Ask FBS Work", "Chat with us" and the Sparkles icon become **Lumi** with the shared character in magenta.
+- [ ] Header button: the sparkles icon button becomes the Ask Lumi pill.
+- [ ] Panel: the 448 px slide-over with "Online" becomes the standard panel and header.
+- [ ] Signed-out: the landing chat becomes the shared window (its AI answers stay behind it), and it is added to every auth page.
+
+### FBS Connect
+
+- [ ] Character: the headset Lumi becomes the shared Lumi in blue with Connect's prop.
+- [ ] Panel: the generic drawer titled "Ask Lumi" becomes the standard panel and header.
+- [ ] Signed-out: `QuickAnswers` ("Ask about FBS Connect") becomes the shared window, and it is added to every auth page.
+
+## Open questions
+
+- **The props for People, Work and Connect**, and whether People's glasses and tie become its prop.
+- **Where the shared Lumi parts live,** with the shell components ([app-shell.md](app-shell.md#open-questions)).
