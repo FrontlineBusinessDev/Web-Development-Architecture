@@ -92,13 +92,16 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 - [ ] Inside each app: the same Ask Lumi pill, `Ctrl J`, panel width and docking, header, bubbles, cards and composer line; only the colour, the prop and the app's words differ.
 - [ ] Open What I remember, Saved reports and Chat history with the panel docked (1440 px and up), sliding over the page and on a 390 px phone: each menu shows whole, inside the panel, nothing cut off on the left.
 - [ ] `grep -rniE "ai assistant|ask ai|chat with us|sparkles|support chat" resources/js` finds no assistant that a person sees.
+- [ ] With the panel at 400 px, the empty composer is one line high: its placeholder never wraps.
 
 ## What each app changes
 
 ### FBS Learn (reference)
 
-- [ ] Header button: label **Ask Lumi** (today "Lumi"), `Ctrl J`.
-- [ ] Panel: header 64 → 56 px with the subtitle line; Make wider toggle; Lumi's bubble on the `sub` surface with markdown (today the same orange as yours, plain text).
+- [x] Header button: label **Ask Lumi**, `Ctrl J` (`AgentLauncher.tsx`).
+- [x] Panel: 56 px header; Make wider toggle (`usePanelWidth`, remembered) (2026-12-04).
+- [x] Composer: the placeholder "Ask Lumi… / commands, @ people" fits on one line in the 400 px panel (2026-12-04).
+- [ ] Panel: the header's subtitle line; Lumi's bubble on the `sub` surface with markdown (today the same orange as yours, plain text).
 - [ ] Signed-out: `SupportChat` header and tooltip say **Lumi** / "Ask Lumi" (today "Support" / "Help & support"); a subtitle per page.
 
 ### FBS Pay
