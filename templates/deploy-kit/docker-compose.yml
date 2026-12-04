@@ -71,7 +71,8 @@ services:
         # Ready = /up answers 200: database + Redis, and no drain flag.
         healthcheck:
             test: ['CMD', 'curl', '-fsS', '-o', '/dev/null', 'http://127.0.0.1:8000/up']
-            interval: 5s
+            interval: 30s
+            start_interval: 2s
             timeout: 3s
             start_period: 60s
             retries: 3
@@ -111,6 +112,7 @@ services:
         <<: *app
         # Every schedule in routes/console.php uses onOneServer() and withoutOverlapping().
         command: ['php', 'artisan', 'schedule:work']
+        init: true # reaps the child processes schedule:work starts (else they stay as zombies)
         deploy:
             resources:
                 limits: { cpus: '${SCHEDULER_CPUS:-0.05}', memory: '${SCHEDULER_MEMORY:-192M}' }
@@ -152,7 +154,9 @@ services:
             - redis-data:/data
         healthcheck:
             test: ['CMD-SHELL', 'redis-cli -a "$${REDIS_PASSWORD}" --no-auth-warning ping | grep PONG']
-            interval: 5s
+            interval: 30s
+            start_period: 15s
+            start_interval: 2s
             timeout: 3s
             retries: 10
         deploy:

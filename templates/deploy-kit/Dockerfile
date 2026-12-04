@@ -138,7 +138,7 @@ USER app
 EXPOSE 8000
 
 # Ready = /up answers 200: database + Redis reachable and no drain flag (deployment/architecture.md).
-HEALTHCHECK --interval=5s --timeout=3s --start-period=30s --retries=3 \
+HEALTHCHECK --start-interval=2s --interval=30s --timeout=3s --start-period=30s --retries=3 \
     CMD curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/up" || exit 1
 
 CMD ["bash", "scripts/deploy.sh"]
