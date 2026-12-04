@@ -1,0 +1,213 @@
+# App shell
+
+The frame every FBS app shares: the landing header's buttons, the sign-in and sign-up pages, and, inside the app, the header, the sidebar frame, the account menu, sign-out and the theme switch. **Only two things differ from app to app: the sidebar's menu items and the page content on the right, below the header** (system rule 80).
+
+- **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every other FBS app and every new project.
+- **Sources:** an audit of the five apps' code on 2026-12-04 (landing headers, auth pages, top bars, sidebars, account menus, theme toggles); the decisions of 2026-12-04 below; design profile D1, D5, D10 and D11 in [../rules/system-rules.md](../rules/system-rules.md); [design-system.md](design-system.md); [tenancy-and-auth.md](tenancy-and-auth.md) (account chooser); [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
+- **Last updated:** 2026-12-04
+
+## Decisions (2026-12-04)
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | What differs | Only the sidebar menu items and the page content. Everything in this file is the same in every app. |
+| 2 | Brand | Each app keeps its own accent colour and logo through the shared tokens ([design-system.md](design-system.md)). Layout, sizes, words and behaviour are identical. |
+| 3 | App-specific header items | One fixed **app slot** in the header, in the same place in every app (school year, trial pill, timer). Nothing else in the header is app-specific. |
+| 4 | Learn's sidebar | The one exception: FBS Learn's sidebar is filled with the school's colour (white text). Its layout still follows this file. |
+| 5 | Words | **Sign in / Sign out**, never "Log in / Log out". |
+| 6 | Sign-out | Last item of the avatar menu, top right of the header. Never in the sidebar. |
+| 7 | Tenant switcher | A context card under the sidebar logo (company, branch, school, workspace). |
+| 8 | Header left | Breadcrumbs (the last crumb only on a phone). |
+
+These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
+
+## Build it once
+
+The shell is one set of shared components, not five copies of a description. Copies drift: that is how the five apps came to differ.
+
+| Component | Covers |
+|---|---|
+| `LandingHeader` | The landing page's header and auth buttons |
+| `AuthLayout` | Sign in, sign up, forgot and reset password, the two-step code page, kept accounts |
+| `AppShell` | Header, sidebar frame, phone drawer, collapse |
+| `AccountMenu` | Avatar menu, Switch FBS app, kept accounts, Sign out |
+| `ThemeSwitch` | Light / Dark / System, one stored choice |
+| Shared parts | FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)), bell, search (`Ctrl K`), Lumi button, breadcrumbs |
+
+An app passes in only:
+
+- `nav`: its menu (groups, items, icons, count badges, the permission each item needs, rule 30);
+- its pages;
+- `app`: name, logo pair, the addresses the shell needs (sign-out, profile, settings, search endpoint);
+- `appSlot`: what goes in the header's app slot, if anything;
+- `context`: the tenant switcher's current value and choices.
+
+Where the components live (one package for both UI kits, or one copy per kit kept in this repo's `templates/`) is decided in the build plan, under rule 35. Until then, a change to the shell is made here first and in every app in the same piece of work (rule 66).
+
+## Words
+
+| Use | Never |
+|---|---|
+| Sign in, Sign out, Sign out of all accounts | Log in, Log out, Login, Logout, Sign In, Log Out |
+| Start free (landing CTA) | Get started, Register now, Start your free trial |
+| Create account (the last sign-up button) | Register, Sign up (as a button) |
+| Try the demo | Live demo, Try the live demo, Demo |
+| Continue with Google, Continue with Microsoft (sign-in and sign-up) | Sign in with Google, Sign up with Google |
+| Keep me signed in | Remember me, Keep me logged in, Keep me signed in on this device |
+| Forgot password? | Forgot your password? |
+| Welcome back (sign-in heading) | Good morning, welcome back!; Good to see you again |
+| New to FBS {App}? Create an account | New here?, New store? |
+| Already have an account? Sign in | Back to log in |
+| Light, Dark, System | Follow device, Dark mode / Light mode |
+
+Sentence case everywhere (D10). Button labels carry no trailing arrow except the landing's Start free.
+
+## Landing header
+
+- **Bar:** fixed at the top, 64 px; clear over the hero, then the surface colour with blur and a bottom border once the page scrolls.
+- **Left:** logo and app name, then the section links (desktop).
+- **Right, left to right:** theme switch (icon) · **Try the demo** (secondary, outline; only when the app has a demo) · **Sign in** (text link) · **Start free** (primary, filled, always last).
+- **Signed in:** Sign in and Start free become one primary **Open FBS {App}**.
+- **Tablet and phone (below 1024 px):** the section links move into a menu button at the far right. The bar keeps the logo, theme switch, **Sign in** and **Start free**; Try the demo moves into the menu (a phone may show it as a strip under the bar). Sign in never hides only inside the menu.
+- **Menu:** the section links, then Start free (filled, full width), Try the demo, Sign in.
+- **Hero:** the primary CTA first and filled (Start free, or the app's install button), the secondary outlined. Same words as the header.
+
+## Sign in
+
+- **Layout:** split from 1024 px: a brand panel on the left (the app's colour, logo at the top left) and the form on the right, in a centred column at most 440 px wide. Below 1024 px a short brand bar with the logo, then the form.
+- **Corners of the form side:** "← Back to home" at the top left, the theme switch (icon) at the top right.
+- **Form, top to bottom:**
+    1. **Welcome back**, then one line: "Sign in to FBS {App}." (or the tenant's name on a tenant's own sign-in page)
+    2. Kept accounts ("Continue as …") when there are any, with **Sign out of all accounts** under them ([tenancy-and-auth.md](tenancy-and-auth.md))
+    3. Email address
+    4. Password (show / hide eye, Caps Lock note)
+    5. One row: **Keep me signed in** (left), **Forgot password?** (right)
+    6. **Sign in**: primary, full width
+    7. A divider with "or"
+    8. **Continue with Google**, **Continue with Microsoft** (outline, full width, through FBS ID)
+    9. "New to FBS {App}? **Create an account**" (when the app has public sign-up)
+- **Footer:** © year, Privacy, Terms.
+- The two-step code page, forgot password and reset password use the same layout, heading style and button.
+
+## Sign up
+
+- **Address:** `/signup` (an old `/register` redirects to it). Its own page, never a section of the landing page.
+- **Layout:** the sign-in layout; the left panel may show a live preview of what is being created.
+- **Top of the form:** "Step N of M" with a segmented bar when there is more than one step; **Already have an account? Sign in** at the top right, on **every** step.
+- **First step:** heading **Create your account**, one line naming the tenant ("Set up your school in minutes"), then **Continue with Google** above an "or" divider, then the fields.
+- **Buttons:** **Back** (secondary, left) from step 2 on; the primary on the right says what happens next (**Continue**, **Send code**, **Continue to payment**), and the last one says **Create account**.
+- Terms checkbox on the step that creates the account. The steps' fields are the app's content.
+
+## Header (inside the app)
+
+- **Bar:** 56 px (52 px on a phone), stays on screen while the page scrolls, the surface colour with blur and a 1 px bottom border, no shadow.
+- **Left to right:**
+    1. Menu button (opens the drawer; below 1024 px only)
+    2. **Breadcrumbs** (`Staff › Faculty › Juan Dela Cruz`; only the last crumb on a phone)
+    3. **Search** with `Ctrl K` (240–320 px; an icon below 1024 px)
+    4. *spacer*
+    5. **App slot**: the app's own items (school year, trial or plan pill, timer). Empty in most apps.
+    6. **Lumi** (where the app has AI, D10)
+    7. **Help** (?) and the page tour
+    8. **Theme switch** (icon)
+    9. **Bell**
+    10. **FBS apps grid**
+    11. **Avatar** with name and role (name and role from 1024 px), always last
+- Every icon button: 36 px square, the same border and radius, a tooltip, `aria-label`.
+- On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell and the avatar; search, Lumi, help, theme and the apps grid move into the avatar menu or the drawer.
+- Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
+
+## Avatar menu
+
+Opens from the avatar, right-aligned under it, about 256 px wide. In this order:
+
+1. Name, email, role (and the tenant's name)
+2. **Switch FBS app** ([launcher](../integrations/fbs-app-launcher.md)); hidden when there is nothing to switch to
+3. The other kept accounts, then **Add another account** ([tenancy-and-auth.md](tenancy-and-auth.md))
+4. **Profile**, **Settings**
+5. **Theme:** a Light / Dark / System segmented control (D5)
+6. Divider
+7. **Sign out**: danger text, `LogOut` icon, always last. **Sign out of all accounts** when more than one account is kept. In a demo: **Leave the demo**.
+
+Sign out asks nothing (no confirm), runs the app's short sign-out transition, and lands on the app's sign-in page (a tenant's own sign-in page when the person came from one). Sign out never appears in the sidebar, the header's other buttons or a page.
+
+## Sidebar
+
+- **Width:** 256 px open, 72 px folded. The folded state is remembered per person.
+- **Colour:** the app's `side` token (light in every app except FBS Learn's school colour, decision 4), with a 1 px right border.
+- **Top block:** 56 px, the same height as the header so their lines meet: the logo and app name. It opens the FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)).
+- **Context card** (decision 7), under the logo, when the person has a tenant, branch or workspace to switch: its name and a chevron; a menu of the choices. Hidden when there is only one.
+- **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall with an 18 px stroke icon, the label and an optional count badge; at most one level of sub-items.
+- **Active item:** the accent's soft tint, accent text and icon, and a 3 px accent bar on the left. The same for every role. Hover is a faint tint.
+- **Folded:** icons only, each with a tooltip; group headings become thin dividers; badges become dots.
+- **Bottom, top to bottom:** the plan card (tenant owners only; hidden when folded) · **Help** / **Guide** · **Collapse** (a full-width row with the `PanelLeftClose` icon; tooltip "Collapse sidebar" / "Expand sidebar").
+- **No account, profile card or sign-out** in the sidebar (decision 6).
+- **Phone and tablet (below 1024 px):** the sidebar becomes a 280 px drawer from the left, opened by the header's menu button, over a 40% dark backdrop. It closes on Esc, a tap on the backdrop, a choice in the menu, or when the window grows past 1024 px.
+
+## Theme
+
+- **Three choices:** Light, Dark, System. The first visit is System.
+- **Where:** the icon in the header (and on the landing and sign-in pages) cycles Light → Dark → System, with a tooltip naming the current choice; the avatar menu has the segmented control.
+- **One stored choice:** `localStorage` key `appearance` (`light` | `dark` | `system`) and an `appearance` cookie so the server renders the right class before the first paint, the same for the landing, sign-in pages and the app. A signed-in person's choice is also saved on their account.
+- **How:** the `.dark` class on `<html>`; System follows `prefers-color-scheme` through script only, never in CSS ([design-system.md](design-system.md)). Print and exports stay light.
+
+## Check
+
+Open each app side by side, in light, dark and at 390 px:
+
+- [ ] The landing header shows the same buttons, words and order.
+- [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
+- [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
+- [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ.
+- [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
+- [ ] Changing the theme on the landing page carries into the app, and System follows the device.
+- [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
+
+## What each app changes
+
+The audit of 2026-12-04. Each app ticks these off as it moves onto the shared shell.
+
+### FBS Learn
+
+- [ ] Words: Get started → Start free; Sign In → → Sign in; Remember me → Keep me signed in; the portals' Log Out → Sign out; the agent launcher is named Lumi (D10).
+- [ ] Header: 64 → 56 px; school year and trial pill into the app slot; the order above; every portal (Teacher, Student, Parent, Registrar, Accounting, Guidance, Platform) uses the one header.
+- [ ] Sidebar: 260 → 256 px; Guidance uses the same school colour as the others; "© school" line leaves the sidebar bottom.
+- [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
+
+### FBS Pay
+
+- [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google.
+- [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
+- [ ] Header: 64 → 56 px; add breadcrumbs and search; bell and the apps grid move from the sidebar into the header; company and branch move to the sidebar's context card.
+- [ ] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px.
+- [ ] Theme: System choice; one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
+
+### FBS People
+
+- [ ] Words: Live demo / Try the live demo → Try the demo; Remember me → Keep me signed in; "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
+- [ ] Sign in: Google and Microsoft move below the form.
+- [ ] Sign up: Already have an account? Sign in on every step.
+- [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
+- [ ] Sidebar: Collapse row instead of the edge handle; the phone drawer opens from the header's menu button, not the logo; the active item drops the ring and icon tile.
+- [ ] Theme: System on desktop too (today only in the phone menu); the old 2.x shell is retired.
+
+### FBS Work
+
+- [ ] Words: Log in / Log out → Sign in / Sign out; Get started → Start free; Register → Create account; Keep me logged in → Keep me signed in; Sign up with Google → Continue with Google; Back to log in → Already have an account? Sign in.
+- [ ] Landing: a menu button below 1024 px; Try the demo becomes the secondary button, Start free the primary.
+- [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid in the header too.
+- [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
+- [ ] Theme: System choice.
+
+### FBS Connect
+
+- [ ] Words: Get started → Start free; Keep me signed in on this device → Keep me signed in; Sign up with Google → Continue with Google; Log out → Sign out.
+- [ ] Landing: a menu button below 1024 px.
+- [ ] Sign in: a theme switch.
+- [ ] Header: search moves from the sidebar into the header; the business name to the sidebar's context card; the plan pill into the app slot.
+- [ ] Theme: dark mode inside the app (every screen needs its dark values first), then the switch in the header and avatar menu.
+
+## Open questions
+
+- **Phone bottom tab bar:** D1 and D11 describe a bottom tab bar for the main hubs on a phone; none of the five apps relies on one today, and this file uses the drawer. Decide whether the tab bar stays (with More opening the drawer) or D11 drops it.
+- **Where the shared components live:** one package for both UI kits, or one copy per kit in `templates/` (rule 35, [frontend-patterns.md](frontend-patterns.md)).

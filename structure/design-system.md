@@ -4,7 +4,7 @@ The shared design token names and layout rules every FBS app uses. Each app keep
 
 - **Applies to:** every FBS app's `resources/css/app.css` and components, with either UI kit ([frontend patterns](frontend-patterns.md)).
 - **Sources:** each repo's `resources/css/app.css` (Pay `ops.css`, People `ui3.css`); People `SYSTEM-RULES.md` rules 19, 37, 41, 54, 60–62, 64, 65 and design profile D1–D11; MCP `CLAUDE.md` ("style B"); Learn `docs/reusable-components-in-all-projects.md` section 9.
-- **Last updated:** 2026-11-06
+- **Last updated:** 2026-12-04
 
 ## The idea
 
@@ -12,6 +12,8 @@ The shared design token names and layout rules every FBS app uses. Each app keep
 - **Per app:** the token **values**: brand colours, fonts, the exact radius and shadow.
 
 A component written against the shared names works in any FBS app and picks up that app's brand.
+
+The shell (landing header, sign-in and sign-up, header, sidebar, avatar menu, sign-out, theme switch) is the same in every app, laid out in [app-shell.md](app-shell.md) (rule 80).
 
 ## Token names
 

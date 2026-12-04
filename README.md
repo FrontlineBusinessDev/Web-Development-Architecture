@@ -4,7 +4,7 @@ The shared rules, folder structure, tech stack and deployment architecture for e
 
 - **Applies to:** FBS People (the reference project), FBS CRM, FBS Connect, FBS Pay, FBS Learn, FBS Stock, FBS Work, FCA-SMS, FBS Suites (MCP and webhook hub), and every new project.
 - **Repo:** https://github.com/FrontlineBusinessDev/Web-Development-Architecture
-- **Last updated:** 2026-11-13
+- **Last updated:** 2026-12-04
 
 This repo is the source of truth. Every project's `CLAUDE.md` links here. When a shared convention changes, update this repo in the same piece of work (system rule 66).
 
@@ -22,6 +22,7 @@ This repo is the source of truth. Every project's `CLAUDE.md` links here. When a
 | How do I build a CRUD module on the backend? | [structure/backend-patterns.md](structure/backend-patterns.md) |
 | How do pages fetch data, show forms, toasts and skeletons? | [structure/frontend-patterns.md](structure/frontend-patterns.md) |
 | Which colours, fonts and tokens? | [structure/design-system.md](structure/design-system.md) |
+| What do the landing header, sign-in and sign-up pages, header, sidebar, avatar menu, sign-out and theme switch look like in every app? | [structure/app-shell.md](structure/app-shell.md) |
 | How do tenants, roles and sign-in work? | [structure/tenancy-and-auth.md](structure/tenancy-and-auth.md) |
 | What runs on the server? | [deployment/architecture.md](deployment/architecture.md) |
 | What goes in the Docker image? | [deployment/docker-image.md](deployment/docker-image.md) |
@@ -68,7 +69,7 @@ Agreed with the owner when the docs were first consolidated:
 | Working rules | Keep rules 56 (stop at 93%), 57 (tidy first), 58 (frontend first). Rule 59 (Claude Design canvas) is retired. |
 | Design | Same token names everywhere; each app keeps its own brand colours and font. |
 | Runtime and rollout | FrankenPHP + Octane, a pinned image tag, and a Coolify deployer that replaces web containers one at a time. |
-| Existing apps | Left as they are; their problems are recorded, not fixed. New applications follow these docs and avoid them ([checklist, section 11](docs-and-ai/new-project-checklist.md)). |
+| Existing apps | Left as they are; their problems are recorded, not fixed. New applications follow these docs and avoid them ([checklist, section 11](docs-and-ai/new-project-checklist.md)). **Except the app shell** (2026-12-04): every app moves onto the one shell in [structure/app-shell.md](structure/app-shell.md) (rule 80). |
 
 ## How to use these docs
 
