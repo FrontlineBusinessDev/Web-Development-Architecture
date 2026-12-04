@@ -53,6 +53,8 @@ type(scope): what changed, in plain words (rules 51, 57)
 - **One change per commit.** A feature, a fix or a tidy-up, never mixed (rule 57).
 - **Tidy first:** before a feature, clean the code it touches in its own `refactor(…)` commit with no change in behaviour, then add the feature in the next commit.
 - **Formatting alone** goes in its own `style(…)` commit, never inside a feature diff.
+- **Pull before every task** (owner 2026-12-04, rule 76): `git pull` each repo the task touches, and the shared repo, before you start; work only on the latest `master`.
+- **Run CI, fix, then commit and push** (rule 76): run `composer ci:check` first, fix every failure, run it again, then commit and push.
 - **Each commit builds and passes `composer ci:check`** (rule 49). Don't commit a known-broken state "to fix in the next commit".
 - **Shared convention changed?** Commit the matching update to this repo in the same piece of work (rule 66).
 
