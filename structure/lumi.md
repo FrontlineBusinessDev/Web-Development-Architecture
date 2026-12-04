@@ -68,7 +68,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 ## Composer
 
 - An auto-growing textarea, at most 6 lines (144 px), with the send button (square, accent, `Send` icon) on its right.
-- **Placeholder:** "Ask Lumi…", plus " / for commands, @ to name someone" where the app has them.
+- **Placeholder:** "Ask Lumi…", plus " / commands, @ people" where the app has them. It fits on one line in the 400 px panel (owner 2026-12-04); never a hint long enough to wrap.
 - Paperclip (files up to 5 MB, drag and drop, paste) and microphone where the app supports them; up-arrow recalls the last question.
 - **One line under it, always:** "AI can make mistakes. Double-check replies." plus the app's privacy sentence ("Your school can review these chats." / "Lumi can't see your data: don't type names, salaries or IDs."). When credits run low it starts with "{N} AI credits left · ".
 - In a demo: "Demo mode · simulated answers, nothing is sent to the AI." (rule 14).
