@@ -74,7 +74,7 @@ The FBS Sample sends no hub events, so the hub tells the CRM its tenants itself:
         - Hover or focus shows a tooltip with what the app does and "Connected: …".
     - **More FBS apps:** the apps the organisation lacks, one row each, in two lists (owner 2026-12-04):
         - **Works with {this app}**: the apps whose `connects_here` is set. Each row has a grey icon (in colour on hover), what the app does, and how it connects (the `connects_here` text, after a link icon).
-        - **Other FBS apps**: the rest, with the icon and what the app does only. Never imply a link the catalog does not state.
+        - **Other FBS apps**: the rest, with the icon and what the app does only. Never imply a link the catalog does not state. Folded into one line (owner 2026-12-04: the panel is for switching apps): "N more FBS apps" with their small grey icons and names, opened in place (`aria-expanded`, a spring on the height) and closed again each time the panel opens. When no app connects here, it is a plain open section instead.
         - Its buttons: **Request** (asks first, then "FBS will contact you") and, when the app is `self_serve`, **Get**, which is Subscribe and pay (opens that app's own sign-up and billing in a new tab, labelled "Subscribe and pay" for screen readers). A requested app shows a "Requested" chip.
         - People without admin rights see the list without buttons and "Ask your admin to add it."
     - **Motion (2026-12-04, FBS Learn first):**
