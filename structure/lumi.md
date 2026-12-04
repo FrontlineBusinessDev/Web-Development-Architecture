@@ -51,6 +51,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
     1. Lumi (32 px, `blink`, a small accent dot)
     2. **Lumi**, and under it one line saying what Lumi can see, in the app's words: "Sees what you can see in {school}" / "FBS Pay help. I can't see your data."
     3. Icon buttons, in this order, each with a tooltip, those the app has: What I remember · Saved reports · Chat history · New chat · Make wider / Make narrower · Open full screen · Close
+- **Header menus** (What I remember, Saved reports, Chat history): open just under the header, lined up with the right edge of the icon row, never with the right edge of their own icon, and at most the screen width minus 32 px wide. That way they always open inside the panel. The docked panel clips anything past its edge, so a menu tied to an icon in the middle of the row gets cut off on the left (FBS Learn, fixed 2026-12-04). Only one is open at a time; a click outside or `Esc` closes it.
 - **Full screen:** where the app has it, `/assistant` shows the same conversation in the page area.
 
 ## Conversation
@@ -89,6 +90,7 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 
 - [ ] Open each app's landing page, sign in, sign up and forgot password: the same Lumi bubble, window, header, first message and input.
 - [ ] Inside each app: the same Ask Lumi pill, `Ctrl J`, panel width and docking, header, bubbles, cards and composer line; only the colour, the prop and the app's words differ.
+- [ ] Open What I remember, Saved reports and Chat history with the panel docked (1440 px and up), sliding over the page and on a 390 px phone: each menu shows whole, inside the panel, nothing cut off on the left.
 - [ ] `grep -rniE "ai assistant|ask ai|chat with us|sparkles|support chat" resources/js` finds no assistant that a person sees.
 
 ## What each app changes
