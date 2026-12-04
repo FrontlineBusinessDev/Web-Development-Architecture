@@ -66,17 +66,18 @@ The FBS Sample sends no hub events, so the hub tells the CRM its tenants itself:
     - The **FBS apps** grid button in the header (36 px, next to the bell, on a phone too) opens the panel on click or keyboard, below the button and right-aligned, always inside the window; `Esc` or a click outside closes it. It is the only launcher: the sidebar logo has no hover panel and no chevron (2026-12-04; there used to be both, which was one too many).
     - With no apps (not set up or unreachable), there is no button and no panel.
     - **Header:** "FBS apps" and, for admins, **Manage**, which goes to the app's linked-apps settings page.
-    - **Your FBS apps:** a 3-column grid of tiles in the app's brand colour: this app and the apps the organisation has. A tile opens its app in **one click** (`open_url`, a new tab); there is no "pick it, then read a card" step. While the organisation has fewer than three apps, each is a full-width row instead (icon, name, state and tagline), so the panel is never two-thirds empty.
+    - **One tile grid** (owner 2026-12-04): 3 columns, 56 px icons, no section headings. First the apps the organisation has, then the apps it lacks whose `connects_here` is set (they work with this app). While there are fewer than three tiles, each is a full-width row instead (icon, name, state and tagline), so the panel is never two-thirds empty.
+    - **An app the organisation has** opens in **one click** (`open_url`, a new tab); there is no "pick it, then read a card" step.
         - This app has a soft brand tint and "Current".
         - A green dot with "Connected" means the app is linked.
         - On the plan but not linked yet: an amber dot with "Set up" (admins: a link to the setup page) or "Not linked yet" (others).
         - Status never relies on colour alone: there is always a word too.
         - Hover or focus shows a tooltip with what the app does and "Connected: …".
-    - **More FBS apps:** the apps the organisation lacks, one row each, in two lists (owner 2026-12-04):
-        - **Works with {this app}**: the apps whose `connects_here` is set. Each row has a grey icon (in colour on hover), what the app does, and how it connects (the `connects_here` text, after a link icon).
-        - **Other FBS apps**: the rest, with the icon and what the app does only. Never imply a link the catalog does not state. Folded into one line (owner 2026-12-04: the panel is for switching apps): "N more FBS apps" with their small grey icons and names, opened in place (`aria-expanded`, a spring on the height) and closed again each time the panel opens. When no app connects here, it is a plain open section instead.
-        - Its buttons: **Request** (asks first, then "FBS will contact you") and, when the app is `self_serve`, **Get**, which is Subscribe and pay (opens that app's own sign-up and billing in a new tab, labelled "Subscribe and pay" for screen readers). A requested app shows a "Requested" chip.
-        - People without admin rights see the list without buttons and "Ask your admin to add it."
+    - **An app the organisation lacks** has a grey icon (in colour on hover or focus), a tooltip with what it does and "Works with {this app}: …" (the `connects_here` text), and **one** action under its name:
+        - Admins: **Get** (Subscribe and pay: that app's own sign-up and billing in a new tab, labelled "Subscribe and pay" for screen readers) when the app is `self_serve`, else **Request** (asks first, then "FBS will contact you"). Both stay on the app's FBS apps settings page.
+        - Others: "Ask your admin". Once requested: "Requested".
+        - While the app's own FBS apps settings page is Coming soon, the tile says "Coming soon" instead; the same switch drives both.
+    - **The other FBS apps** (no `connects_here`): never imply a link the catalog does not state. Folded into one line (the panel is for switching apps): "N more FBS apps" with their small grey icons and names, opening the same tiles in place (`aria-expanded`, a spring on the height), closed again each time the panel opens. When no app connects here, they are a plain open "More FBS apps" section instead.
     - **Motion (2026-12-04, FBS Learn first):**
         - The panel glides out of the button's corner on a critically damped spring: no overshoot, only transform and opacity, no blur.
         - Its tiles and rows follow in a short stagger (about 30 ms apart), and one hover highlight glides between the tiles.
