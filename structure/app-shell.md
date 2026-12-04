@@ -19,6 +19,7 @@ The frame every FBS app shares: the landing header's buttons, the sign-in and si
 | 7 | Tenant switcher | A context card under the sidebar logo (company, branch, school, workspace). |
 | 8 | Header left | Breadcrumbs (the last crumb only on a phone). |
 | 9 | Landing sign-up | **Start free**, filled and first in every button group (hero, plan cards, closing band); Try the demo outlined beside it; Install the app a small link under the hero buttons. The landing header is a full-width bar (not a floating pill). |
+| 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -134,7 +135,7 @@ Sign-up has one name, one look and one place in every button group on the landin
     10. **FBS apps grid**
     11. **Avatar** with name and role (name and role from 1024 px), always last
 - Every icon button: 36 px square, the same border and radius, a tooltip, `aria-label`.
-- On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell and the avatar; search, Lumi, help, theme and the apps grid move into the avatar menu or the drawer.
+- On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell, the FBS apps grid (the only launcher, decision 10) and the avatar; search, Lumi, help and theme move into the avatar menu or the drawer.
 - Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
 
 ## Avatar menu
@@ -155,7 +156,7 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 
 - **Width:** 256 px open, 72 px folded. The folded state is remembered per person.
 - **Colour:** the app's `side` token (light in every app except FBS Learn's school colour, decision 4), with a 1 px right border.
-- **Top block:** 56 px, the same height as the header so their lines meet: the logo and app name. It opens the FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)).
+- **Top block:** 56 px, the same height as the header so their lines meet: the logo and app name, and nothing else. The logo opens no launcher (no hover panel, no chevron): the FBS apps grid is only in the header (decision 10, [launcher](../integrations/fbs-app-launcher.md)).
 - **Context card** (decision 7), under the logo, when the person has a tenant, branch or workspace to switch: its name and a chevron; a menu of the choices. Hidden when there is only one.
 - **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall with an 18 px stroke icon, the label and an optional count badge; at most one level of sub-items.
 - **Active item:** the accent's soft tint, accent text and icon, and a 3 px accent bar on the left. The same for every role. Hover is a faint tint.
@@ -178,7 +179,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
-- [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ.
+- [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
 - [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
 - [ ] Changing the theme on the landing page carries into the app, and System follows the device.
 - [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
@@ -193,10 +194,12 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Words: Get started → Start free; Sign In → → Sign in; Remember me → Keep me signed in; the portals' Log Out → Sign out; the agent launcher is named Lumi (D10).
 - [ ] Header: 64 → 56 px; school year and trial pill into the app slot; the order above; every portal (Teacher, Student, Parent, Registrar, Accounting, Guidance, Platform) uses the one header.
 - [ ] Sidebar: 260 → 256 px; Guidance uses the same school colour as the others; "© school" line leaves the sidebar bottom.
+- [x] Launcher: the sidebar logo's hover panel and chevron are gone; the header's FBS apps grid is the only one, on a phone too (2026-12-04).
 - [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
 
 ### FBS Pay
 
+- [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Landing: header reordered (theme · Try the demo · Sign in · Start free) and Sign in kept in the bar on phones; the bar stays light on scroll (today dark brand); hero Install the app · Register your company → → Start free · Try the demo, Install the app as the link; every Register button → Start free to `/signup`.
 - [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google.
 - [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
@@ -206,6 +209,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 
 ### FBS People
 
+- [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Landing: header Sign in moves after Try the demo; Start free → → Start free; hero Try the live demo → Try the demo; Install the app link under the hero buttons.
 - [ ] Words: Live demo / Try the live demo → Try the demo; Remember me → Keep me signed in; "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
 - [ ] Sign in: Google and Microsoft move below the form.
@@ -219,12 +223,13 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Landing: hero Try the demo → (filled) · Install the app · Start free → Start free (filled) · Try the demo (outline), Install the app as the link; the header's filled button is always Start free.
 - [ ] Words: Log in / Log out → Sign in / Sign out; Get started → Start free; Register → Create account; Keep me logged in → Keep me signed in; Sign up with Google → Continue with Google; Back to log in → Already have an account? Sign in.
 - [ ] Landing header: a menu button below 1024 px; Try the demo becomes the secondary button, Start free the primary.
-- [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid in the header too.
+- [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid moves from the logo into the header (decision 10).
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
 - [ ] Theme: System choice.
 
 ### FBS Connect
 
+- [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Landing: the floating dark pill becomes the full-width bar; hero Install the app · Start free · See plans · Try the demo → Start free · Try the demo, Install the app as the link (See plans goes: the header's Pricing link covers it); closing band Start free · Sign in → Start free · Try the demo with the Sign in line under them.
 - [ ] Words: Get started → Start free; Keep me signed in on this device → Keep me signed in; Sign up with Google → Continue with Google; Log out → Sign out.
 - [ ] Landing header: a menu button below 1024 px.
