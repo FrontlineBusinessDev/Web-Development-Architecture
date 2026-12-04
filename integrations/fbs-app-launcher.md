@@ -76,7 +76,7 @@ The FBS Sample sends no hub events, so the hub tells the CRM its tenants itself:
     - **An app the organisation lacks** has a grey icon (in colour on hover or focus), a tooltip with what it does and "Works with {this app}: …" (the `connects_here` text), and **one** action under its name:
         - Admins: **Get** (Subscribe and pay: that app's own sign-up and billing in a new tab, labelled "Subscribe and pay" for screen readers) when the app is `self_serve`, else **Request** (asks first, then "FBS will contact you"). Both stay on the app's FBS apps settings page.
         - Others: "Ask your admin". Once requested: "Requested".
-        - While the app's own FBS apps settings page is Coming soon, the tile says "Coming soon" instead; the same switch drives both.
+        - While the app's own FBS apps settings page is Coming soon, the tile says "Coming soon" instead; the same switch drives both. Make it a platform setting that platform staff flip in the console (FBS Learn: Platform › Settings › FBS apps for schools), not a constant in the code, shared with every page and checked on the server too (Request refused, the FBS apps pages not found).
     - **The other FBS apps** (no `connects_here`): never imply a link the catalog does not state. Folded into one line (the panel is for switching apps): "N more FBS apps" with their small grey icons and names, opening the same tiles in place (`aria-expanded`, a spring on the height), closed again each time the panel opens. When no app connects here, they are a plain open "More FBS apps" section instead.
     - **Motion (2026-12-04, FBS Learn first):**
         - The panel glides out of the button's corner on a critically damped spring: no overshoot, only transform and opacity, no blur.
