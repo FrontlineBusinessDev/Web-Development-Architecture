@@ -169,7 +169,8 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 - **Folded:** icons only, each with a tooltip; group headings become thin dividers; badges become dots.
 - **Bottom, top to bottom:** the plan card (tenant owners only; hidden when folded) · **Help** / **Guide** · **Collapse** (a full-width row with the `PanelLeftClose` icon; tooltip "Collapse sidebar" / "Expand sidebar").
 - **No account, profile card or sign-out** in the sidebar (decision 6).
-- **Phone and tablet (below 1024 px):** the sidebar becomes a 280 px drawer from the left, opened by the header's menu button, over a 40% dark backdrop. It closes on Esc, a tap on the backdrop, a choice in the menu, or when the window grows past 1024 px.
+- **Phone and tablet (below 1024 px):** the sidebar becomes a 280 px drawer from the left (never wider than the screen less 48 px, so a strip of backdrop is always there to tap), opened by the header's menu button, over a 40% dark backdrop. It closes on Esc, a tap on the backdrop, a choice in the menu, or when the window grows past 1024 px.
+- **Short screens (under 640 px tall:** a landscape phone, a zoomed-in laptop; decided 2026-12-04): the whole sidebar or drawer scrolls as one column (menu, plan card, Collapse), so the plan card never squeezes the menu to a sliver. Taller screens keep the top block and the bottom fixed and scroll only the menu. The logo shrinks before the drawer's close button does.
 
 ## Theme
 
@@ -185,6 +186,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
+- [ ] The sidebar and drawer at 280, 375 and 667 x 375 px and a 1280 x 320 window: every menu item and the plan card can be reached by scrolling, nothing is cut sideways, the close button shows and the backdrop can be tapped; folded, every icon fits in 72 px.
 - [ ] Drag the window from 1920 px down to 280 px (and zoom 50% to 400%), with the Lumi panel shut and open: no button or crumb overlaps another or leaves the bar, the page title always shows (on its own row below 640 px), and the earlier crumbs and labels fold as in [Header](#header-inside-the-app).
 - [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
 - [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
@@ -203,12 +205,14 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sidebar: 260 → 256 px; Guidance uses the same school colour as the others; "© school" line leaves the sidebar bottom.
 - [x] Launcher: the sidebar logo's hover panel and chevron are gone; the header's FBS apps grid is the only one, on a phone too (2026-12-04).
 - [x] Header responsive by its own width: breadcrumbs on a second row below 40 rem, labels from 64 rem, search box from 80 rem, nothing overlaps from 280 to 1920 px (2026-12-04).
+- [x] Sidebar on short and narrow screens: one scrolling column under 640 px tall, the drawer at most the screen less 48 px wide (2026-12-04).
 - [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
 
 ### FBS Pay
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
+- [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: header reordered (theme · Try the demo · Sign in · Start free) and Sign in kept in the bar on phones; the bar stays light on scroll (today dark brand); hero Install the app · Register your company → → Start free · Try the demo, Install the app as the link; every Register button → Start free to `/signup`.
 - [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google.
 - [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
@@ -220,6 +224,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
+- [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: header Sign in moves after Try the demo; Start free → → Start free; hero Try the live demo → Try the demo; Install the app link under the hero buttons.
 - [ ] Words: Live demo / Try the live demo → Try the demo; Remember me → Keep me signed in; "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
 - [ ] Sign in: Google and Microsoft move below the form.
@@ -235,6 +240,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Landing header: a menu button below 1024 px; Try the demo becomes the secondary button, Start free the primary.
 - [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid moves from the logo into the header (decision 10).
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
+- [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
 - [ ] Theme: System choice.
 
@@ -242,6 +248,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
+- [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: the floating dark pill becomes the full-width bar; hero Install the app · Start free · See plans · Try the demo → Start free · Try the demo, Install the app as the link (See plans goes: the header's Pricing link covers it); closing band Start free · Sign in → Start free · Try the demo with the Sign in line under them.
 - [ ] Words: Get started → Start free; Keep me signed in on this device → Keep me signed in; Sign up with Google → Continue with Google; Log out → Sign out.
 - [ ] Landing header: a menu button below 1024 px.
