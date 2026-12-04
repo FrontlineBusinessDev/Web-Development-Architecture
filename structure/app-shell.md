@@ -121,12 +121,11 @@ Sign-up has one name, one look and one place in every button group on the landin
 
 ## Header (inside the app)
 
-- **Bar:** 56 px (52 px on a phone), stays on screen while the page scrolls, the surface colour with blur and a 1 px bottom border, no shadow.
+- **Bar:** 56 px (52 px on a phone; two rows when narrow, below), stays on screen while the page scrolls, the surface colour with blur and a 1 px bottom border, no shadow.
 - **Left to right:**
     1. Menu button (opens the drawer; below 1024 px only)
-    2. **Breadcrumbs** (`Staff › Faculty › Juan Dela Cruz`; only the last crumb on a phone)
-    3. **Search** with `Ctrl K` (240–320 px; an icon below 1024 px)
-    4. *spacer*
+    2. **Breadcrumbs** (`Staff › Faculty › Juan Dela Cruz`; takes the free space; only the last crumb while it is under 22 rem wide)
+    3. **Search** with `Ctrl K` (240–320 px from a 1280 px header; an icon below)
     5. **App slot**: the app's own items (school year, trial or plan pill, timer). Empty in most apps.
     6. **Ask Lumi** pill (where the app has AI; `Ctrl J`; [lumi.md](lumi.md))
     7. **Help** (?) and the page tour
@@ -136,6 +135,13 @@ Sign-up has one name, one look and one place in every button group on the landin
     11. **Avatar** with name and role (name and role from 1024 px), always last
 - Every icon button: 36 px square, the same border and radius, a tooltip, `aria-label`.
 - On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell, the FBS apps grid (the only launcher, decision 10) and the avatar; search, Lumi, help and theme move into the avatar menu or the drawer.
+- **Responsive by the bar's own width, never the screen's** (decided 2026-12-04): the breakpoints are container queries on the header, so it folds the same way when the window is resized, the page is zoomed (400% on a 1280 px screen is a 320 px bar) or the open Lumi panel narrows it. Nothing in the bar overlaps, spills or is cut to nothing at any width from 280 px:
+    - **Below 40 rem (640 px):** two rows: the buttons on the first, the breadcrumbs on a full-width second row, so the page title always shows. Below about 300 px the buttons may wrap onto a row of their own; they never shrink or overlap.
+    - **From 30 rem:** Help and the theme icon show (before that they are in the avatar menu).
+    - **Labels from 64 rem (1024 px):** the school year, the trial pill's words, Ask Lumi's word and the avatar's name and role; below it they are icons.
+    - **Full search box from 80 rem (1280 px)**, 320 px from 90 rem; an icon button below.
+    - **Breadcrumbs:** the crumb list is its own container and takes the space left; the earlier crumbs show only while it is 22 rem or wider; every crumb truncates with an ellipsis (the earlier ones first, never below 40 px) and shows its full text as a tooltip. The list clips (`overflow: hidden`), so it never runs under the search or the buttons.
+    - The right-hand buttons never shrink; the breadcrumbs give way first.
 - Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
 
 ## Avatar menu
@@ -179,6 +185,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
+- [ ] Drag the window from 1920 px down to 280 px (and zoom 50% to 400%), with the Lumi panel shut and open: no button or crumb overlaps another or leaves the bar, the page title always shows (on its own row below 640 px), and the earlier crumbs and labels fold as in [Header](#header-inside-the-app).
 - [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
 - [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
 - [ ] Changing the theme on the landing page carries into the app, and System follows the device.
@@ -195,11 +202,13 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header: 64 → 56 px; school year and trial pill into the app slot; the order above; every portal (Teacher, Student, Parent, Registrar, Accounting, Guidance, Platform) uses the one header.
 - [ ] Sidebar: 260 → 256 px; Guidance uses the same school colour as the others; "© school" line leaves the sidebar bottom.
 - [x] Launcher: the sidebar logo's hover panel and chevron are gone; the header's FBS apps grid is the only one, on a phone too (2026-12-04).
+- [x] Header responsive by its own width: breadcrumbs on a second row below 40 rem, labels from 64 rem, search box from 80 rem, nothing overlaps from 280 to 1920 px (2026-12-04).
 - [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
 
 ### FBS Pay
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
+- [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Landing: header reordered (theme · Try the demo · Sign in · Start free) and Sign in kept in the bar on phones; the bar stays light on scroll (today dark brand); hero Install the app · Register your company → → Start free · Try the demo, Install the app as the link; every Register button → Start free to `/signup`.
 - [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google.
 - [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
@@ -210,6 +219,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 ### FBS People
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
+- [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Landing: header Sign in moves after Try the demo; Start free → → Start free; hero Try the live demo → Try the demo; Install the app link under the hero buttons.
 - [ ] Words: Live demo / Try the live demo → Try the demo; Remember me → Keep me signed in; "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
 - [ ] Sign in: Google and Microsoft move below the form.
@@ -224,12 +234,14 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Words: Log in / Log out → Sign in / Sign out; Get started → Start free; Register → Create account; Keep me logged in → Keep me signed in; Sign up with Google → Continue with Google; Back to log in → Already have an account? Sign in.
 - [ ] Landing header: a menu button below 1024 px; Try the demo becomes the secondary button, Start free the primary.
 - [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid moves from the logo into the header (decision 10).
+- [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
 - [ ] Theme: System choice.
 
 ### FBS Connect
 
 - [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
+- [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Landing: the floating dark pill becomes the full-width bar; hero Install the app · Start free · See plans · Try the demo → Start free · Try the demo, Install the app as the link (See plans goes: the header's Pricing link covers it); closing band Start free · Sign in → Start free · Try the demo with the Sign in line under them.
 - [ ] Words: Get started → Start free; Keep me signed in on this device → Keep me signed in; Sign up with Google → Continue with Google; Log out → Sign out.
 - [ ] Landing header: a menu button below 1024 px.
