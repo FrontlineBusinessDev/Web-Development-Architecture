@@ -102,6 +102,7 @@ Search for `## Rule N.` to jump to a rule.
 80. One app shell: only the menu and the page differ
 81. Lumi looks and works the same in every app, signed in or out
 82. FBS staff get the FBS apps launcher in every app
+83. One connection per app: FBS Suites hub
 
 Design profile: D1 Shell, D2 Grid and cards, D3 Type, D4 Color, D5 Controls, D6 Lists and tables, D7 Stats and charts, D8 Steppers, inboxes, dialogs, D9 Pickers, loading and empty states, D10 Copy, AI and tours, D11 Dark mode and phone, D12 Each app's product profile.
 
@@ -2065,6 +2066,20 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Reference:** [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md) section 3 "FBS staff" with each app's checklist.
 - **Check:** sign in as a platform account in each app (and the console), open the grid button on a platform page and on a tenant page: every active FBS app is there, this one "Current", each opens in one click, with no buy or request action.
 
+## Rule 83. One connection per app: FBS Suites hub
+
+- **Rule:** Every FBS app (the CRM included) holds one connection to FBS Suites: the hub address and one secret, paired once with a pairing code. Everything that links the apps (FBS ID, the scanner, the launcher, shared mail, hub events, and every later feature or module) goes through that connection. Once an app is connected, a new feature never asks for another key, token or connect. Connection keys expire **Never** by default (30, 90 and 365 days are the other choices), and rotate in one click with a 24-hour overlap.
+- **Why:** Owner, 2026-12-05: each app held up to six FBS keys (hub secret, scan secret, FBS ID client, CRM address, launcher token, SES), so a wrong token was pasted twice in one afternoon and making it revoked the hub's own CRM token.
+- **Do:**
+    - Add a new cross-app feature as a service in the hub's connection config (`services.<name>`) or a hub endpoint signed with the connection, and read it in the app.
+    - Sign with purpose keys derived from the root secret (`hooks`, `scan`, `hub-calls`, `fbs-id`); never send the root secret.
+    - Show one "FBS Suites connection" card on the app's platform page: Connected or not, the services in words, Test, Disconnect.
+- **Don't:**
+    - Add an app-to-app or app-to-CRM token, address or secret field for a feature.
+    - Make a connection key expire unless an admin chose an expiry.
+- **Reference:** plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`; contract `fbs-hub-connection.v1.md` (to write first). The app's own outside keys (its Google client, AI key, payment and its own mail keys) stay on its keys page (rule 12).
+- **Check:** a new feature's change adds no key field to any app; each app's platform page has one FBS Suites connection card; Platform › Apps shows every app Connected with its expiry.
+
 ---
 
 ## Design profile
@@ -2220,3 +2235,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-04:** Landing header on small phones: at 360 px and under the bar tightens (gaps, 34 px buttons, a smaller Start free) instead of hiding anything, so the landing page never scrolls sideways from 280 px. [../structure/app-shell.md](../structure/app-shell.md) "Landing header". Built first in FBS Learn.
 
 - **2026-12-05:** Rule 82 added: platform accounts (developer, system admin, staff) get the FBS apps launcher in every app, the CRM and the FBS Suites console, every active app one click, no buy or request actions. [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md) section 3 "FBS staff".
+- **2026-12-05:** Rule 83 added: one connection per app, the FBS Suites hub, paired once with a code; every cross-app key and later feature goes through it; connection keys expire Never by default. Plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`.
