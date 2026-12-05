@@ -2077,7 +2077,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Don't:**
     - Add an app-to-app or app-to-CRM token, address or secret field for a feature.
     - Make a connection key expire unless an admin chose an expiry.
-- **Reference:** plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`; contract `fbs-hub-connection.v1.md` (to write first). The app's own outside keys (its Google client, AI key, payment and its own mail keys) stay on its keys page (rule 12).
+- **Reference:** plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`; contract `mcp-fbs-suites/docs/contracts/fbs-hub-connection.v1.md`; [../integrations/fbs-suites-hub.md](../integrations/fbs-suites-hub.md) section 13. The app's own outside keys (its Google client, AI key, payment and its own mail keys) stay on its keys page (rule 12).
 - **Check:** a new feature's change adds no key field to any app; each app's platform page has one FBS Suites connection card; Platform › Apps shows every app Connected with its expiry.
 
 ---

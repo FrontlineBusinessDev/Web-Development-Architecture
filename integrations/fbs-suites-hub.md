@@ -536,3 +536,24 @@ Spec `mcp-fbs-suites/docs/superpowers/specs/2026-11-18-multi-tenant-advanced-too
 - **Payload:** the **thin form** of each event only (`id`, `event`, `version`, `occurred_at`, `app`, `tenant {ref, label}`, a subject's ids), never a contact block or a name (rule 18). The client looks the record up through the app's API or MCP with its own key. `hub.*` events never leave the hub.
 - **Signing and retries:** signed like section 6.1, with the endpoint's secret. Retries follow `[60, 300, 1800, 7200, 43200]`; any other 4xx fails at once. 20 failures in a row disable the endpoint and email the org admins once. Deliveries are kept 30 days, never with the response body.
 - **Tools (gateway):** `fbs__list_events`, `fbs__get_event`, `fbs__failed_deliveries`, `fbs__list_endpoints`, and `fbs__replay_event` (org admin with a write key, own endpoints only). Staff keys read every org's events and never replay.
+
+## 13. One connection per app (rule 83, built 2026-12-05)
+
+Owner decision 2026-12-05: every FBS app (the CRM included) holds **one** connection to FBS Suites, the hub address and one root secret, paired once with a pairing code. Binding contract: `mcp-fbs-suites/docs/contracts/fbs-hub-connection.v1.md` (format, keys, endpoints, test vectors). Plan: `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`. Rules 12, 18, 20, 23, 31, 55, 83.
+
+- **Pairing:** FBS Suites › Platform › Apps › **Connect** shows `fbsc1.…` once (expiry Never by default; 30, 90 or 365 days). Paste it once on the app's platform page, in the **FBS Suites connection** card; the card calls `POST {hub}/api/fbs-hub/connection/hello` and shows "Connected to FBS Suites".
+- **Purpose keys:** `hash_hmac('sha256', $purpose, $root)` for `hooks` (the section 2 signature, both directions), `scan` (the scanner), `hub-calls` (app → hub calls, and the encryption of secrets the hub hands back) and `fbs-id`. The root never crosses.
+- **Config:** `GET {hub}/api/fbs-hub/connection/config` answers `services` (`fbs_id`, `scanner`, `launcher`, `mail`, and every later one). Pulled on pairing, every 10 minutes (`php artisan fbs:hub-sync`) and on `POST {app}/api/fbs-hub/config-changed`. An app reads the services it knows and ignores the rest: **a new feature is a new service block, never a new key** (rule 83).
+- **Launcher and shared mail:** the apps ask the hub (`GET /api/fbs-hub/launcher`, `POST /api/fbs-hub/launcher/requests`; `services.mail`), which asks the CRM over the CRM's own connection. They replace `FBS_CRM_URL` / `FBS_CRM_TOKEN` and the CRM's `GET /api/v1/mail/ses` call ([fbs-app-launcher.md](fbs-app-launcher.md), [fbs-shared-mail.md](fbs-shared-mail.md)).
+- **Hub → CRM:** deliveries carry the `hooks` signature with the CRM's connection, beside the Bearer token until the cutover.
+- **Rotate:** one click, the new root pushed to the app over the old connection (`POST {app}/api/fbs-hub/connection/rotate`); both roots work for 24 h. **Disconnect:** the app's calls answer 401 `revoked`, and it falls back to its own setup.
+- **During the move:** every check accepts the old secret (`FBS_HUB_SECRET`, `FBS_SCAN_SECRET`, the CRM tokens) and the new keys. The hub signs its pushes with the old webhook secret while it holds one. The old fields go in the cutover (plan step 6), after Platform › Apps shows every app Connected.
+- **Checklist:**
+    - [ ] FBS Suites hub
+    - [ ] FBS CRM
+    - [ ] FBS People
+    - [ ] FBS Pay
+    - [ ] FBS Learn
+    - [ ] FBS Work
+    - [ ] FBS Stock
+    - [ ] FBS Connect
