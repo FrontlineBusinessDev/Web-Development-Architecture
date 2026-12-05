@@ -27,10 +27,10 @@ Every FBS app already has an `ses` SMTP mailer and its own SES keys and switch o
 
 ## 3. Checklist
 
-- [ ] FBS CRM: switch, endpoint, card line
-- [ ] FBS People
-- [ ] FBS Pay
-- [ ] FBS Learn
-- [ ] FBS Work
-- [ ] FBS Stock
-- [ ] FBS Connect
+- [x] FBS CRM: switch, endpoint, card line
+- [x] FBS People
+- [x] FBS Pay
+- [x] FBS Learn
+- [x] FBS Work
+- [x] FBS Stock
+- [x] FBS Connect
