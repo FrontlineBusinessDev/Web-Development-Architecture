@@ -2053,7 +2053,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 
 ## Rule 82. FBS staff get the FBS apps launcher in every app
 
-- **Rule:** A platform account (any platform role: developer, system admin, staff) sees the FBS apps launcher in every FBS app, on every page it can open (platform or console pages with no tenant included), and every active FBS app in it opens in one click.
+- **Rule:** A platform account (developer, system admin or staff: one platform role, the person's FBS Suites role, or FBS CRM role for the CRM; [tenancy-and-auth.md](../structure/tenancy-and-auth.md) "One platform role per person") sees the FBS apps launcher in every FBS app, on every page it can open (platform or console pages with no tenant included), and every active FBS app in it opens in one click.
 - **Why:** Owner, 2026-12-05: the launcher came from a tenant's subscriptions, so FBS staff, who belong to no tenant, saw no button or an empty grid in some apps and had to type each app's address to move between them while supporting clients.
 - **Do:**
     - For a platform account, list every active catalog app (`GET /api/v1/launcher?app={key}` with no tenant answers the whole catalog), each one opening that app's sign-in, which signs staff in silently through FBS ID.

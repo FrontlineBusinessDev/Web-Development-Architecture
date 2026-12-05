@@ -48,6 +48,7 @@ Other apps use the same pattern under their own names:
 ### Platform staff
 
 - Platform staff are separate users with a `platform_role` (People: owner, finance, support, developer; Learn: developer, system_admin) and **no tenant id**. Never a tenant user with a flag.
+- **One platform role per person (owner 2026-12-05, rule 82):** developer, system admin and staff are one role, the person's role in FBS Suites (Platform › Staff), or in FBS CRM for the CRM (Developer = developer, Admin = system admin, its other staff roles = staff). Each app's own platform role names are only that one role in the app's words; "platform account", "staff account" and "developer / system admin / staff" all mean the same person with that one role. Never treat them as three kinds of account, and never give one person a different level in different apps on purpose: the app maps the FBS Suites role by the role map in `mcp-fbs-suites/docs/contracts/fbs-hub-staff.v1.md` (People: `developer` / `owner`; Pay: `super_admin`; Learn and Connect: `developer` / `system_admin`; Work: Super Admin; Stock: Admin with no store; CRM: Developer / Admin).
 - They work in the platform console (`/console` in People, `/platform` in Learn and Connect), guarded by `EnsurePlatformStaff`. Console routes run with **no current tenant**, so cross-tenant queries lift the scope explicitly.
 - Entering a tenant needs a reason, is time-limited, and shows in that tenant's audit log.
 - `platform_role`, tenant role and `status` columns are never fillable.
