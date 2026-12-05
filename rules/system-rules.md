@@ -101,6 +101,7 @@ Search for `## Rule N.` to jump to a rule.
 79. Connected assistants and FBS Suites are FBS staff's only
 80. One app shell: only the menu and the page differ
 81. Lumi looks and works the same in every app, signed in or out
+82. FBS staff get the FBS apps launcher in every app
 
 Design profile: D1 Shell, D2 Grid and cards, D3 Type, D4 Color, D5 Controls, D6 Lists and tables, D7 Stats and charts, D8 Steppers, inboxes, dialogs, D9 Pickers, loading and empty states, D10 Copy, AI and tours, D11 Dark mode and phone, D12 Each app's product profile.
 
@@ -2050,6 +2051,20 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Reference:** FBS Learn `components/agent/LumiMascot.tsx`, `AgentPanel.tsx`, `components/auth/SupportChat.tsx`; FBS Pay `ops/features/lumi/components/LumiHeader.tsx` (header and Make wider). Each app's change list is in lumi.md.
 - **Check:** lumi.md's Check list, with the apps side by side, signed in and out, in light, dark and at 390 px.
 
+## Rule 82. FBS staff get the FBS apps launcher in every app
+
+- **Rule:** A platform account (any platform role: developer, system admin, staff) sees the FBS apps launcher in every FBS app, on every page it can open (platform or console pages with no tenant included), and every active FBS app in it opens in one click.
+- **Why:** Owner, 2026-12-05: the launcher came from a tenant's subscriptions, so FBS staff, who belong to no tenant, saw no button or an empty grid in some apps and had to type each app's address to move between them while supporting clients.
+- **Do:**
+    - For a platform account, list every active catalog app (`GET /api/v1/launcher?app={key}` with no tenant answers the whole catalog), each one opening that app's sign-in, which signs staff in silently through FBS ID.
+    - Mark this app "Current"; show no "Set up", **Get**, **Request** or "Ask your admin" for staff (they are not buying for an organisation).
+    - Show the launcher in FBS CRM and the FBS Suites console too, for the same people.
+- **Don't:**
+    - Hide the grid button from staff because they have no tenant or the tenant has no subscriptions.
+    - Send a subscribe request to the CRM for a platform account.
+- **Reference:** [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md) section 3 "FBS staff" with each app's checklist.
+- **Check:** sign in as a platform account in each app (and the console), open the grid button on a platform page and on a tenant page: every active FBS app is there, this one "Current", each opens in one click, with no buy or request action.
+
 ---
 
 ## Design profile
@@ -2203,3 +2218,5 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-04:** App shell header made responsive by its own width (container queries): breadcrumbs on a second row below 40 rem, labels from 64 rem, the search box from 80 rem; nothing overlaps or is cut to nothing from 280 px up, also when zoomed or with the Lumi panel open. [../structure/app-shell.md](../structure/app-shell.md) "Header". Built first in FBS Learn.
 - **2026-12-04:** App shell sidebar on short and narrow screens: under 640 px tall the sidebar and drawer scroll as one column (the plan card no longer squeezes the menu); the drawer is at most the screen less 48 px wide. [../structure/app-shell.md](../structure/app-shell.md) "Sidebar". Built first in FBS Learn.
 - **2026-12-04:** Landing header on small phones: at 360 px and under the bar tightens (gaps, 34 px buttons, a smaller Start free) instead of hiding anything, so the landing page never scrolls sideways from 280 px. [../structure/app-shell.md](../structure/app-shell.md) "Landing header". Built first in FBS Learn.
+
+- **2026-12-05:** Rule 82 added: platform accounts (developer, system admin, staff) get the FBS apps launcher in every app, the CRM and the FBS Suites console, every active app one click, no buy or request actions. [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md) section 3 "FBS staff".
