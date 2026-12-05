@@ -136,6 +136,22 @@ Kit B's full catalog, tiers and copy rules: Learn `docs/reusable-components-in-a
 - Links use Wayfinder helpers (or the router-compat shim in Learn / FCA-SMS), never strings built in a component.
 - Never name an Inertia page prop the same as a shared prop (`auth`, `flash`, the tenant key): page props override shared ones.
 
+## After a deploy
+
+A deploy replaces the built page files (`public/build/assets/*`), so a tab opened before it asks for chunks that are gone and the page breaks. Every app's entry file (`resources/js/app.tsx`, Stock `app.jsx`) listens for Vite's `vite:preloadError` and reloads the page once, so it loads the new version. It reloads at most once per 10 seconds (`sessionStorage` key `fbs:reloaded-at`), so a real outage never loops:
+
+```ts
+window.addEventListener('vite:preloadError', (event) => {
+    const last = Number(sessionStorage.getItem('fbs:reloaded-at') ?? 0);
+    if (Date.now() - last < 10_000) {
+        return;
+    }
+    event.preventDefault();
+    sessionStorage.setItem('fbs:reloaded-at', String(Date.now()));
+    window.location.reload();
+});
+```
+
 ## Markdown
 
 Not installed by default. When a screen needs it: `react-markdown` + `remark-gfm` + `@tailwindcss/typography`, links open with `rel="noopener noreferrer"`, no `rehype-raw`, never `dangerouslySetInnerHTML` with user text. On the server, `Str::markdown($text, ['html_input' => 'strip', 'allow_unsafe_links' => false])`.
