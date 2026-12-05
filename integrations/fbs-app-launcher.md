@@ -99,14 +99,14 @@ The FBS Sample sends no hub events, so the hub tells the CRM its tenants itself:
     - No "Set up", **Get**, **Request**, "Ask your admin" or "N more FBS apps" fold for staff: every app is one tile that opens in one click. `POST /shell/apps/request` refuses a platform account (403).
     - The CRM and the FBS Suites console show the same launcher to their staff.
     - Checklist:
-        - [ ] FBS People
-        - [ ] FBS Pay
-        - [ ] FBS Learn
-        - [ ] FBS Work
-        - [ ] FBS Stock
-        - [ ] FBS Connect
-        - [ ] FBS CRM
-        - [ ] FBS Suites console
+        - [x] FBS People (2026-12-05)
+        - [x] FBS Pay (2026-12-05)
+        - [x] FBS Learn (2026-12-05)
+        - [x] FBS Work (2026-12-05)
+        - [x] FBS Stock (2026-12-05)
+        - [x] FBS Connect (2026-12-05)
+        - [x] FBS CRM (2026-12-05)
+        - [x] FBS Suites console (2026-12-05)
 - **Reference:** FBS People `resources/js/components/kit3/shell/brand-launcher.tsx`, `app-launcher.tsx`, `app-launcher-api.ts`, `app-launcher-sample.ts`; `app/Http/Controllers/ShellAppsController.php`; tests `tests/Feature/MultiCompany/AppLauncherTest.php`. FBS Pay (ops kit, react-router) `resources/js/ops/components/layout/AppLauncher.tsx`, `lib/services/launcherService.ts`, Test Drive `demo/modules/launcher.ts`; `ShellAppsController` on `api/shell/apps` (`notifications.view|ess.view` to read, `settings.company.edit` to request); tests `tests/Feature/AppLauncherTest.php`, `tests/js/launcher.test.mts`. FBS Learn (kit B, no popover dependency) `resources/js/components/AppLauncher.tsx` (its own portal panel, framer-motion; parts and motion in `AppLauncherTiles.tsx`, the 2026-12-04 reference for the layout and motion above) in the shared header `components/shell/AppHeader.tsx` of every portal; the CRM address and token on Platform › Settings › FBS app launcher (`App\FbsCrm\FbsCrmSettings`, a `SuiteHubSettings` subclass, and `SuiteHubCard` with `LAUNCHER_CARD`); a demo school is answered server-side from `LauncherSample` and sends nothing; `ShellAppsController` on `/shell/apps` (School Admin to request); tests `tests/Feature/Integrations/AppLauncherTest.php`. FBS Work (no popover dependency) `resources/js/components/app-launcher.tsx` (its own portal panel, lazy-loaded by `shell.tsx`, confirm through `lib/confirm.ts`); the CRM address and token (`FBS_CRM_URL`, `FBS_CRM_TOKEN`) beside FBS ID on Console › View as a user › FBS ID (`App\Support\FbsIdSettings`, `FbsIdSettingsController`); tenant = the workspace; a demo sandbox is answered server-side from `App\FbsCrm\LauncherSample` and sends nothing; `ShellAppsController` on `/shell/apps` (`routes/shell.php`, workspace admin to request); tests `tests/Feature/AppLauncherTest.php`. FBS Stock (JavaScript, no popover dependency) `resources/js/components/AppLauncher.jsx` (lazy-loaded by `layouts/AppLayout.jsx`; its own portal panel `AppLauncherPanel.jsx`, loaded on hover or focus with a skeleton); tenant = the store id, the ref Stock reports to the hub; the CRM address and token on Settings › FBS ID (`FbsIdSettingsController`, `PlatformSettings` `FBS_CRM_URL` / `FBS_CRM_TOKEN`); the FBS Sample store reads its apps but never requests, the browser demo answers a sample; `ShellAppsController` on `/shell/apps` (store owner or admin to request); tests `tests/Feature/AppLauncherTest.php`. FBS Connect (own kit, no popover dependency) `resources/js/components/layout/AppLauncher.tsx` (lazy-loads `AppLauncherPopover.tsx` and `AppLauncherPanel.tsx`, its own portal panel, confirm through `useConfirm()`) around `Sidebar.tsx`'s logo, off for the client portal; the CRM address and token on Platform › Integrations › FBS app launcher beside FBS ID (`App\FbsCrm\FbsCrmSettings`, a `SuiteHubSettings` subclass, and `SuiteHubPanel` with `LAUNCHER_PANEL`); tenant = the business id; the demo sandbox is answered server-side from `LauncherSample` and its request refused, nothing sent; `Api\ShellAppsController` on `api/shell/apps` (any staff to read, Admin / Developer to request; named-keys JSON `{apps, can_subscribe}`); tests `tests/Feature/MultiBusiness/AppLauncherTest.php`. FBS CRM `app/Support/Launcher/Launcher.php`, tests `tests/Feature/Launcher/LauncherTest.php`.
 
 ### In a demo (the hop, 2026-11-21; rules 14, 18, 20)
