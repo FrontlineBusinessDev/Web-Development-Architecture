@@ -2073,6 +2073,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Do:**
     - Add a new cross-app feature as a service in the hub's connection config (`services.<name>`) or a hub endpoint signed with the connection, and read it in the app.
     - Sign with purpose keys derived from the root secret (`hooks`, `scan`, `hub-calls`, `fbs-id`); never send the root secret.
+    - Call another app **directly** for a module it serves (launcher, shared mail, shared records such as People ↔ Pay payroll), with the peer key and tenant pairs from the app's own `services.peers` (owner 2026-12-05: less latency). The hub hands out who and the key; it is never in the request path.
     - Show one "FBS Suites connection" card on the app's platform page: Connected or not, the services in words, Test, Disconnect.
 - **Don't:**
     - Add an app-to-app or app-to-CRM token, address or secret field for a feature.
