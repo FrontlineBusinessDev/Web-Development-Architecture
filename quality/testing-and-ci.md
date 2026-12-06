@@ -151,5 +151,5 @@ A change is done when every item of [rule 22](../rules/system-rules.md#rule-22-d
 | Learn | `ci:check` passes since 2026-11-25: `lint:check` (oxlint, warnings are errors; oxlint, not `vp`), `tsc -b`, both audits, Pint, PHPStan (Larastan level 7 with a shrink-only baseline of 8134 errors) and Pest. No JS formatter yet, so no format step. No GitHub workflow: run it before each push. Learn's build runs only its demo checks. |
 | FCA-SMS | `ci:check` calls npm scripts that do not exist (`lint:check`, `format:check`); oxlint, not `vp`; `types:check` checks nothing (`tsc --noEmit` on an empty root config). The only app testing on PostgreSQL today (GitHub Actions). |
 | FBS Suites MCP | Runs every step since 2026-11-21: JS unit tests (`vp test run resources/js`), both audits, Larastan level 7 with no baseline. GitHub Actions `tests.yml` runs `ci:check` on `master` (PHP 8.4) and makes throwaway Passport keys first. |
-| Stock, Work | PHPUnit, not Pest; no `ci:check`, no Larastan, no JS linter (Work has `tsc`). Stock is JavaScript. |
+| Stock, Work | PHPUnit, not Pest; no `ci:check`, no JS linter (Work has `tsc`). Stock is JavaScript. Larastan level 7 since 2026-12-06 (`composer types:check`), with a shrink-only baseline: Stock 1004 errors, Work 2027. Not yet in a build or CI step: run it before each push. |
 | All | Coverage is not measured (`coverage: none`). |
