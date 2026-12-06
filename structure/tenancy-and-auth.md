@@ -133,6 +133,15 @@ Owner 2026-11-24: a person who is platform staff and also an employee (or user) 
 - **Audit:** the sign-in is recorded on the chosen account, as now.
 - **Never** in a demo or Test Drive; SCIM and SAML never create or match the platform row.
 
+### A saved page someone else left (url.intended)
+
+A tab signed out on an admin page saves that page as `url.intended`; whoever signs in next on that browser (an employee) was sent there and got 403 (found in FBS People, 2026-12-06). Fix it once, at the shared after-sign-in step every way in goes through (password, two-step, FBS ID, Google / Microsoft, SAML, account switch), never per controller:
+
+- **Gates on the route** (`can:`, Spatie `permission:` / `role:` / `role_or_permission:`, the app's own role middleware): before `redirect()->intended()`, match the saved URL to its route and drop it when this person fails a gate (`App\Auth\Intended::forgetIfDenied`). An unknown URL is dropped too. Reference: FBS People `app/Auth/Intended.php` (from `SignedInResponse`, SAML, Social), FBS Pay `app/Auth/Intended.php` (from `LoginRedirect`).
+- **Gates inside controllers, or an SPA that keeps its own destination** (Work, CRM, Connect): mark the sign-in, and send a 403 on the first page right after it home instead of the forbidden screen (`App\Support\Intended::mark` from the `Login` event or the sign-in action, `rescue` from the 403 renderer). Later 403s are unchanged.
+- Test both: a guest GET of an admin page, then sign in as the lowest role = home; the same page for a role that may open it = kept.
+- **A background call is never the saved page** (raw JSON on the first page after sign-in, owner 2026-12-06): a signed-out `fetch()` without `Accept: application/json`, or an image, hit `auth`, which saved its URL. In `bootstrap/app.php` `shouldRenderJsonWhen` also answers JSON when `Sec-Fetch-Mode` is present, not `navigate`, and there is no `X-Inertia` header: signed out, that is a 401 and nothing is saved. Page loads and Inertia visits still go to sign-in. Test: `Sec-Fetch-Mode: cors` = 401 and no `url.intended`; `navigate`, or `cors` + `X-Inertia` (with the current `X-Inertia-Version`, or Inertia answers 409 first), = redirect to sign-in.
+
 ## Roles and permissions
 
 - `spatie/laravel-permission` with **teams on the tenant id** (`'teams' => true`).
