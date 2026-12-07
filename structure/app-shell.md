@@ -20,7 +20,8 @@ The frame every FBS app shares: the landing header's buttons, the sign-in and si
 | 8 | Header left | Breadcrumbs (the last crumb only on a phone). |
 | 9 | Landing sign-up | **Start free**, filled and first in every button group (hero, plan cards, closing band); Try the demo outlined beside it; Install the app a small link under the hero buttons. The landing header is a full-width bar (not a floating pill). |
 | 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
-| 11 | Theme inside the app | Only in the avatar menu (the Light / Dark / System control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
+| 11 | Theme inside the app | Only in the avatar menu (the Light / Dark control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
+| 12 | Light and Dark only | Every theme switch offers **Light and Dark, never System** (owner, 2026-12-07): the icon button toggles between the two, the avatar menu's control has two choices. Before a person's first choice the app follows the device, but System is not something they can pick. |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -34,7 +35,7 @@ The shell is one set of shared components, not five copies of a description. Cop
 | `AuthLayout` | Sign in, sign up, forgot and reset password, the two-step code page, kept accounts |
 | `AppShell` | Header, sidebar frame, phone drawer, collapse |
 | `AccountMenu` | Avatar menu, Switch FBS app, kept accounts, Sign out |
-| `ThemeSwitch` | Light / Dark / System, one stored choice |
+| `ThemeSwitch` | Light / Dark (no System), one stored choice |
 | Shared parts | FBS apps grid ([launcher](../integrations/fbs-app-launcher.md)), bell, search (`Ctrl K`), breadcrumbs |
 | Lumi | The Ask Lumi pill, panel and the signed-out Lumi bubble on landing and auth pages: [lumi.md](lumi.md) (rule 81) |
 
@@ -62,7 +63,7 @@ Where the components live (one package for both UI kits, or one copy per kit kep
 | Welcome back (sign-in heading) | Good morning, welcome back!; Good to see you again |
 | New to FBS {App}? Create an account | New here?, New store? |
 | Already have an account? Sign in | Back to log in |
-| Light, Dark, System | Follow device, Dark mode / Light mode |
+| Light, Dark | System, Follow device, Dark mode / Light mode |
 
 Sentence case everywhere (D10). Button labels carry no trailing arrow except the landing's Start free.
 
@@ -155,7 +156,7 @@ Opens from the avatar, right-aligned under it, about 256 px wide. In this order:
 2. **Switch FBS app** ([launcher](../integrations/fbs-app-launcher.md)); hidden when there is nothing to switch to
 3. The other kept accounts, then **Add another account** ([tenancy-and-auth.md](tenancy-and-auth.md))
 4. **Profile**, **Settings**
-5. **Theme:** a Light / Dark / System segmented control (D5)
+5. **Theme:** a Light / Dark segmented control (D5; no System, decision 12)
 6. Divider
 7. **Sign out**: danger text, `LogOut` icon, always last. **Sign out of all accounts** when more than one account is kept. In a demo: **Leave the demo**.
 
@@ -177,10 +178,10 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 
 ## Theme
 
-- **Three choices:** Light, Dark, System. The first visit is System.
-- **Where:** inside the app, only the avatar menu's segmented control (decision 11; never a header button). On the landing and sign-in pages, which have no avatar menu, an icon cycles Light → Dark → System, with a tooltip naming the current choice.
+- **Two choices:** Light and Dark (decision 12). No switch offers System. A first visit, before any choice, follows the device (`prefers-color-scheme`); the first click picks Light or Dark for good.
+- **Where:** inside the app, only the avatar menu's two-way segmented control (decision 11; never a header button), the theme on screen checked. On the landing and sign-in pages, which have no avatar menu, an icon button shows the theme on screen (sun for Light, moon for Dark) and one click switches to the other; its tooltip and `aria-label` name the theme it switches to ("Switch to dark mode").
 - **One stored choice:** `localStorage` key `appearance` (`light` | `dark` | `system`) and an `appearance` cookie so the server renders the right class before the first paint, the same for the landing, sign-in pages and the app. A signed-in person's choice is also saved on their account.
-- **How:** the `.dark` class on `<html>`; System follows `prefers-color-scheme` through script only, never in CSS ([design-system.md](design-system.md)). Print and exports stay light.
+- **How:** the `.dark` class on `<html>`; the first-visit default follows `prefers-color-scheme` through script only, never in CSS ([design-system.md](design-system.md)). Print and exports stay light.
 
 ## Check
 
@@ -194,8 +195,9 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] Drag the window from 1920 px down to 280 px (and zoom 50% to 400%), with the Lumi panel shut and open: no button or crumb overlaps another or leaves the bar, the page title always shows (on its own row below 640 px), and the earlier crumbs and labels fold as in [Header](#header-inside-the-app).
 - [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
 - [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
-- [ ] Inside the app the header has no theme button; the avatar menu has the Light / Dark / System control (decision 11).
-- [ ] Changing the theme on the landing page carries into the app, and System follows the device.
+- [ ] Inside the app the header has no theme button; the avatar menu has the Light / Dark control (decision 11).
+- [ ] No theme switch anywhere offers System: the icon toggles Light ↔ Dark, the avatar menu has two choices (decision 12).
+- [ ] Changing the theme on the landing page carries into the app, and a first visit follows the device.
 - [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
 
 ## What each app changes
@@ -212,8 +214,8 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Header responsive by its own width: breadcrumbs on a second row below 40 rem, labels from 64 rem, search box from 80 rem, nothing overlaps from 280 to 1920 px (2026-12-04).
 - [x] Sidebar on short and narrow screens: one scrolling column under 640 px tall, the drawer at most the screen less 48 px wide (2026-12-04).
 - [x] Landing bar fits small phones (360 px and under tightens, never hides Sign in); no sideways scroll from 280 px (2026-12-04).
-- [x] Header: the theme button is gone; the avatar menu's Light / Dark / System control is the only one inside the app (`AppHeader.tsx`, 2026-12-07).
-- [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
+- [x] Header: the theme button is gone; the avatar menu's Light / Dark control is the only one inside the app (`AppHeader.tsx`, 2026-12-07).
+- [x] Theme: Light / Dark only, no System (`ThemeToggle`, `ThemeSegmented`, `lib/theme.ts` `nextTheme`); one stored key `appearance` for the landing and the app (2026-12-07).
 
 ### FBS Pay
 
@@ -225,7 +227,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
 - [ ] Header: 64 → 56 px; add breadcrumbs and search; bell and the apps grid move from the sidebar into the header; company and branch move to the sidebar's context card.
 - [ ] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px.
-- [ ] Theme: System choice; one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
+- [ ] Theme: Light / Dark only (no System); one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
 
 ### FBS People
 
@@ -238,7 +240,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sign up: Already have an account? Sign in on every step.
 - [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
 - [ ] Sidebar: Collapse row instead of the edge handle; the phone drawer opens from the header's menu button, not the logo; the active item drops the ring and icon tile.
-- [ ] Theme: System on desktop too (today only in the phone menu); the old 2.x shell is retired.
+- [ ] Theme: Light / Dark only, the phone menu's System choice removed; the old 2.x shell is retired.
 
 ### FBS Work
 
@@ -249,7 +251,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
-- [ ] Theme: System choice.
+- [ ] Theme: Light / Dark only, no System choice.
 
 ### FBS Connect
 

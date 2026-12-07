@@ -128,7 +128,7 @@ Every floating layer renders in a portal at the end of `<body>`, flips and shift
 
 ## Dark mode and motion
 
-- Dark mode is a `.dark` class on `<html>` (`@custom-variant dark (&:where(.dark, .dark *))`). The person picks light, dark or system in the app; the CSS never uses `prefers-color-scheme` directly.
+- Dark mode is a `.dark` class on `<html>` (`@custom-variant dark (&:where(.dark, .dark *))`). The person picks light or dark (no System choice, app-shell.md decision 12); before they pick, script follows the device. The CSS never uses `prefers-color-scheme` directly.
 - Print and exported documents stay light.
 - Honour `prefers-reduced-motion`: turn off non-essential animation.
 
