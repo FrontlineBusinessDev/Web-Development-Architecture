@@ -20,6 +20,7 @@ The frame every FBS app shares: the landing header's buttons, the sign-in and si
 | 8 | Header left | Breadcrumbs (the last crumb only on a phone). |
 | 9 | Landing sign-up | **Start free**, filled and first in every button group (hero, plan cards, closing band); Try the demo outlined beside it; Install the app a small link under the hero buttons. The landing header is a full-width bar (not a floating pill). |
 | 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
+| 11 | Theme inside the app | Only in the avatar menu (the Light / Dark / System control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -127,18 +128,18 @@ Sign-up has one name, one look and one place in every button group on the landin
     1. Menu button (opens the drawer; below 1024 px only)
     2. **Breadcrumbs** (`Staff › Faculty › Juan Dela Cruz`; takes the free space; only the last crumb while it is under 22 rem wide)
     3. **Search** with `Ctrl K` (240–320 px from a 1280 px header; an icon below)
-    5. **App slot**: the app's own items (school year, trial or plan pill, timer). Empty in most apps.
-    6. **Ask Lumi** pill (where the app has AI; `Ctrl J`; [lumi.md](lumi.md))
-    7. **Help** (?) and the page tour
-    8. **Theme switch** (icon)
-    9. **Bell**
-    10. **FBS apps grid**
-    11. **Avatar** with name and role (name and role from 1024 px), always last
+    4. **App slot**: the app's own items (school year, trial or plan pill, timer). Empty in most apps.
+    5. **Ask Lumi** pill (where the app has AI; `Ctrl J`; [lumi.md](lumi.md))
+    6. **Help** (?) and the page tour
+    7. **Bell**
+    8. **FBS apps grid**
+    9. **Avatar** with name and role (name and role from 1024 px), always last
+- **No theme button in the header** (decision 11): light and dark are chosen in the avatar menu.
 - Every icon button: 36 px square, the same border and radius, a tooltip, `aria-label`.
-- On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell, the FBS apps grid (the only launcher, decision 10) and the avatar; search, Lumi, help and theme move into the avatar menu or the drawer.
+- On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell, the FBS apps grid (the only launcher, decision 10) and the avatar; search, Lumi and help move into the avatar menu or the drawer.
 - **Responsive by the bar's own width, never the screen's** (decided 2026-12-04): the breakpoints are container queries on the header, so it folds the same way when the window is resized, the page is zoomed (400% on a 1280 px screen is a 320 px bar) or the open Lumi panel narrows it. Nothing in the bar overlaps, spills or is cut to nothing at any width from 280 px:
     - **Below 40 rem (640 px):** two rows: the buttons on the first, the breadcrumbs on a full-width second row, so the page title always shows. Below about 300 px the buttons may wrap onto a row of their own; they never shrink or overlap.
-    - **From 30 rem:** Help and the theme icon show (before that they are in the avatar menu).
+    - **From 30 rem:** Help shows (before that it is in the avatar menu).
     - **Labels from 64 rem (1024 px):** the school year, the trial pill's words, Ask Lumi's word and the avatar's name and role; below it they are icons.
     - **Full search box from 80 rem (1280 px)**, 320 px from 90 rem; an icon button below.
     - **Breadcrumbs:** the crumb list is its own container and takes the space left; the earlier crumbs show only while it is 22 rem or wider; every crumb truncates with an ellipsis (the earlier ones first, never below 40 px) and shows its full text as a tooltip. The list clips (`overflow: hidden`), so it never runs under the search or the buttons.
@@ -177,7 +178,7 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 ## Theme
 
 - **Three choices:** Light, Dark, System. The first visit is System.
-- **Where:** the icon in the header (and on the landing and sign-in pages) cycles Light → Dark → System, with a tooltip naming the current choice; the avatar menu has the segmented control.
+- **Where:** inside the app, only the avatar menu's segmented control (decision 11; never a header button). On the landing and sign-in pages, which have no avatar menu, an icon cycles Light → Dark → System, with a tooltip naming the current choice.
 - **One stored choice:** `localStorage` key `appearance` (`light` | `dark` | `system`) and an `appearance` cookie so the server renders the right class before the first paint, the same for the landing, sign-in pages and the app. A signed-in person's choice is also saved on their account.
 - **How:** the `.dark` class on `<html>`; System follows `prefers-color-scheme` through script only, never in CSS ([design-system.md](design-system.md)). Print and exports stay light.
 
@@ -193,6 +194,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] Drag the window from 1920 px down to 280 px (and zoom 50% to 400%), with the Lumi panel shut and open: no button or crumb overlaps another or leaves the bar, the page title always shows (on its own row below 640 px), and the earlier crumbs and labels fold as in [Header](#header-inside-the-app).
 - [ ] The sidebar has the same widths, top block, active item, bottom and drawer; only its menu items (and Learn's colour) differ. Hovering or clicking the sidebar logo opens no FBS apps panel; the header's grid button does.
 - [ ] Sign out is the last item of the avatar menu, says Sign out, and is nowhere else.
+- [ ] Inside the app the header has no theme button; the avatar menu has the Light / Dark / System control (decision 11).
 - [ ] Changing the theme on the landing page carries into the app, and System follows the device.
 - [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
 
@@ -210,6 +212,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Header responsive by its own width: breadcrumbs on a second row below 40 rem, labels from 64 rem, search box from 80 rem, nothing overlaps from 280 to 1920 px (2026-12-04).
 - [x] Sidebar on short and narrow screens: one scrolling column under 640 px tall, the drawer at most the screen less 48 px wide (2026-12-04).
 - [x] Landing bar fits small phones (360 px and under tightens, never hides Sign in); no sideways scroll from 280 px (2026-12-04).
+- [x] Header: the theme button is gone; the avatar menu's Light / Dark / System control is the only one inside the app (`AppHeader.tsx`, 2026-12-07).
 - [ ] Theme: System choice; one stored key for the landing and the app (today `landing-theme` and `fca-theme`).
 
 ### FBS Pay
@@ -258,7 +261,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Landing header: a menu button below 1024 px.
 - [ ] Sign in: a theme switch.
 - [ ] Header: search moves from the sidebar into the header; the business name to the sidebar's context card; the plan pill into the app slot.
-- [ ] Theme: dark mode inside the app (every screen needs its dark values first), then the switch in the header and avatar menu.
+- [ ] Theme: dark mode inside the app (every screen needs its dark values first), then the switch in the avatar menu (decision 11).
 
 ## Open questions
 
