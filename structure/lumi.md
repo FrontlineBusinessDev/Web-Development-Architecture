@@ -5,7 +5,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every FBS app with an assistant.
 - **Reference:** **FBS Learn** (the character, the chat and the signed-out window) and **FBS Pay** (the panel header and the Make wider toggle). Not FBS People's glasses-and-tie Lumi any more.
 - **Sources:** an audit of the five apps' code on 2026-12-04; Learn `resources/js/components/agent/*` (`LumiMascot`, `AgentLauncher`, `AgentPanel`, `ComposerExtras`), `components/auth/SupportChat.tsx`; Pay `resources/js/ops/features/lumi/*`, `landing/LumiGuide.tsx`; design profile D10 in [../rules/system-rules.md](../rules/system-rules.md); [app-shell.md](app-shell.md).
-- **Last updated:** 2026-12-04
+- **Last updated:** 2026-12-07
 
 ## Decisions (2026-12-04)
 
@@ -108,10 +108,10 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 
 ### FBS Pay
 
-- [ ] Character: the PNG money bag becomes the SVG Lumi in green with the peso coins; the coin animation moves into the `think` mood.
-- [ ] Header button: the filled "Ask Lumi" button becomes the outlined pill; `Ctrl K` → `Ctrl J`.
-- [ ] Panel: Learn's chat layout (thread, bubbles, textarea composer, Copy, Answer again) in place of the one question / one answer view; guide answers show as **From the guide** rows inside Lumi's bubble; the header and Make wider stay.
-- [ ] Signed-out: `LumiGuide` becomes the shared window (48 px bubble, 340 × 460), and it is added to the sign-in, forgot and reset password pages.
+- [x] Character: the PNG money bag becomes the SVG Lumi in green with the peso coins; the coin animation moves into the `think` mood (`features/lumi/components/LumiMascot.tsx`, the brand tokens so a company's logo colours follow; 2026-12-07).
+- [x] Header button: the filled "Ask Lumi" button becomes the outlined pill; `Ctrl K` → `Ctrl J` (`LumiButton.tsx`, icon only below 44 rem of the header; 2026-12-07).
+- [x] Panel: Learn's chat layout (thread, bubbles, textarea composer, Copy, Answer again) in place of the one question / one answer view; guide answers show as **From the guide** rows inside Lumi's bubble; the header and Make wider stay (`useLumiThread`, `LumiTurnView`, `LumiComposer`: placeholder "Ask Lumi…", one line "{N} answers left · AI can be wrong · don't type names, salaries or IDs"; 2026-12-07).
+- [x] Signed-out: `LumiGuide` becomes the shared window (48 px bubble, 340 × 460), and it is added to the sign-in, forgot and reset password pages (and two-step; `AuthLumi.tsx`, questions per page in `landing/lumiGuideTopics.ts`; on the landing above the floating Back to top; 2026-12-07).
 
 ### FBS People
 

@@ -4,7 +4,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every other FBS app and every new project.
 - **Sources:** an audit of the five apps' code on 2026-12-04 (landing headers, auth pages, top bars, sidebars, account menus, theme toggles); the decisions of 2026-12-04 below; design profile D1, D5, D10 and D11 in [../rules/system-rules.md](../rules/system-rules.md); [design-system.md](design-system.md); [tenancy-and-auth.md](tenancy-and-auth.md) (account chooser); [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
-- **Last updated:** 2026-12-04
+- **Last updated:** 2026-12-07
 
 ## Decisions (2026-12-04)
 
@@ -283,16 +283,16 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 
 ### FBS Pay
 
-- [ ] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10).
-- [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
+- [x] Launcher: the sidebar logo opens nothing (no hover panel, no chevron); the FBS apps grid is in the header only (decision 10; since 2026-11-27, checked 2026-12-07).
+- [x] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up (`Topbar.tsx` is `@container/header`; the menus, the FBS apps panel, its tooltips and dialogs render in `<body>`; 2026-12-07). Breadcrumbs and search are still to come (the Header item below).
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: header reordered (theme · Try the demo · Sign in · Start free) and Sign in kept in the bar on phones; the bar stays light on scroll (today dark brand); hero Install the app · Register your company → → Start free · Try the demo, Install the app as the link; every Register button → Start free to `/signup`.
-- [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google.
+- [ ] Words: Log in / Log out → Sign in / Sign out; Register now → Start free; Log In → → Sign in; Sign in with Google → Continue with Google. Done 2026-12-07: Sign out (avatar menu), the sign-in page (Welcome back, Sign in, Continue with Google / Microsoft), Back to sign in, the landing's Sign in. Left: Register now in the landing header and hero (waits for `/signup`).
 - [ ] Sign up: its own `/signup` page instead of the landing's `#register` section; a Create an account link on sign-in; a theme switch on sign-in.
 - [ ] Header: 64 → 56 px; add breadcrumbs and search; bell and the apps grid move from the sidebar into the header; company and branch move to the sidebar's context card.
 - [ ] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px.
-- [ ] Theme: menu Light · System · Dark, icon Light ↔ Dark (decision 12); one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
-- [ ] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes (both shared emails instead); Frontline's logo above the family line and its services in Company.
+- [x] Theme: menu Light · System · Dark, icon Light ↔ Dark (decision 12); one stored key `appearance` (localStorage and cookie, `resources/js/lib/theme.ts`, `partials/theme-head.blade.php`; `fbs-ops-theme` read once and removed; `/settings/appearance` retired); no theme button in the header (decision 11); the theme icon on the landing and sign-in pages (2026-12-07).
+- [x] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes (both shared emails instead); Frontline's logo above the family line and its services in Company. Done 2026-12-07 (`landing/LandingFooter.tsx`, `landing/fbsCompany.ts`, `landing/ClosingBand.tsx`, a floating `landing/BackToTop.tsx`); Start free scrolls to the landing's `#register` until Pay has `/signup`.
 
 ### FBS People
 
