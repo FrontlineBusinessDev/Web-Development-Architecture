@@ -22,7 +22,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 | 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
 | 11 | Theme inside the app | Only in the avatar menu (the Light / Dark control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
 | 12 | Light · System · Dark in the menu | The avatar menu's control offers **Light, System, Dark**, System in the middle (owner, 2026-12-07, revised the same day: System is back). The icon button on the landing and sign-in pages toggles Light ↔ Dark only, from the theme on screen. System follows the device and repaints when the device changes. |
-| 13 | Landing footer | One footer for every landing page ([Landing footer](#landing-footer)): brand with the family line "FBS {App} is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc.", then Product · Company · Account · Contact us, an optional notice and the legal row (owner, 2026-12-07; FBS Learn is the reference). |
+| 13 | Landing footer | One footer for every landing page ([Landing footer](#landing-footer)): brand with Frontline's logo above the family line "FBS {App} is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc.", then Product · Company · Account · Contact us, an optional notice and the legal row (owner, 2026-12-07; FBS Learn is the reference). |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -109,15 +109,16 @@ The audit of 2026-12-07 found the five footers close in content but different in
 1. **Brand:**
     - The app's logo lockup, linking to the top of the page.
     - One sentence on what the app is for (the tagline, about 110 characters at most).
+    - **Frontline's logo** (the white `frontline-logo-white.png`, 128 px wide, `alt` "Frontline Business Solutions, Inc. (opens in a new tab)"), linking to frontlinebusiness.com.ph in a new tab, directly above the family line (owner, 2026-12-07).
     - **The family line, word for word:** "FBS {App} is part of FBS Suites, a family of business apps by [Frontline Business Solutions, Inc.](https://frontlinebusiness.com.ph/)". The company name is the link and opens in a new tab (owner, 2026-12-07).
     - The social icons, in this order: Facebook, LinkedIn, YouTube, Instagram, TikTok. Each is a 40 px round button with `aria-label` "{Network} (opens in a new tab)".
 2. **Product:** links to the landing's own sections, in page order, only the ones the page shows (Features, Product tour, Plans & pricing, Pricing calculator, FAQ). Never a link into the app.
-3. **Company:** About Frontline (frontlinebusiness.com.ph, new tab) · Contact us (jumps to the Contact us block). Add FBS Suites when the landing has a suite section.
+3. **Company:** About Frontline (frontlinebusiness.com.ph) · Frontline's services: Web Solutions · Virtual Assistant Solutions · Accounting Solutions · Learning Center Solutions (each its page on frontlinebusiness.com.ph; all new tab) · Contact us (jumps to the Contact us block). Add FBS Suites when the landing has a suite section. The old "Quick links" column is folded in here (owner, 2026-12-07); its "Subscribe to our newsletter" (it only opened the home page) and "Payment" (Frontline's own payment page, easily taken for the app's billing) are not carried over.
 4. **Account:** Start free · Sign in · Try the demo (only where the app has a demo) · Forgot password. Signed in: **Open FBS {App}** instead of the first two.
 5. **Contact us:** in an `<address>`:
     - Address, which opens Google Maps.
     - Main & Accounting Office, Company phone and Web & LCS Office, as `tel:` links.
-    - Email: one shared role address, `marketing@frontlinebusiness.com.ph`, never a person's own.
+    - Email, both shared role addresses (owner, 2026-12-07): **General inquiries** `contact@frontlinebusiness.com.ph` · **Sales** `marketing@frontlinebusiness.com.ph`, as `mailto:` links. Never a person's own address.
 6. **Notice (optional):** one bordered line above the legal row for what the law or the product needs said (FBS Stock's "not a BIR-accredited POS" disclaimer). Staff set it in the landing editor where the app has one.
 7. **Legal row:**
     - "© {year} Frontline Business Solutions, Inc. All rights reserved." The year is worked out when the page renders, never typed.
@@ -131,16 +132,18 @@ The audit of 2026-12-07 found the five footers close in content but different in
 | Company | Frontline Business Solutions, Inc. · https://frontlinebusiness.com.ph |
 | Address | Baloc road, Brgy. San Ignacio, San Pablo City, Laguna, 4000 |
 | Phones | Main & Accounting Office (049) 501 3592 · Company phone (+63) 927 168 6810 · Web & LCS Office (049) 530-2112 |
-| Email | marketing@frontlinebusiness.com.ph |
+| Logo | /images/brand/frontline-logo-white.png (640 × 209, shown 128 px wide) |
+| Email | General inquiries contact@frontlinebusiness.com.ph · Sales marketing@frontlinebusiness.com.ph |
+| Services | Web Solutions /webapp-hris?id=2 · Virtual Assistant Solutions /va-administrative?id=13 · Accounting Solutions /accounting-bookkeeping?id=12 · Learning Center Solutions /college-ojt?id=8 (on frontlinebusiness.com.ph) |
 | Social | facebook.com/frontline.business · linkedin.com/company/frontline-business-solutions-inc · youtube.com/@frontlinebusinesssolutions6578 · instagram.com/frontline.business · tiktok.com/@frontlinebusinessinc |
 | Legal | /privacy · /terms · https://frontlinebusiness.com.ph/eula |
 
 **Rules:**
 
-- **One credit.** The family line is the only mention of Frontline in the brand block: no "A product of" logo, no "Powered by", no "under FBS Suites".
+- **One credit.** Frontline's logo and the family line under it are the one credit in the brand block, read together ("who" and "how"): no "A product of" logo or chip, no "Powered by", no "under FBS Suites".
 - **Nothing else in the footer.** No call to action: the closing band sits above the footer ([Landing buttons](#landing-buttons)). No Back to top: the floating one (rule 42) does that.
 - **Words** as in [Words](#words): Sign in, Start free, Try the demo, Terms and Conditions.
-- **External links** open a new tab with `rel="noopener noreferrer"`, show a small ↗, and tell a screen reader "(opens in a new tab)".
+- **External links** open a new tab with `rel="noopener noreferrer"`, show a small ↗ that stays on the line of the last word (never alone on a line), and tell a screen reader "(opens in a new tab)".
 - **Markup:**
     - `<footer>` around it all.
     - The three link columns inside one `<nav aria-label="Footer">`, each column title an `h2`.
@@ -276,7 +279,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Landing bar fits small phones (360 px and under tightens, never hides Sign in); no sideways scroll from 280 px (2026-12-04).
 - [x] Header: the theme button is gone; the avatar menu's Light / Dark control is the only one inside the app (`AppHeader.tsx`, 2026-12-07).
 - [x] Theme: the icon button toggles Light ↔ Dark (`ThemeToggle`, `lib/theme.ts` `nextTheme`), the avatar menu's `ThemeSegmented` is Light · System · Dark; one stored key `appearance` for the landing and the app (2026-12-07).
-- [x] Landing footer: the reference (`LandingFooter.tsx`, `lib/fbsCompany.ts`); Frontline's logo and the Quick links to Frontline's services gave way to the app's lockup, the family line and the Company column; the editor's footer text is the optional notice (2026-12-07).
+- [x] Landing footer: the reference (`LandingFooter.tsx`, `lib/fbsCompany.ts`): the app's lockup, Frontline's logo above the family line, Frontline's four services in the Company column, both emails; the editor's footer text is the optional notice (2026-12-07).
 
 ### FBS Pay
 
@@ -289,7 +292,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header: 64 → 56 px; add breadcrumbs and search; bell and the apps grid move from the sidebar into the header; company and branch move to the sidebar's context card.
 - [ ] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px.
 - [ ] Theme: menu Light · System · Dark, icon Light ↔ Dark (decision 12); one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
-- [ ] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes.
+- [ ] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes (both shared emails instead); Frontline's logo above the family line and its services in Company.
 
 ### FBS People
 
@@ -303,7 +306,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
 - [ ] Sidebar: Collapse row instead of the edge handle; the phone drawer opens from the header's menu button, not the logo; the active item drops the ring and icon tile.
 - [ ] Theme: menu Light · System · Dark (System in the middle), icon Light ↔ Dark (decision 12); the old 2.x shell is retired.
-- [ ] Landing footer: "FBS People is a product of Frontline Business Solutions Inc. under FBS Suites." → the family line "FBS People is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc."; Company (Start free, Try the live demo, FAQs, Contact us) → About Frontline, Contact us, with Start free and Try the demo in Account; "© 2026" → the current year; Terms → Terms and Conditions.
+- [ ] Landing footer: "FBS People is a product of Frontline Business Solutions Inc. under FBS Suites." → the family line "FBS People is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc."; Company (Start free, Try the live demo, FAQs, Contact us) → About Frontline, Contact us, with Start free and Try the demo in Account; "© 2026" → the current year; Terms → Terms and Conditions; Frontline's logo above the family line, its services in Company, both shared emails.
 
 ### FBS Work
 
@@ -315,7 +318,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
 - [ ] Theme: menu Light · System · Dark (System in the middle), icon Light ↔ Dark (decision 12).
-- [ ] Landing footer: add the Company column (About Frontline moves there from Account); the "A product of" logo → the family line; the footer's Back to top goes; Log in → Sign in; the personal email goes; Privacy and Terms point to the app's own `/privacy` and `/terms`, Terms of Service → Terms and Conditions.
+- [ ] Landing footer: add the Company column (About Frontline moves there from Account); the "A product of" logo → the family line; the footer's Back to top goes; Log in → Sign in; the personal email goes; Privacy and Terms point to the app's own `/privacy` and `/terms`, Terms of Service → Terms and Conditions; Frontline's logo above the family line, its services in Company, both shared emails.
 
 ### FBS Connect
 
@@ -328,13 +331,13 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sign in: a theme switch.
 - [ ] Header: search moves from the sidebar into the header; the business name to the sidebar's context card; the plan pill into the app slot.
 - [ ] Theme: dark mode inside the app (every screen needs its dark values first), then the switch in the avatar menu (decision 11).
-- [ ] Landing footer: the "A product of" logo and "Powered by" → the family line; Account's "Create an account Free" → Start free, plus Try the demo where there is one; Company keeps About Frontline and Contact us (Product suite moves to Product while the section stays).
+- [ ] Landing footer: the "A product of" logo and "Powered by" → the family line; Account's "Create an account Free" → Start free, plus Try the demo where there is one; Company keeps About Frontline and Contact us and gains Frontline's services (Product suite moves to Product while the section stays); Frontline's logo above the family line; both shared emails.
 
 ### FBS Stock
 
 Not in the shell audit of 2026-12-04; only the footer was checked (2026-12-07).
 
-- [ ] Landing footer: the BIR disclaimer becomes the footer's notice line (same words); the "A product of" logo → the family line; add the Company column (About Frontline moves there from Account); Log in → Sign in; the personal email goes; Terms of Service → Terms and Conditions; add the EULA link.
+- [ ] Landing footer: the BIR disclaimer becomes the footer's notice line (same words); the "A product of" logo → the family line; add the Company column (About Frontline moves there from Account); Log in → Sign in; the personal email goes; Terms of Service → Terms and Conditions; add the EULA link; Frontline's logo above the family line, its services in Company, both shared emails.
 
 ## Open questions
 
