@@ -1,6 +1,6 @@
 # App shell
 
-The frame every FBS app shares: the landing header's buttons, the sign-in and sign-up pages, and, inside the app, the header, the sidebar frame, the account menu, sign-out and the theme switch. **Only two things differ from app to app: the sidebar's menu items and the page content on the right, below the header** (system rule 80).
+The frame every FBS app shares: the landing header's buttons, the landing footer, the sign-in and sign-up pages, and, inside the app, the header, the sidebar frame, the account menu, sign-out and the theme switch. **Only two things differ from app to app: the sidebar's menu items and the page content on the right, below the header** (system rule 80).
 
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every other FBS app and every new project.
 - **Sources:** an audit of the five apps' code on 2026-12-04 (landing headers, auth pages, top bars, sidebars, account menus, theme toggles); the decisions of 2026-12-04 below; design profile D1, D5, D10 and D11 in [../rules/system-rules.md](../rules/system-rules.md); [design-system.md](design-system.md); [tenancy-and-auth.md](tenancy-and-auth.md) (account chooser); [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
@@ -22,6 +22,7 @@ The frame every FBS app shares: the landing header's buttons, the sign-in and si
 | 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
 | 11 | Theme inside the app | Only in the avatar menu (the Light / Dark control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
 | 12 | Light and Dark only | Every theme switch offers **Light and Dark, never System** (owner, 2026-12-07): the icon button toggles between the two, the avatar menu's control has two choices. Before a person's first choice the app follows the device, but System is not something they can pick. |
+| 13 | Landing footer | One footer for every landing page ([Landing footer](#landing-footer)): brand with the family line "FBS {App} is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc.", then Product · Company · Account · Contact us, an optional notice and the legal row (owner, 2026-12-07; FBS Learn is the reference). |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -32,6 +33,7 @@ The shell is one set of shared components, not five copies of a description. Cop
 | Component | Covers |
 |---|---|
 | `LandingHeader` | The landing page's header and auth buttons |
+| `LandingFooter` | The landing page's footer and the company's details ([Landing footer](#landing-footer)) |
 | `AuthLayout` | Sign in, sign up, forgot and reset password, the two-step code page, kept accounts |
 | `AppShell` | Header, sidebar frame, phone drawer, collapse |
 | `AccountMenu` | Avatar menu, Switch FBS app, kept accounts, Sign out |
@@ -64,6 +66,7 @@ Where the components live (one package for both UI kits, or one copy per kit kep
 | New to FBS {App}? Create an account | New here?, New store? |
 | Already have an account? Sign in | Back to log in |
 | Light, Dark | System, Follow device, Dark mode / Light mode |
+| Terms and Conditions, Privacy Policy | Terms, Terms of Service, Privacy |
 
 Sentence case everywhere (D10). Button labels carry no trailing arrow except the landing's Start free.
 
@@ -87,13 +90,69 @@ Sign-up has one name, one look and one place in every button group on the landin
 | Hero | **Start free** (filled) · Try the demo (outline). Under them, a small text link **Install the app** (rule 26); inside the installed app it is hidden. |
 | Plan cards | One full-width button at the bottom of every card. Free: **Start free**. Paid: **Choose {Plan}** (goes to `/signup?plan={key}`). The recommended plan's button is filled, the others outlined. While paid plans are closed: **Coming soon** (disabled). Custom: **Contact us**. |
 | Closing band (above the footer) | **Start free** (filled) · Try the demo (outline), the same pair as the hero, then "Already have an account? **Sign in**" under them. |
-| Footer | An "Account" column: Sign in, Start free, Try the demo (text links). |
+| Footer | An "Account" column: Start free, Sign in, Try the demo, Forgot password (text links); the rest in [Landing footer](#landing-footer). |
 | Phone (390 px) | Button pairs stack full width, **Start free** on top. |
 
 - **One sign-up page:** every Start free and Choose {Plan} opens `/signup`; never a sign-up form inside the landing page.
 - **Exactly these labels:** no arrows, emoji or extra words ("Start free →", "Register your company →", "Start your free trial"), so the button reads the same in every app.
 - **Try the demo** is always the outlined partner of Start free, and only where the app has a demo. Without a demo, Start free stands alone.
 - **Signed in:** every Start free becomes **Open FBS {App}**, same place and look.
+
+## Landing footer
+
+One footer on every FBS landing page (decision 13): one component and one copy of the company's details. Only the tagline, the Product links and an optional notice change from app to app; the look follows the app's own colours. **Reference: FBS Learn** `resources/js/pages/public/LandingFooter.tsx` and `resources/js/lib/fbsCompany.ts` (2026-12-07).
+
+The audit of 2026-12-07 found the five footers close in content but different in detail: four apps put their own logo in the brand block and Learn put Frontline's; the credit was "A product of Frontline" as a logo, a chip or a sentence, and Pay and Connect added "Powered by" on top; Pay, Stock and Work said Log in; the contact email was one of three addresses, one of them a person's; Terms was "Terms", "Terms and Conditions" or "Terms of Service"; People typed the year; Pay and Work put a Back to top button and Pay a call to action inside the footer.
+
+**Desktop (from 1100 px), left to right:** Brand · Product · Company · Account · Contact us. Under them the notice (when set), then the legal row.
+
+1. **Brand:**
+    - The app's logo lockup, linking to the top of the page.
+    - One sentence on what the app is for (the tagline, about 110 characters at most).
+    - **The family line, word for word:** "FBS {App} is part of FBS Suites, a family of business apps by [Frontline Business Solutions, Inc.](https://frontlinebusiness.com.ph/)". The company name is the link and opens in a new tab (owner, 2026-12-07).
+    - The social icons, in this order: Facebook, LinkedIn, YouTube, Instagram, TikTok. Each is a 40 px round button with `aria-label` "{Network} (opens in a new tab)".
+2. **Product:** links to the landing's own sections, in page order, only the ones the page shows (Features, Product tour, Plans & pricing, Pricing calculator, FAQ). Never a link into the app.
+3. **Company:** About Frontline (frontlinebusiness.com.ph, new tab) · Contact us (jumps to the Contact us block). Add FBS Suites when the landing has a suite section.
+4. **Account:** Start free · Sign in · Try the demo (only where the app has a demo) · Forgot password. Signed in: **Open FBS {App}** instead of the first two.
+5. **Contact us:** in an `<address>`:
+    - Address, which opens Google Maps.
+    - Main & Accounting Office, Company phone and Web & LCS Office, as `tel:` links.
+    - Email: one shared role address, `marketing@frontlinebusiness.com.ph`, never a person's own.
+6. **Notice (optional):** one bordered line above the legal row for what the law or the product needs said (FBS Stock's "not a BIR-accredited POS" disclaimer). Staff set it in the landing editor where the app has one.
+7. **Legal row:**
+    - "© {year} Frontline Business Solutions, Inc. All rights reserved." The year is worked out when the page renders, never typed.
+    - Privacy Policy · Terms and Conditions (the app's own `/privacy` and `/terms` pages) · EULA (frontlinebusiness.com.ph/eula, new tab).
+    - Then any links the landing editor adds.
+
+**The shared values** (keep them identical in every app; change them here first, then in each app):
+
+| Value | Text |
+|---|---|
+| Company | Frontline Business Solutions, Inc. · https://frontlinebusiness.com.ph |
+| Address | Baloc road, Brgy. San Ignacio, San Pablo City, Laguna, 4000 |
+| Phones | Main & Accounting Office (049) 501 3592 · Company phone (+63) 927 168 6810 · Web & LCS Office (049) 530-2112 |
+| Email | marketing@frontlinebusiness.com.ph |
+| Social | facebook.com/frontline.business · linkedin.com/company/frontline-business-solutions-inc · youtube.com/@frontlinebusinesssolutions6578 · instagram.com/frontline.business · tiktok.com/@frontlinebusinessinc |
+| Legal | /privacy · /terms · https://frontlinebusiness.com.ph/eula |
+
+**Rules:**
+
+- **One credit.** The family line is the only mention of Frontline in the brand block: no "A product of" logo, no "Powered by", no "under FBS Suites".
+- **Nothing else in the footer.** No call to action: the closing band sits above the footer ([Landing buttons](#landing-buttons)). No Back to top: the floating one (rule 42) does that.
+- **Words** as in [Words](#words): Sign in, Start free, Try the demo, Terms and Conditions.
+- **External links** open a new tab with `rel="noopener noreferrer"`, show a small ↗, and tell a screen reader "(opens in a new tab)".
+- **Markup:**
+    - `<footer>` around it all.
+    - The three link columns inside one `<nav aria-label="Footer">`, each column title an `h2`.
+    - The contact details inside `<address>`.
+    - Phone and email as `tel:` / `mailto:` links.
+- **Responsive:**
+    - Below 1100 px: brand and Contact us side by side, the link columns as a full row under them, the legal row stacked on the left.
+    - Below 760 px: one column.
+    - Below 420 px: the link columns two by two.
+    - No sideways scroll from 280 px.
+    - Every link at least 32 px tall; text at least 4.5:1 on the footer.
+- **Room for what floats:** below 1100 px the footer leaves 8 rem under the legal row, so Lumi's bubble and Back to top never cover a link.
 
 ## Sign in
 
@@ -198,6 +257,7 @@ Open each app side by side, in light, dark and at 390 px:
 - [ ] Inside the app the header has no theme button; the avatar menu has the Light / Dark control (decision 11).
 - [ ] No theme switch anywhere offers System: the icon toggles Light ↔ Dark, the avatar menu has two choices (decision 12).
 - [ ] Changing the theme on the landing page carries into the app, and a first visit follows the device.
+- [ ] The landing footers match part for part ([Landing footer](#landing-footer)): the family line word for word, the same columns in the same order, the same contact details and legal row, the current year, nothing under the floating buttons at 280, 375, 820 and 1440 px.
 - [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
 
 ## What each app changes
@@ -216,6 +276,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Landing bar fits small phones (360 px and under tightens, never hides Sign in); no sideways scroll from 280 px (2026-12-04).
 - [x] Header: the theme button is gone; the avatar menu's Light / Dark control is the only one inside the app (`AppHeader.tsx`, 2026-12-07).
 - [x] Theme: Light / Dark only, no System (`ThemeToggle`, `ThemeSegmented`, `lib/theme.ts` `nextTheme`); one stored key `appearance` for the landing and the app (2026-12-07).
+- [x] Landing footer: the reference (`LandingFooter.tsx`, `lib/fbsCompany.ts`); Frontline's logo and the Quick links to Frontline's services gave way to the app's lockup, the family line and the Company column; the editor's footer text is the optional notice (2026-12-07).
 
 ### FBS Pay
 
@@ -228,6 +289,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header: 64 → 56 px; add breadcrumbs and search; bell and the apps grid move from the sidebar into the header; company and branch move to the sidebar's context card.
 - [ ] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px.
 - [ ] Theme: Light / Dark only (no System); one stored key (today `fbs-ops-theme`, `appearance` and the old `/settings/appearance` page).
+- [ ] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes.
 
 ### FBS People
 
@@ -241,6 +303,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
 - [ ] Sidebar: Collapse row instead of the edge handle; the phone drawer opens from the header's menu button, not the logo; the active item drops the ring and icon tile.
 - [ ] Theme: Light / Dark only, the phone menu's System choice removed; the old 2.x shell is retired.
+- [ ] Landing footer: "FBS People is a product of Frontline Business Solutions Inc. under FBS Suites." → the family line "FBS People is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc."; Company (Start free, Try the live demo, FAQs, Contact us) → About Frontline, Contact us, with Start free and Try the demo in Account; "© 2026" → the current year; Terms → Terms and Conditions.
 
 ### FBS Work
 
@@ -252,6 +315,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Sidebar: 240 → 256 px; fold to 72 px with a Collapse row.
 - [ ] Theme: Light / Dark only, no System choice.
+- [ ] Landing footer: add the Company column (About Frontline moves there from Account); the "A product of" logo → the family line; the footer's Back to top goes; Log in → Sign in; the personal email goes; Privacy and Terms point to the app's own `/privacy` and `/terms`, Terms of Service → Terms and Conditions.
 
 ### FBS Connect
 
@@ -264,6 +328,13 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sign in: a theme switch.
 - [ ] Header: search moves from the sidebar into the header; the business name to the sidebar's context card; the plan pill into the app slot.
 - [ ] Theme: dark mode inside the app (every screen needs its dark values first), then the switch in the avatar menu (decision 11).
+- [ ] Landing footer: the "A product of" logo and "Powered by" → the family line; Account's "Create an account Free" → Start free, plus Try the demo where there is one; Company keeps About Frontline and Contact us (Product suite moves to Product while the section stays).
+
+### FBS Stock
+
+Not in the shell audit of 2026-12-04; only the footer was checked (2026-12-07).
+
+- [ ] Landing footer: the BIR disclaimer becomes the footer's notice line (same words); the "A product of" logo → the family line; add the Company column (About Frontline moves there from Account); Log in → Sign in; the personal email goes; Terms of Service → Terms and Conditions; add the EULA link.
 
 ## Open questions
 
