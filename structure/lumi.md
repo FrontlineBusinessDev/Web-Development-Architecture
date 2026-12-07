@@ -70,7 +70,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 - An auto-growing textarea, at most 6 lines (144 px), with the send button (square, accent, `Send` icon) on its right.
 - **Placeholder:** "Ask Lumi…", plus " / commands, @ people" where the app has them. It fits on one line in the 400 px panel (owner 2026-12-04); never a hint long enough to wrap.
 - Paperclip (files up to 5 MB, drag and drop, paste) and microphone where the app supports them; up-arrow recalls the last question.
-- **One line under it, always:** "AI can make mistakes. Double-check replies." plus the app's privacy sentence ("Your school can review these chats." / "Lumi can't see your data: don't type names, salaries or IDs."). When credits run low it starts with "{N} AI credits left · ".
+- **One line under it, always, never wrapping in the 400 px panel:** "AI can be wrong · " plus the app's short privacy phrase ("your school can review these chats" / "don't type names, salaries or IDs"). When credits run low it starts with "{N} credits left · " ("No AI credits left · " at none). It truncates as a safety net, and its tooltip holds the whole line plus "Double-check replies." (Learn, 2026-12-07: the longer two-sentence wording wrapped to two lines at 400 px.)
 - In a demo: "Demo mode · simulated answers, nothing is sent to the AI." (rule 14).
 
 ## Signed-out Lumi (landing and auth pages)
@@ -93,6 +93,7 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 - [ ] Open What I remember, Saved reports and Chat history with the panel docked (1440 px and up), sliding over the page and on a 390 px phone: each menu shows whole, inside the panel, nothing cut off on the left.
 - [ ] `grep -rniE "ai assistant|ask ai|chat with us|sparkles|support chat" resources/js` finds no assistant that a person sees.
 - [ ] With the panel at 400 px, the empty composer is one line high: its placeholder never wraps.
+- [ ] With the panel at 400 px and credits low, the line under the composer is one line and not cut off.
 
 ## What each app changes
 
@@ -101,8 +102,9 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 - [x] Header button: label **Ask Lumi**, `Ctrl J` (`AgentLauncher.tsx`).
 - [x] Panel: 56 px header; Make wider toggle (`usePanelWidth`, remembered) (2026-12-04).
 - [x] Composer: the placeholder "Ask Lumi… / commands, @ people" fits on one line in the 400 px panel (2026-12-04).
-- [ ] Panel: the header's subtitle line; Lumi's bubble on the `sub` surface with markdown (today the same orange as yours, plain text).
-- [ ] Signed-out: `SupportChat` header and tooltip say **Lumi** / "Ask Lumi" (today "Support" / "Help & support"); a subtitle per page.
+- [x] Panel: the header's subtitle line ("Sees what you can see in {school}"); Lumi's bubble on the `sub` surface (Learn's `neutral-100`) with markdown (`LumiMarkdown`) (checked 2026-12-07).
+- [x] Composer: the line under it fits on one line at 400 px ("50 credits left · AI can be wrong · your school can review these chats", 376 px) (2026-12-07).
+- [x] Signed-out: `SupportChat` header and tooltip say **Lumi** / "Ask Lumi"; a subtitle per page (`subtitleFor`) (checked 2026-12-07).
 
 ### FBS Pay
 

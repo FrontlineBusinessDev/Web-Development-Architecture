@@ -144,6 +144,7 @@ Sign-up has one name, one look and one place in every button group on the landin
     - **Breadcrumbs:** the crumb list is its own container and takes the space left; the earlier crumbs show only while it is 22 rem or wider; every crumb truncates with an ellipsis (the earlier ones first, never below 40 px) and shows its full text as a tooltip. The list clips (`overflow: hidden`), so it never runs under the search or the buttons.
     - The right-hand buttons never shrink; the breadcrumbs give way first.
 - Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
+- **Dialogs and panels opened from the header go into `<body>` (a portal).** The header is translucent with `backdrop-filter`, which makes it the box a `position: fixed` child fills, so a dialog left inside it sits on the 52 px header, cut off at the top, instead of the middle of the screen (Learn, 2026-12-07: the FBS apps "Request" question). The launcher panel, its tooltips and its dialogs all render in `<body>`.
 
 ## Avatar menu
 
