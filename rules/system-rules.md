@@ -2028,7 +2028,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
     - Build the shell once as shared components (`LandingHeader`, `LandingFooter`, `AuthLayout`, `AppShell`, `AccountMenu`, `ThemeSwitch`); an app passes in only its menu, its pages, its name and logo, and its header app slot.
     - Use the words in app-shell.md's word list: Sign in, Sign out, Start free, Create account, Try the demo, Continue with Google, Keep me signed in.
     - Put Sign out last in the avatar menu at the top right; put app-specific header items only in the app slot; put the tenant switcher in the context card under the sidebar logo.
-    - Offer Light and Dark only (never System; the first visit follows the device), stored once for the landing, sign-in and app.
+    - The avatar menu offers Light · System · Dark (System in the middle); icon buttons toggle Light ↔ Dark; the first visit follows the device; one stored choice for the landing, sign-in and app.
 - **Don't:**
     - Restyle, reorder or rename a shell part in one app, or keep an app's own top bar, sidebar or account menu beside the shared one.
     - Put sign-out, the account or a profile card in the sidebar.
