@@ -200,7 +200,8 @@ The audit of 2026-12-07 found the five footers close in content but different in
     8. **FBS apps grid**
     9. **Avatar** with name and role (name and role from 1024 px), always last
 - **No theme button in the header** (decision 11): light and dark are chosen in the avatar menu.
-- Every icon button: 36 px square, the same border and radius, a tooltip, `aria-label`.
+- Every icon button: 36 px square, plain (no border or fill, 6 px radius, a faint tint on hover, a 20 px icon), a tooltip, `aria-label`. The FBS apps grid, the app slot's items and the Ask Lumi pill keep a 1 px border (FBS Learn, 2026-12-08).
+- **The page below the header:** 24 px padding (16 px on a phone).
 - On a phone the bar keeps the menu button, the last crumb, the app slot (if any), the bell, the FBS apps grid (the only launcher, decision 10) and the avatar; search, Lumi and help move into the avatar menu or the drawer.
 - **Responsive by the bar's own width, never the screen's** (decided 2026-12-04): the breakpoints are container queries on the header, so it folds the same way when the window is resized, the page is zoomed (400% on a 1280 px screen is a 320 px bar) or the open Lumi panel narrows it. Nothing in the bar overlaps, spills or is cut to nothing at any width from 280 px:
     - **Below 40 rem (640 px):** two rows: the buttons on the first, the breadcrumbs on a full-width second row, so the page title always shows. Below about 300 px the buttons may wrap onto a row of their own; they never shrink or overlap.
@@ -232,7 +233,7 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 - **Colour:** the app's `side` token (light in every app except FBS Learn's school colour, decision 4), with a 1 px right border.
 - **Top block:** 56 px, the same height as the header so their lines meet: the logo and app name, and nothing else. The logo opens no launcher (no hover panel, no chevron): the FBS apps grid is only in the header (decision 10, [launcher](../integrations/fbs-app-launcher.md)).
 - **Context card** (decision 7), under the logo, when the person has a tenant, branch or workspace to switch: its name and a chevron; a menu of the choices. Hidden when there is only one.
-- **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall with an 18 px stroke icon, the label and an optional count badge; at most one level of sub-items.
+- **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall, 8 px in from the sidebar's edges, with an 18 px stroke icon, a 12 px gap, the label at 13 px (semibold when active), a 6 px radius and an optional count badge; the first group is **Overview** (the dashboard), so its crumb reads Overview › Dashboard; at most one level of sub-items.
 - **Active item:** the accent's soft tint, accent text and icon, and a 3 px accent bar on the left. The same for every role. Hover is a faint tint.
 - **Folded:** icons only, each with a tooltip; group headings become thin dividers; badges become dots.
 - **Bottom, top to bottom:** the plan card (tenant owners only; hidden when folded) · **Help** / **Guide** · **Collapse** (a full-width row with the `PanelLeftClose` icon; tooltip "Collapse sidebar" / "Expand sidebar").
