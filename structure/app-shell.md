@@ -211,10 +211,11 @@ The audit of 2026-12-07 found the five footers close in content but different in
     - **Breadcrumbs:** the crumb list is its own container and takes the space left; the earlier crumbs show only while it is 22 rem or wider; every crumb truncates with an ellipsis (the earlier ones first, never below 40 px) and shows its full text as a tooltip. The list clips (`overflow: hidden`), so it never runs under the search or the buttons.
     - The right-hand buttons never shrink; the breadcrumbs give way first.
 - Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
-- **Dialogs and panels opened from the header go into `<body>` (a portal).** The header is translucent with `backdrop-filter`, which makes it the box a `position: fixed` child fills, so a dialog left inside it sits on the 52 px header, cut off at the top, instead of the middle of the screen (Learn, 2026-12-07: the FBS apps "Request" question). The launcher panel, its tooltips and its dialogs all render in `<body>`.
+- **Dialogs and panels opened from the header go into `<body>` (a portal).** The header is translucent (the card colour at 80%) with `backdrop-filter`, which makes it the box a `position: fixed` child fills, so a dialog left inside it sits on the 52 px header, cut off at the top, instead of the middle of the screen (Learn, 2026-12-07: the FBS apps "Request" question). The launcher panel, its tooltips and its dialogs all render in `<body>`.
 - **Search dialog** (`Ctrl K`; FBS Learn's `GlobalSearchModal` is the reference, 2026-12-08): 672 px wide at 12% from the top, a 10 px radius, the page darkened (not blurred) behind it; a 56 px search row with a 20 px icon and a clickable Esc; before anything is typed, a hint saying what it finds; the hits grouped under 11 px uppercase headings, each row an icon tile, the name and a line under it, the highlighted one with ↵; a footer with ↑↓ Navigate, ↵ Open, Esc Close.
-- **Bell panel:** 384 px (320 px on a phone), an 8 px radius, the heading at 13 px semibold with Mark all read; unread rows tinted with a dot; empty: a quiet one-line note.
+- **Bell panel:** 384 px (320 px on a phone), an 8 px radius, the heading at 13 px semibold with Mark all read; unread rows tinted with a dot; empty: a quiet one-line note. The bell's `aria-label` says the count: "Notifications, 3 unread".
 - **Page-loading cover** (FBS Learn's `NavigationLoader`, 2026-12-08): a page opened from the sidebar or drawer shows a blurred cover with the app's mark for at least 250 ms and up to 300 ms more for its first data; never for filters, tabs, saves or other in-page visits, and never with reduced motion.
+- **Error pages** (FBS Learn's `ErrorScene`, 2026-12-08): 403, 404 and 429 are the app's own branded page, not the framework's: big digits whose "0" is a spinning dashed ring with an icon (no "0": the ring sits above), a title with the accent full stop, one line and a short tip, **Back to home** (primary) and **Go back** (`history.back()`). Light and dark, no animation with reduced motion, and it works without the app's JS build.
 
 ## Avatar menu
 
@@ -228,7 +229,7 @@ Opens from the avatar, right-aligned under it, about 256 px wide. In this order:
 6. Divider
 7. **Sign out**: danger text, `LogOut` icon, always last. **Sign out of all accounts** when more than one account is kept. In a demo: **Leave the demo**.
 
-Sign out asks nothing (no confirm), runs the app's short sign-out transition, and lands on the app's sign-in page (a tenant's own sign-in page when the person came from one). Sign out never appears in the sidebar, the header's other buttons or a page.
+Sign out asks nothing (no confirm), runs the app's short sign-out transition, and lands on the app's sign-in page (a tenant's own sign-in page when the person came from one), whether or not FBS ID is on. The transition (FBS Learn's `authTransition`, 2026-12-08): the brand colour floods the screen from where the person pressed with "See you soon, {first name}." and the sign-in page folds it into its title's accent dot. A sign-in the server accepts floods the same way and the first page says "Welcome back, {first name}." before it folds away; a refused sign-in never floods. A full page load in between keeps the cover (painted before the first frame), and reduced motion skips it all. Sign out never appears in the sidebar, the header's other buttons or a page.
 
 ## Sidebar
 
