@@ -74,6 +74,10 @@ Sentence case everywhere (D10). Button labels carry no trailing arrow except the
 
 The app icon, then "FBS {App}" over the small spaced descriptor (FBS Learn's lockup is the reference; owner 2026-12-08). **The icon is always the taller part:** the two lines of words sit centred on it and never reach above or below it. Size the words from the tile, each line with a line height of 1 (a font-size utility with its own line height breaks this): the name 40% of the tile, a 10% gap, the descriptor 21% (in emails, a tagline line 25%), so the words stand about 70% of the tile. 40 px is the usual tile (sidebar, landing, sign-in), 44 px at the top of an email, 34 px in an email footer. The same rule holds wherever the lockup appears: the app, its landing and legal pages, emails and PDFs.
 
+## Pointer
+
+Everything clickable shows the hand, on the landing, the sign-in pages and inside the app (owner 2026-12-08). Tailwind v4 no longer gives buttons `cursor: pointer`, so each app adds it back in its base layer, as FBS Learn does: buttons and every control with a clickable role (`button`, `link`, `menuitem`, `option`, `tab`, `switch`, `checkbox`, `radio`, `combobox`), `summary`, `label[for]`, `select` and the clickable inputs; disabled ones show not-allowed. A `cursor-*` utility on an element still wins. Backdrops behind dialogs keep the arrow. FBS Pay's copy: `resources/css/pointer.css`.
+
 ## Landing header
 
 - **Bar:** full width (never a floating pill), fixed at the top, 64 px; clear over the hero, then the surface colour with blur and a bottom border once the page scrolls.
