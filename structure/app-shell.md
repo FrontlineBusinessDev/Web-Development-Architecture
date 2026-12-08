@@ -70,6 +70,10 @@ Where the components live (one package for both UI kits, or one copy per kit kep
 
 Sentence case everywhere (D10). Button labels carry no trailing arrow except the landing's Start free.
 
+## Logo lockup
+
+The app icon, then "FBS {App}" over the small spaced descriptor (FBS Learn's lockup is the reference; owner 2026-12-08). **The icon is always the taller part:** the two lines of words sit centred on it and never reach above or below it. Size the words from the tile, each line with a line height of 1 (a font-size utility with its own line height breaks this): the name 40% of the tile, a 10% gap, the descriptor 21% (in emails, a tagline line 25%), so the words stand about 70% of the tile. 40 px is the usual tile (sidebar, landing, sign-in), 44 px at the top of an email, 34 px in an email footer. The same rule holds wherever the lockup appears: the app, its landing and legal pages, emails and PDFs.
+
 ## Landing header
 
 - **Bar:** full width (never a floating pill), fixed at the top, 64 px; clear over the hero, then the surface colour with blur and a bottom border once the page scrolls.
