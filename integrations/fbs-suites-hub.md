@@ -213,13 +213,16 @@ A tenant's payment was settled or approved: first payment, upgrade, renewal or o
 
 - `payment.amount` is in **major units** (pesos, not centavos), 2 decimals. Convert cents before sending.
 - `payment.currency` is 3 letters, uppercase. `PHP` when the app has one currency.
-- `payment.provider` is `stripe`, `paymongo` or `manual` (staff approved a proof of payment).
+- `payment.provider` is `stripe`, `paymongo`, `xendit` or `manual` (staff approved a proof of payment). `xendit` added 2026-12-08 (the CRM takes it; an app sends it only once it takes Xendit payments).
 - `payment.reference` is at most 120 characters.
 - **No console skip:** a payment is real wherever it is settled. Demo sandboxes are still skipped.
 - **Never let the hub fail the payment.** Send after the commit (the job does this), and wrap any lookup in the sender in `try` / `report()` (Work does).
 - **Sent by:** People (`Ledger::settle`), Stock (admin approval of a payment), Work (Stripe webhook, card payment, staff marking an invoice paid), Pay (`OnboardCompany`, and plan changes approved in `PlatformController`).
 - **Routed to:** `crm` (migration `2026_11_12_000100_route_subscription_paid_to_crm`).
+- **What the CRM does with the payment (2026-12-08):** besides winning the lead and noting the deal, it records the money in Billing as an issued, fully paid invoice for the client (`APP-{APP}-{payment.reference}`, source `app`, one line "FBS {App} · {plan} plan") with one payment row, so it shows in the client portal and the revenue and payment reports. The same `payment.reference` again records nothing twice, so a renewal needs its own `reference`. An event with no reference uses the event `id`. A tenant with no client yet (a lead that did not convert) bills nothing.
 - The hub spec does not list this event yet. This section is the contract.
+- **`payment.kind` (optional, 2026-12-08):** `subscription` (default), `renewal`, `addon` or `upgrade` (the prorated difference when a plan goes up). Every charge, add-ons and prorated ones included, goes out as its own `subscription.paid` with its own `payment.reference`; the CRM keeps the kind on the invoice and names the line after it.
+- **`payment.refunded` (v1, 2026-12-08):** the app gave money back for a payment taken twice by mistake (its only cash refund: a cancel gets none, a downgrade becomes a credit). Same envelope as `subscription.paid` (`tenant`, `contact`, `plan`) plus `"refund":{"payment_reference":"<the original payment.reference>","amount":2000.00,"currency":"PHP","reference":"<this refund's own id>","reason":"duplicate","refunded_at":"<ISO 8601>"}`. `amount` is major units. The CRM adds a negative "refund" line and a negative payment row to that payment's invoice (once per `refund.reference`, never more than is still paid), notes the deal and emails staff. A downgrade with no money back stays `tenant.plan_changed`. The hub must route `payment.refunded` to `crm` (add-only data migration, see the checklist below) before an app sends it.
 
 ### `demo.opened` (v1)
 
@@ -403,7 +406,7 @@ Each app reads both from its own **keys page** (its platform / developer setting
 - A lead with no client and no department shows on every department's Leads board, and Admin and Developer see every department's leads (`isUnassignedProspect` in the CRM's `resources/js/lib/prospect.ts`).
 - Middleware: `auth:sanctum`, `token-only` (a browser session is refused), `active`, `abilities:intake.signups`, `throttle:120,1`.
 - The token is made in CRM › Developer › Integrations, stored hashed and shown once. Paste it into the hub's `crm` destination.
-- Validation (`SignupIntakeRequest`): `version` must be 1; `event` must be in `SignupIntake::EVENTS`; `app` must be in `SignupIntake::APPS`; `tenant.type` is `company|school|business|workspace|store`; `signup.method` is `web|google|staff`; `payment.provider` is `stripe|paymongo|manual`; `demo.from_app`, when sent, is in `SignupIntake::APPS` and not `app`.
+- Validation (`SignupIntakeRequest`): `version` must be 1; `event` must be in `SignupIntake::EVENTS`; `app` must be in `SignupIntake::APPS`; `tenant.type` is `company|school|business|workspace|store`; `signup.method` is `web|google|staff`; `payment.provider` is `stripe|paymongo|xendit|manual`; `demo.from_app`, when sent, is in `SignupIntake::APPS` and not `app`.
 - Idempotent on the event id (`deals.source_event_id`, unique).
 - Matching: a contact with the same email (then its company); else a company with the same email or website domain (free-mail domains never match); else a new lead. One open deal per company and app, so a resend adds nothing twice.
 
