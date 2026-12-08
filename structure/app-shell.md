@@ -249,6 +249,8 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 
 Open each app side by side, in light, dark and at 390 px:
 
+Run per app; an item is ticked once every app passes it. **FBS Pay: every item passes (2026-12-08).** Fixed on the way: the landing bar's small-phone tightening now starts at 380 px (at 360 px the menu button was cut off), the footer's contact links are 32 px tall, the avatar menu gained Settings, and the starter-kit pages say Sign in / Sign out / Keep me signed in.
+
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.

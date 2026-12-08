@@ -88,6 +88,8 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 
 ## Check
 
+Run per app; an item is ticked once every app passes it. **FBS Pay: every item passes (2026-12-08)**, after the docking fix below.
+
 - [ ] Open each app's landing page, sign in, sign up and forgot password: the same Lumi bubble, window, header, first message and input.
 - [ ] Inside each app: the same Ask Lumi pill, `Ctrl J`, panel width and docking, header, bubbles, cards and composer line; only the colour, the prop and the app's words differ.
 - [ ] Open What I remember, Saved reports and Chat history with the panel docked (1440 px and up), sliding over the page and on a 390 px phone: each menu shows whole, inside the panel, nothing cut off on the left.
@@ -112,6 +114,7 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 - [x] Header button: the filled "Ask Lumi" button becomes the outlined pill; `Ctrl K` → `Ctrl J` (`LumiButton.tsx`, icon only below 44 rem of the header; 2026-12-07).
 - [x] Panel: Learn's chat layout (thread, bubbles, textarea composer, Copy, Answer again) in place of the one question / one answer view; guide answers show as **From the guide** rows inside Lumi's bubble; the header and Make wider stay (`useLumiThread`, `LumiTurnView`, `LumiComposer`: placeholder "Ask Lumi…", one line "{N} answers left · AI can be wrong · don't type names, salaries or IDs"; 2026-12-07).
 - [x] Signed-out: `LumiGuide` becomes the shared window (48 px bubble, 340 × 460), and it is added to the sign-in, forgot and reset password pages (and two-step; `AuthLumi.tsx`, questions per page in `landing/lumiGuideTopics.ts`; on the landing above the floating Back to top; 2026-12-07).
+- [x] Docking as in [Panel](#panel-inside-the-app): beside the page from 1440 px, sliding over it with a `black/20` backdrop that closes it from 1024 px, full screen below (it docked from 1024 px and went full screen only below 640 px); Make wider from 1024 px; the sparkles next to Lumi's answers on the landing and the AI credits pack are Lumi (`LumiPanel.tsx`, `LumiHeader.tsx`; 2026-12-08).
 
 ### FBS People
 
