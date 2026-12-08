@@ -103,6 +103,7 @@ Search for `## Rule N.` to jump to a rule.
 81. Lumi looks and works the same in every app, signed in or out
 82. FBS staff get the FBS apps launcher in every app
 83. One connection per app: FBS Suites hub
+84. One browser tab title: the page, then the app
 
 Design profile: D1 Shell, D2 Grid and cards, D3 Type, D4 Color, D5 Controls, D6 Lists and tables, D7 Stats and charts, D8 Steppers, inboxes, dialogs, D9 Pickers, loading and empty states, D10 Copy, AI and tours, D11 Dark mode and phone, D12 Each app's product profile.
 
@@ -2081,6 +2082,23 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Reference:** plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`; contract `mcp-fbs-suites/docs/contracts/fbs-hub-connection.v1.md`; [../integrations/fbs-suites-hub.md](../integrations/fbs-suites-hub.md) section 13. The app's own outside keys (its Google client, AI key, payment and its own mail keys) stay on its keys page (rule 12).
 - **Check:** a new feature's change adds no key field to any app; each app's platform page has one FBS Suites connection card; Platform › Apps shows every app Connected with its expiry.
 
+## Rule 84. One browser tab title: the page, then the app
+
+- **Rule:** Every FBS app's browser tab reads `{Page} · FBS {App}`: the page's name first, then the product name, joined by a middle dot with a space each side. A page with no name of its own reads `FBS {App}`. Where one person can be in several organisations (companies, schools), the organisation's short name sits between them: `{Page} · {Org} · FBS {App}`.
+- **Why:** Owner, 2026-12-08, unifying the suite's look: FBS Pay showed "FBS Pay" on every tab, FBS Learn showed the school's name instead of the product, and the others mixed ` - `, ` | ` and ` · `. With the launcher opening several FBS apps side by side, a tab has to say which page and which app it is. Tabs cut off from the right, so the part that changes goes first.
+- **Do:**
+    - Name the page with the same words as its sidebar or menu item, so the tab, the menu and the page heading say the same thing.
+    - Write the product as `FBS {App}` exactly as the launcher shows it (FBS Pay, FBS Learn, FBS People, FBS CRM, FBS Connect, FBS Suites).
+    - Use ` · ` (U+00B7 with a space each side) as the only separator, in the Inertia `title` callback, the Blade `<title>` of the app, landing, sign-up, legal, demo and public pages.
+    - Public pages follow the same shape: `FBS Pay · Payroll made simple`, `Create your account · FBS Pay`, `Test Drive · FBS Pay`, `Pay invoice INV-001 · FBS Pay`.
+    - Keep `og:title` and `apple-mobile-web-app-title` in step with the app's name.
+- **Don't:**
+    - Show one fixed title on every signed-in page.
+    - Replace the product name with the organisation's name or brand, or use a longer product name ("FBS Payroll", "School Management System").
+    - Use ` - `, ` | `, ` — ` or `:` between the parts.
+- **Reference (FBS Pay):** the top bar sets the tab from its last breadcrumb (the menu item, or the page's own heading when it says more, such as an employee's name) with Inertia `<Head>` (`resources/js/ops/components/layout/Topbar.tsx`), the sign-in pages name theirs in `resources/js/ops/OpsPage.tsx`, and `resources/js/ops/lib/layout/tabTitle.ts` builds the title (the company between only while another company's account is kept in the browser; test `tests/js/tabTitle.test.mts`), used by `resources/js/ops-app.tsx`. FBS Learn names every page already and still needs ` · FBS Learn` after the school's short name; People, CRM and Connect still use ` - `.
+- **Check:** open five pages in two apps: each tab starts with the page's sidebar name and ends with `FBS {App}`, separated only by ` · `; the landing and sign-in pages follow the same shape.
+
 ---
 
 ## Design profile
@@ -2237,3 +2255,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 
 - **2026-12-05:** Rule 82 added: platform accounts (developer, system admin, staff) get the FBS apps launcher in every app, the CRM and the FBS Suites console, every active app one click, no buy or request actions. [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md) section 3 "FBS staff".
 - **2026-12-05:** Rule 83 added: one connection per app, the FBS Suites hub, paired once with a code; every cross-app key and later feature goes through it; connection keys expire Never by default. Plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`.
+- **2026-12-08:** Rule 84 added (owner): one browser tab title in every app, `{Page} · FBS {App}` (`{Page} · {Org} · FBS {App}` where a person is in several organisations), page name as in the menu, ` · ` the only separator. FBS Pay done; FBS Learn, People, CRM and Connect listed as still to change.
