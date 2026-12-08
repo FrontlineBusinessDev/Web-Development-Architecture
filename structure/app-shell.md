@@ -212,6 +212,9 @@ The audit of 2026-12-07 found the five footers close in content but different in
     - The right-hand buttons never shrink; the breadcrumbs give way first.
 - Every portal of an app (a school's teacher, parent, student portals) uses this header. A portal differs only in its menu and pages.
 - **Dialogs and panels opened from the header go into `<body>` (a portal).** The header is translucent with `backdrop-filter`, which makes it the box a `position: fixed` child fills, so a dialog left inside it sits on the 52 px header, cut off at the top, instead of the middle of the screen (Learn, 2026-12-07: the FBS apps "Request" question). The launcher panel, its tooltips and its dialogs all render in `<body>`.
+- **Search dialog** (`Ctrl K`; FBS Learn's `GlobalSearchModal` is the reference, 2026-12-08): 672 px wide at 12% from the top, a 10 px radius, the page darkened (not blurred) behind it; a 56 px search row with a 20 px icon and a clickable Esc; before anything is typed, a hint saying what it finds; the hits grouped under 11 px uppercase headings, each row an icon tile, the name and a line under it, the highlighted one with ↵; a footer with ↑↓ Navigate, ↵ Open, Esc Close.
+- **Bell panel:** 384 px (320 px on a phone), an 8 px radius, the heading at 13 px semibold with Mark all read; unread rows tinted with a dot; empty: a quiet one-line note.
+- **Page-loading cover** (FBS Learn's `NavigationLoader`, 2026-12-08): a page opened from the sidebar or drawer shows a blurred cover with the app's mark for at least 250 ms and up to 300 ms more for its first data; never for filters, tabs, saves or other in-page visits, and never with reduced motion.
 
 ## Avatar menu
 
