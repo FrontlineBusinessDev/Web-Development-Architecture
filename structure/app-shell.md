@@ -78,7 +78,7 @@ Sentence case everywhere (D10). Button labels carry no trailing arrow except the
 - **Signed in:** Sign in and Start free become one primary **Open FBS {App}**.
 - **Tablet and phone (below 1024 px):** the section links move into a menu button at the far right. The bar keeps the logo, theme switch, **Sign in** and **Start free**; Try the demo moves into the menu (a phone may show it as a strip under the bar). Sign in never hides only inside the menu.
 - **Small phones (360 px and under, or a zoomed-in window; decided 2026-12-04):** the bar keeps every item and tightens instead: smaller gaps and 34 px round buttons, a smaller Start free (32 px buttons under 300 px). The page never scrolls sideways at any width from 280 px.
-- **Menu:** the section links, then Start free (filled, full width), Try the demo, Sign in.
+- **Menu:** the section links, then Start free (filled, full width), Try the demo, Sign in. It fills the screen under the bar, the links large and numbered (01, 02, …) with a line between them, and Esc closes it; below 640 px the bar may show the app icon alone, with Try the demo as a slim strip under it (Learn and Pay, 2026-12-08).
 
 ## Landing buttons
 
