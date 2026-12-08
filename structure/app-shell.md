@@ -173,6 +173,7 @@ The audit of 2026-12-07 found the five footers close in content but different in
     9. "New to FBS {App}? **Create an account**" (when the app has public sign-up)
 - **Footer:** © year, Privacy, Terms.
 - The two-step code page, forgot password and reset password use the same layout, heading style and button.
+- The form's heading is the page's one `h1`; the brand panel's text is not a heading. Fields and buttons follow [design-system.md](design-system.md#controls-and-touch): inputs 36–38 px with the border, buttons 36 px, Google / Microsoft included (Pay and Learn, 2026-12-08).
 - The signed-out **Lumi** bubble sits at the bottom right of every auth page and the landing page ([lumi.md](lumi.md#signed-out-lumi-landing-and-auth-pages)).
 
 ## Sign up
@@ -182,6 +183,7 @@ The audit of 2026-12-07 found the five footers close in content but different in
 - **Top of the form:** "Step N of M" with a segmented bar when there is more than one step; **Already have an account? Sign in** at the top right, on **every** step.
 - **First step:** heading **Create your account**, one line naming the tenant ("Set up your school in minutes"), then **Continue with Google** above an "or" divider, then the fields.
 - **Buttons:** **Back** (secondary, left) from step 2 on; the primary on the right says what happens next (**Continue**, **Send code**, **Continue to payment**), and the last one says **Create account**.
+- **One step at a time:** only the current step's fields show; **Continue** checks that step only, **Back** keeps what was typed, and an error from the server opens the step holding that field (Pay and Learn, 2026-12-08).
 - Terms checkbox on the step that creates the account. The steps' fields are the app's content.
 
 ## Header (inside the app)
