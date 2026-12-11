@@ -18,7 +18,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 | 6 | Sign-out | Last item of the avatar menu, top right of the header. Never in the sidebar. |
 | 7 | Tenant switcher | A context card under the sidebar logo (company, branch, school, workspace). |
 | 8 | Header left | Breadcrumbs (the last crumb only on a phone). |
-| 9 | Landing sign-up | **Start free**, filled and first in every button group (hero, plan cards, closing band); Try the demo outlined beside it; Install the app a small link under the hero buttons. The landing header is a full-width bar (not a floating pill). |
+| 9 | Landing sign-up | **Start free**, filled and first in every button group (hero, plan cards, closing band); Try the demo outlined beside it; Install the app a small link under the hero buttons. The landing header is a full-width bar (not a floating pill). An app with no free plan and no trial says **Choose a plan** instead ([Paid-only apps](#paid-only-apps), owner 2026-12-11). |
 | 10 | FBS apps launcher | One launcher: the **FBS apps** grid button in the header, next to the bell. The sidebar logo opens nothing (no hover panel, no chevron); two launchers in the same shell were one too many (FBS Learn, 2026-12-04). |
 | 11 | Theme inside the app | Only in the avatar menu (the Light / Dark control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
 | 12 | Light · System · Dark in the menu | The avatar menu's control offers **Light, System, Dark**, System in the middle (owner, 2026-12-07, revised the same day: System is back). The icon button on the landing and sign-in pages toggles Light ↔ Dark only, from the theme on screen. System follows the device and repaints when the device changes. |
@@ -56,7 +56,7 @@ Where the components live (one package for both UI kits, or one copy per kit kep
 | Use | Never |
 |---|---|
 | Sign in, Sign out, Sign out of all accounts | Log in, Log out, Login, Logout, Sign In, Log Out |
-| Start free (landing CTA) | Get started, Register now, Start your free trial |
+| Start free (landing CTA); **Choose a plan** in an app with no free plan and no trial ([Paid-only apps](#paid-only-apps)) | Get started, Register now, Start your free trial; Start free in a paid-only app |
 | Create account (the last sign-up button) | Register, Sign up (as a button) |
 | Try the demo | Live demo, Try the live demo, Demo |
 | Continue with Google, Continue with Microsoft (sign-in and sign-up) | Sign in with Google, Sign up with Google |
@@ -105,6 +105,10 @@ Sign-up has one name, one look and one place in every button group on the landin
 - **Exactly these labels:** no arrows, emoji or extra words ("Start free →", "Register your company →", "Start your free trial"), so the button reads the same in every app.
 - **Try the demo** is always the outlined partner of Start free, and only where the app has a demo. Without a demo, Start free stands alone.
 - **Signed in:** every Start free becomes **Open FBS {App}**, same place and look.
+
+### Paid-only apps
+
+An app with no free plan and no trial (today FBS Pay: every sign-up is invoiced at once) never says Start free, which would promise something it does not give (owner, 2026-12-11). It says **Choose a plan** in every spot this section and [Landing header](#landing-header) give Start free: same place, same filled look, first in its group, last in the header bar, same `/signup` link (the sign-up page has the plan picker), no arrow. The same goes for the app's demo banners, nudges and emails. Everything else is unchanged: Try the demo beside it, Open FBS {App} when signed in, the plan cards' Choose {Plan}. When the app later adds a free plan or a trial, it goes back to Start free.
 
 ## Landing footer
 
@@ -266,7 +270,7 @@ Open each app side by side, in light, dark and at 390 px:
 
 Run per app; an item is ticked once every app passes it. **FBS Pay: every item passes (2026-12-08).** Fixed on the way: the landing bar's small-phone tightening now starts at 380 px (at 360 px the menu button was cut off), the footer's contact links are 32 px tall, the avatar menu gained Settings, and the starter-kit pages say Sign in / Sign out / Keep me signed in.
 
-- [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free, is filled and first, and opens `/signup`.
+- [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free (Choose a plan in a [paid-only app](#paid-only-apps)), is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
 - [ ] The landing page at 280, 320, 360, 390, 768, 1024 and 1920 px (scrolled through, so every reveal has played): no sideways scroll, nothing outside the screen, and the bar keeps the logo, theme, Sign in, Start free and the menu button below 1024 px.
@@ -310,6 +314,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [x] Sidebar: one active-item style for every role (today a filled pill for Company Admins); fold to 72 px. Done 2026-12-07 (`ops/components/layout/Sidebar.tsx`, `.nav-pill` / `.nav-active` in `resources/css/ops.css`): tint, accent text and the 3 px bar from `--primary` (a company's logo colours carry); folded icons with tooltips, dividers and dots; Help and Collapse at the bottom; the logo block meets the header's line. The sidebar is light (white; dark in dark mode) since 2026-12-07, like every app but Learn (decision 4); the company's logo colours colour only the active item.
 - [x] Theme: menu Light · System · Dark, icon Light ↔ Dark (decision 12); one stored key `appearance` (localStorage and cookie, `resources/js/lib/theme.ts`, `partials/theme-head.blade.php`; `fbs-ops-theme` read once and removed; `/settings/appearance` retired); no theme button in the header (decision 11); the theme icon on the landing and sign-in pages (2026-12-07).
 - [x] Landing footer: the closing call to action moves out of the footer into the closing band above it; the "A product of" chip and "Powered by" → the family line; the footer's Back to top goes (the floating one stays); Company (Register now, Try the demo, FAQs, Contact us) → Product / Company / Account as in [Landing footer](#landing-footer); Log in → Sign in; the personal email goes (both shared emails instead); Frontline's logo above the family line and its services in Company. Done 2026-12-07 (`landing/LandingFooter.tsx`, `landing/fbsCompany.ts`, `landing/ClosingBand.tsx`, a floating `landing/BackToTop.tsx`); Start free goes to `/signup` (2026-12-07).
+- [x] Paid-only: Start free → **Choose a plan** everywhere (landing header, menu, hero, closing band, footer, install section, AI credits, FAQ, Test Drive banner, nudges and locked dialog, demo page, newsletter), since Pay has no free plan or trial ([Paid-only apps](#paid-only-apps)). Done 2026-12-11.
 
 ### FBS People
 

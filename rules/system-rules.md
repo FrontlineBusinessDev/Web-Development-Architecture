@@ -2027,7 +2027,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Why:** Decided 2026-12-04 after an audit of FBS Learn, Pay, People, Work and Connect: the five apps said "Sign in" and "Log in", put sign-out in the header or the sidebar, and had headers from 56 to 64 px with their buttons in five different orders. A customer moves between FBS apps every day; each one should feel like the same product.
 - **Do:**
     - Build the shell once as shared components (`LandingHeader`, `LandingFooter`, `AuthLayout`, `AppShell`, `AccountMenu`, `ThemeSwitch`); an app passes in only its menu, its pages, its name and logo, and its header app slot.
-    - Use the words in app-shell.md's word list: Sign in, Sign out, Start free, Create account, Try the demo, Continue with Google, Keep me signed in.
+    - Use the words in app-shell.md's word list: Sign in, Sign out, Start free (Choose a plan in an app with no free plan and no trial), Create account, Try the demo, Continue with Google, Keep me signed in.
     - Put Sign out last in the avatar menu at the top right; put app-specific header items only in the app slot; put the tenant switcher in the context card under the sidebar logo.
     - The avatar menu offers Light · System · Dark (System in the middle); icon buttons toggle Light ↔ Dark; the first visit follows the device; one stored choice for the landing, sign-in and app.
 - **Don't:**
@@ -2257,3 +2257,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-05:** Rule 83 added: one connection per app, the FBS Suites hub, paired once with a code; every cross-app key and later feature goes through it; connection keys expire Never by default. Plan `mcp-fbs-suites/docs/superpowers/plans/2026-12-05-one-hub-connection.md`.
 - **2026-12-08:** Rule 84 added (owner): one browser tab title in every app, `{Page} · FBS {App}` (`{Page} · {Org} · FBS {App}` where a person is in several organisations), page name as in the menu, ` · ` the only separator. FBS Pay done; FBS Learn, People, CRM and Connect listed as still to change.
 - **2026-12-08:** Rule 84: FBS Learn done (`{Page} · {School} · FBS Learn`, the school's short name always shown, as Learn brands each school); the organisation line now covers a school's own branding.
+- **2026-12-11:** Landing sign-up in a paid-only app (owner): an app with no free plan and no trial says **Choose a plan** wherever the others say Start free, same place, look and `/signup` link, so the page never promises a free start it does not give. [../structure/app-shell.md](../structure/app-shell.md) "Paid-only apps". FBS Pay done.
