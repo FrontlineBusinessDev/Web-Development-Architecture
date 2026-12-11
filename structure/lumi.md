@@ -45,7 +45,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 ## Panel (inside the app)
 
 - **Side and size:** a right-hand panel, 400 px wide. **Make wider** widens it to `min(44rem, 40vw)` from 1024 px; the choice is remembered.
-- **Docking:** from 1440 px it sits beside the page and the page narrows (width eases over 0.25 s), with no backdrop. Below 1440 px it slides over the page with a `black/20` backdrop that closes it. Below 1024 px it is full screen. `Esc` closes it.
+- **Docking:** from 1440 px it sits beside the page and the page narrows (width eases over 0.25 s), with no backdrop. Below 1440 px it slides over the page with a `black/20` backdrop. Below 1024 px it is full screen. `Esc` or a click anywhere outside the panel closes it, docked too; menus, dialogs and tooltips the panel opens count as inside, and the buttons that open Lumi toggle it themselves (FBS Pay, owner 2026-12-11).
 - **State in the URL:** `?ask=…` (rule 34); the panel is lazy-loaded.
 - **Header (56 px, the same height as the app header):**
     1. Lumi (32 px, `blink`, a small accent dot)
