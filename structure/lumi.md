@@ -79,7 +79,7 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 
 - **Where:** the landing page and every auth page: sign in, sign up, forgot password, reset password, two-step, account activation or invitation, verify email. Not inside the app (the header button is there).
 - **Bubble:** fixed bottom right (16 px from the edges, 24 px from 640 px), 48 px circle in the accent with a popover shadow, Lumi at 36 px inside. It springs in after 0.4 s, grows to 1.08 on hover, turns into an × while open, and shows a green dot until first opened. Tooltip and `aria-label` "Ask Lumi". Lumi keeps the corner; the Back to top button (rule 42) sits above it, 76 px from the bottom (84 px from 640 px), as in FBS Learn, so the two never overlap (Pay moved to this 2026-12-08).
-- **Window:** 340 × 460 px, anchored above the bubble, no backdrop; full width minus 16 px on a phone. `Esc` closes it.
+- **Window:** 340 × 460 px, anchored above the bubble, no backdrop; full width minus 16 px on a phone. `Esc` or a click anywhere outside the window and its bubble closes it (FBS Pay, owner 2026-12-11).
 - **Header:** the accent colour, Lumi, **Lumi**, and a subtitle naming the page's topic: landing "Questions about FBS {App}", sign in "Sign-in help", sign up "Sign-up help", forgot and reset "Password help", two-step "Two-step help".
 - **First message:** "Hi! 👋 I'm Lumi. How can I help you with FBS {App}? Pick a question or type your own." (a tenant's own sign-in page names the tenant).
 - **Chips:** rounded-full with an accent border; the page's question set (landing: plans, prices, the free plan, the demo, data safety; sign in: forgot password, no code, locked out, which account; sign up: what it costs, how long it takes, what is needed).
