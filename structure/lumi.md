@@ -119,7 +119,7 @@ Run per app; an item is ticked once every app passes it. **FBS Pay: every item p
 ### FBS People
 
 - [x] Character: the glasses-and-tie avatar becomes the shared Lumi in crimson with People's prop. Done 2026-12-15: the drawing was already the shared ball, so the glasses and tie stay as the prop (owner), in `--u-accent` with the surface outline and the `still` / `blink` / `idle` / `think` moods (`components/lumi/lumi-avatar.tsx`).
-- [x] Header button and panel: the 440 px sheet becomes the standard panel and header. Done 2026-12-15 (`kit3/ask-ai/lumi-dock.tsx`): 400 px, Make wider, docked from 1440 px, over the page with a 20% backdrop from 1024 px, full screen below; the 56 px header with "Sees what you can see in {company}"; the outlined pill and Ctrl J. Left in People: stacked starter rows and "{N} credits left" in the composer line.
+- [x] Header button and panel: the 440 px sheet becomes the standard panel and header. Done 2026-12-15 (`kit3/ask-ai/lumi-dock.tsx`): 400 px, Make wider, docked from 1440 px, over the page with a 20% backdrop from 1024 px, full screen below; the 56 px header with "Sees what you can see in {company}"; the outlined pill and Ctrl J. Then the same day: stacked starter rows by role, "{N} credits left" in the composer line, and the console's Lumi on the same panel.
 - [ ] Signed-out: `LumiChat` becomes the shared window, keeping its per-page question sets (they match the standard).
 
 ### FBS Work
