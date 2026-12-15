@@ -271,6 +271,8 @@ Open each app side by side, in light, dark and at 390 px:
 
 Run per app; an item is ticked once every app passes it. **FBS Pay: every item passes (2026-12-08).** Fixed on the way: the landing bar's small-phone tightening now starts at 380 px (at 360 px the menu button was cut off), the footer's contact links are 32 px tall, the avatar menu gained Settings, and the starter-kit pages say Sign in / Sign out / Keep me signed in.
 
+**FBS People: every item passes (2026-12-16).** Checked in the Test Drive in light, dark and at 390 px, at the listed widths (zoom 50% to 400% as the widths it gives: 2880 down to 360 px), with Lumi shut and open; the console only type-checked (no staff account here). Fixed on the way: under 480 px the landing lockup shows the mark only, so theme, Sign in, Start free and the menu button fit from 280 px; the tour card is placed again on every resize (it stayed where a wider window had put it once its target went into the drawer); Lumi's name keeps its room in the panel header at 280 px; the demo's "when you log out" and the two-step page's "login using … code" say sign out / sign in. The noun "login", the account HR gives (shared rule 78, "Give login"), stays.
+
 - [ ] The landing header, hero, plan cards, closing band and footer show the same buttons, words and order; every sign-up button says Start free (Choose a plan in a [paid-only app](#paid-only-apps)), is filled and first, and opens `/signup`.
 - [ ] Sign in and sign up match field by field and word by word, and Already have an account? shows on every sign-up step.
 - [ ] The header has the same height and the same buttons in the same order; only the app slot differs.
