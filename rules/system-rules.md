@@ -360,7 +360,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
         - A command palette (`Ctrl K`) reaches every page, record and action ("file leave for Joy").
         - Lumi turns a multi-step task into a single approval card.
     - **Save as people type.** Autosave drafts, Enter submits, Esc closes, and the most-used actions have keyboard shortcuts.
-    - **Phone.** The primary action sits within thumb reach, the main hubs are in the bottom tab bar, and nothing needs a hover.
+    - **Phone.** The primary action sits within thumb reach, the menu is in the drawer the header's menu button opens (no bottom tab bar, owner 2026-12-15), and nothing needs a hover.
 - **Don't:**
     - Hide the main action in a ⋯ menu.
     - Split a short form into a multi-page wizard.
@@ -845,7 +845,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
     - **Push:** web push with VAPID keys kept in the console (rule 12). Ask for permission only after a clear action ("Get alerts for approvals"), never on first load. Respect rule 25's preferences and quiet hours, and drop subscriptions that expire.
     - **Phone first:**
         - design every screen at 390 px first
-        - thumb-reach primary actions and a bottom tab bar
+        - thumb-reach primary actions; the menu in the header's drawer, no bottom tab bar (owner 2026-12-15)
         - 44 px targets (rule 19)
         - no hover-only actions
         - tables turn into cards
@@ -1290,7 +1290,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Do:**
     - **When:** show it once the scrolled distance reaches 20% of the scrollable height, and hide it again above that. Only pages taller than about two screens get it.
     - **What it watches:** the element that really scrolls (the window, or the page's scroll container). A sheet or a long dialog with its own scroll gets its own button inside it.
-    - **Where:** bottom right, inside the safe area, above the phone's bottom tab bar, and clear of the unsaved-changes bar, toasts (rule 40) and Lumi. The page keeps enough bottom padding that the button never covers the last row's action.
+    - **Where:** bottom right, inside the safe area, clear of the unsaved-changes bar, toasts (rule 40) and Lumi. The page keeps enough bottom padding that the button never covers the last row's action.
     - **What it does:** scrolls smoothly to the top (or jumps when "reduce motion" is on, rule 19), then moves focus to the page's main heading, so keyboard and screen-reader users land at the top too.
     - **Look:** a 44 px round secondary button (rule 19, D5) with an up-arrow icon and `aria-label="Back to top"`, fading in and out. While hidden, it leaves the tab order.
     - **One shared component** for every page, placed in the app shell, with its layer from the z-index scale (rule 41). It never shifts the layout (rule 37).
@@ -2114,7 +2114,7 @@ The shell's exact parts, sizes, order and words are in [../structure/app-shell.m
 - **Navigation:** a sidebar (256 px, folding to a 72 px rail) with the app's mark, a tenant switcher card when the person belongs to several tenants, and the hub menu (count badges where something waits). The platform console groups items under small-caps section labels. The sidebar footer has the plan card (tenant owners only), Help and Collapse; never the signed-in person or sign-out (rule 80).
 - **Top bar:** 56 px (52 px on a phone). Breadcrumb on the left; then search with `Ctrl K`; on the right: the app slot, Lumi where the app has AI, help and the page tour, the theme switch, notifications, the FBS apps grid, and the avatar menu last, which holds Sign out.
 - **Page:** tabs under the top bar, then pill-style sub-tabs when a tab has them. Title 26 px (22 px on a phone), one description line, actions on the right with the primary last. Content fills the main area with no max-width, with 32 px side padding (16 px on a phone).
-- **Who sees what:** the menu shows only what the person's role reaches (rule 30). On a phone, a bottom tab bar holds the main hubs and More.
+- **Who sees what:** the menu shows only what the person's role reaches (rule 30). On a phone, the header's menu button opens the menu as a drawer; there is no bottom tab bar (owner 2026-12-15, [app-shell.md](../structure/app-shell.md) decision 14).
 
 ### D2. Grid and cards
 

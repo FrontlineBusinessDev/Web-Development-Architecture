@@ -4,7 +4,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every other FBS app and every new project.
 - **Sources:** an audit of the five apps' code on 2026-12-04 (landing headers, auth pages, top bars, sidebars, account menus, theme toggles); the decisions of 2026-12-04 below; design profile D1, D5, D10 and D11 in [../rules/system-rules.md](../rules/system-rules.md); [design-system.md](design-system.md); [tenancy-and-auth.md](tenancy-and-auth.md) (account chooser); [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
-- **Last updated:** 2026-12-07
+- **Last updated:** 2026-12-15
 
 ## Decisions (2026-12-04)
 
@@ -23,6 +23,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 | 11 | Theme inside the app | Only in the avatar menu (the Light / Dark control). **No theme button in the header**: it repeated the avatar menu's control (owner, 2026-12-07). The landing and sign-in pages keep their theme icon, because a signed-out page has no avatar menu. |
 | 12 | Light · System · Dark in the menu | The avatar menu's control offers **Light, System, Dark**, System in the middle (owner, 2026-12-07, revised the same day: System is back). The icon button on the landing and sign-in pages toggles Light ↔ Dark only, from the theme on screen. System follows the device and repaints when the device changes. |
 | 13 | Landing footer | One footer for every landing page ([Landing footer](#landing-footer)): brand with Frontline's logo above the family line "FBS {App} is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc.", then Product · Company · Account · Contact us, an optional notice and the legal row (owner, 2026-12-07; FBS Learn is the reference). |
+| 14 | Phone menu | **No bottom tab bar.** On a phone the header's menu button opens the sidebar as a drawer, in every app (owner, 2026-12-15: FBS Learn and FBS Pay have none; FBS People's goes). This closes the open question D1 and D11 left. |
 
 These replace, for the shell only, the 2026-11-06 decision that existing apps are left as they are: the existing apps move onto this shell ([change list](#what-each-app-changes)).
 
@@ -327,6 +328,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Sign up: Already have an account? Sign in on every step.
 - [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
 - [ ] Sidebar: Collapse row instead of the edge handle; the phone drawer opens from the header's menu button, not the logo; the active item drops the ring and icon tile.
+- [ ] Menu: the phone bottom tab bar goes (decision 14); each hub becomes a sidebar group and its tabs the group's items, as in FBS Learn and FBS Pay; sub-tabs stay as tabs inside the page (owner 2026-12-15).
 - [ ] Theme: menu Light · System · Dark (System in the middle), icon Light ↔ Dark (decision 12); the old 2.x shell is retired.
 - [ ] Landing footer: "FBS People is a product of Frontline Business Solutions Inc. under FBS Suites." → the family line "FBS People is part of FBS Suites, a family of business apps by Frontline Business Solutions, Inc."; Company (Start free, Try the live demo, FAQs, Contact us) → About Frontline, Contact us, with Start free and Try the demo in Account; "© 2026" → the current year; Terms → Terms and Conditions; Frontline's logo above the family line, its services in Company, both shared emails.
 
@@ -363,5 +365,4 @@ Not in the shell audit of 2026-12-04; only the footer was checked (2026-12-07).
 
 ## Open questions
 
-- **Phone bottom tab bar:** D1 and D11 describe a bottom tab bar for the main hubs on a phone; none of the five apps relies on one today, and this file uses the drawer. Decide whether the tab bar stays (with More opening the drawer) or D11 drops it.
 - **Where the shared components live:** one package for both UI kits, or one copy per kit in `templates/` (rule 35, [frontend-patterns.md](frontend-patterns.md)).
