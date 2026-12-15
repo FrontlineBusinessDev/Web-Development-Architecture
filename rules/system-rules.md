@@ -2027,7 +2027,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Why:** Decided 2026-12-04 after an audit of FBS Learn, Pay, People, Work and Connect: the five apps said "Sign in" and "Log in", put sign-out in the header or the sidebar, and had headers from 56 to 64 px with their buttons in five different orders. A customer moves between FBS apps every day; each one should feel like the same product.
 - **Do:**
     - Build the shell once as shared components (`LandingHeader`, `LandingFooter`, `AuthLayout`, `AppShell`, `AccountMenu`, `ThemeSwitch`); an app passes in only its menu, its pages, its name and logo, and its header app slot.
-    - Use the words in app-shell.md's word list: Sign in, Sign out, Start free (Choose a plan in an app with no free plan and no trial), Create account, Try the demo, Continue with Google, Keep me signed in.
+    - Use the words in app-shell.md's word list: Sign in, Sign out, Start free (Choose a plan in an app with no free plan and no trial), Create account, Try the demo, Continue with Google, Remember me.
     - Put Sign out last in the avatar menu at the top right; put app-specific header items only in the app slot; put the tenant switcher in the context card under the sidebar logo.
     - The avatar menu offers Light · System · Dark (System in the middle); icon buttons toggle Light ↔ Dark; the first visit follows the device; one stored choice for the landing, sign-in and app.
 - **Don't:**

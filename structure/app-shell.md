@@ -60,7 +60,7 @@ Where the components live (one package for both UI kits, or one copy per kit kep
 | Create account (the last sign-up button) | Register, Sign up (as a button) |
 | Try the demo | Live demo, Try the live demo, Demo |
 | Continue with Google, Continue with Microsoft (sign-in and sign-up) | Sign in with Google, Sign up with Google |
-| Keep me signed in | Remember me, Keep me logged in, Keep me signed in on this device |
+| Remember me (owner 2026-12-15, was Keep me signed in) | Keep me signed in, Keep me logged in, Keep me signed in on this device, Stay signed in (on the sign-in form) |
 | Forgot password? | Forgot your password? |
 | Welcome back (sign-in heading) | Good morning, welcome back!; Good to see you again |
 | New to FBS {App}? Create an account | New here?, New store? |
@@ -178,7 +178,7 @@ The audit of 2026-12-07 found the five footers close in content but different in
     2. Kept accounts ("Continue as …") when there are any, with **Sign out of all accounts** under them ([tenancy-and-auth.md](tenancy-and-auth.md))
     3. Email address
     4. Password (show / hide eye, Caps Lock note)
-    5. One row: **Keep me signed in** (left), **Forgot password?** (right)
+    5. One row: **Remember me** (left), **Forgot password?** (right)
     6. **Sign in**: primary, full width
     7. A divider with "or"
     8. **Continue with Google**, **Continue with Microsoft** (outline, full width, through FBS ID)
@@ -282,7 +282,7 @@ Run per app; an item is ticked once every app passes it. **FBS Pay: every item p
 - [ ] The avatar menu offers Light · System · Dark (System in the middle, the stored choice checked); the icon buttons toggle Light ↔ Dark (decision 12).
 - [ ] Changing the theme on the landing page carries into the app, and a first visit follows the device.
 - [ ] The landing footers match part for part ([Landing footer](#landing-footer)): the family line word for word, the same columns in the same order, the same contact details and legal row, the current year, nothing under the floating buttons at 280, 375, 820 and 1440 px.
-- [ ] `grep -rniE "log ?out|log ?in\b|remember me" resources/js` finds nothing a person reads.
+- [ ] `grep -rniE "log ?out|log ?in\b|keep me (signed|logged) in" resources/js` finds nothing a person reads.
 
 ## What each app changes
 
@@ -291,7 +291,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 ### FBS Learn
 
 - [ ] Landing: hero Install the app (filled) · Try the app → Start free (filled) · Try the demo (outline), Install the app as the link under them; the closing band's Try the demo · Start free → Start free · Try the demo; plan cards and footer as in [Landing buttons](#landing-buttons).
-- [ ] Words: Get started → Start free; Sign In → → Sign in; Remember me → Keep me signed in; the portals' Log Out → Sign out; the agent launcher is named Lumi (D10).
+- [ ] Words: Get started → Start free; Sign In → → Sign in; Remember me stays (owner 2026-12-15); the portals' Log Out → Sign out; the agent launcher is named Lumi (D10).
 - [ ] Header: 64 → 56 px; school year and trial pill into the app slot; the order above; every portal (Teacher, Student, Parent, Registrar, Accounting, Guidance, Platform) uses the one header.
 - [ ] Sidebar: 260 → 256 px; Guidance uses the same school colour as the others; "© school" line leaves the sidebar bottom.
 - [x] Launcher: the sidebar logo's hover panel and chevron are gone; the header's FBS apps grid is the only one, on a phone too (2026-12-04).
@@ -322,7 +322,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: header Sign in moves after Try the demo; Start free → → Start free; hero Try the live demo → Try the demo; Install the app link under the hero buttons.
-- [ ] Words: Live demo / Try the live demo → Try the demo; Remember me → Keep me signed in; "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
+- [ ] Words: Live demo / Try the live demo → Try the demo; Remember me stays (owner 2026-12-15); "Profile and settings" → Profile, Settings; the old shell's and verify-email's Log out → Sign out.
 - [ ] Sign in: Google and Microsoft move below the form.
 - [ ] Sign up: Already have an account? Sign in on every step.
 - [ ] Header: add the avatar and the avatar menu; the account button leaves the sidebar bottom.
@@ -333,7 +333,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 ### FBS Work
 
 - [ ] Landing: hero Try the demo → (filled) · Install the app · Start free → Start free (filled) · Try the demo (outline), Install the app as the link; the header's filled button is always Start free.
-- [ ] Words: Log in / Log out → Sign in / Sign out; Get started → Start free; Register → Create account; Keep me logged in → Keep me signed in; Sign up with Google → Continue with Google; Back to log in → Already have an account? Sign in.
+- [ ] Words: Log in / Log out → Sign in / Sign out; Get started → Start free; Register → Create account; Keep me logged in → Remember me; Sign up with Google → Continue with Google; Back to log in → Already have an account? Sign in.
 - [ ] Landing header: a menu button below 1024 px; Try the demo becomes the secondary button, Start free the primary.
 - [ ] Header: add the avatar and the avatar menu with Sign out (the sidebar's profile card and sign-out icon go); timer into the app slot; workspace switcher to the sidebar's context card; the apps grid moves from the logo into the header (decision 10).
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
@@ -348,7 +348,7 @@ The audit of 2026-12-04. Each app ticks these off as it moves onto the shared sh
 - [ ] Header responsive by its own width (container queries, as in [Header](#header-inside-the-app)): nothing overlaps or is cut to nothing from 280 px up.
 - [ ] Sidebar on short and narrow screens, as in [Sidebar](#sidebar): one scrolling column under 640 px tall; the drawer at most the screen less 48 px wide.
 - [ ] Landing: the floating dark pill becomes the full-width bar; hero Install the app · Start free · See plans · Try the demo → Start free · Try the demo, Install the app as the link (See plans goes: the header's Pricing link covers it); closing band Start free · Sign in → Start free · Try the demo with the Sign in line under them.
-- [ ] Words: Get started → Start free; Keep me signed in on this device → Keep me signed in; Sign up with Google → Continue with Google; Log out → Sign out.
+- [ ] Words: Get started → Start free; Keep me signed in on this device → Remember me; Sign up with Google → Continue with Google; Log out → Sign out.
 - [ ] Landing header: a menu button below 1024 px.
 - [ ] Sign in: a theme switch.
 - [ ] Header: search moves from the sidebar into the header; the business name to the sidebar's context card; the plan pill into the app slot.
