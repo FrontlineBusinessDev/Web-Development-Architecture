@@ -3,9 +3,9 @@
 How Lumi, the FBS assistant, looks and behaves wherever it appears: the header button and panel inside the app, and the chat bubble on the landing, sign-in, sign-up, forgot and reset password and two-step pages. What Lumi can *do* (tools, proposals, credits, safety) is in [../integrations/in-app-ai-agent.md](../integrations/in-app-ai-agent.md); this file is what it looks like and how a conversation reads (system rule 81).
 
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every FBS app with an assistant.
-- **Reference:** **FBS Learn** (the character, the chat and the signed-out window) and **FBS Pay** (the panel header and the Make wider toggle). Not FBS People's glasses-and-tie Lumi any more.
+- **Reference:** **FBS Learn** (the character, the chat and the signed-out window) and **FBS Pay** (the panel header and the Make wider toggle). FBS People's glasses and tie are its prop on the shared ball, not a character of their own.
 - **Sources:** an audit of the five apps' code on 2026-12-04; Learn `resources/js/components/agent/*` (`LumiMascot`, `AgentLauncher`, `AgentPanel`, `ComposerExtras`), `components/auth/SupportChat.tsx`; Pay `resources/js/ops/features/lumi/*`, `landing/LumiGuide.tsx`; design profile D10 in [../rules/system-rules.md](../rules/system-rules.md); [app-shell.md](app-shell.md).
-- **Last updated:** 2026-12-07
+- **Last updated:** 2026-12-15
 
 ## Decisions (2026-12-04)
 
@@ -26,13 +26,13 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 |---|---|---|
 | FBS Learn | orange (or the school's accent) | graduation cap with a swinging tassel |
 | FBS Pay | green | peso coins (they fly out while Lumi thinks) |
-| FBS People | crimson | to be chosen (replaces the glasses and tie) |
+| FBS People | crimson | glasses and a tie (owner 2026-12-15); the glasses come off for a polish and the tie straightens while idle |
 | FBS Work | magenta | to be chosen |
 | FBS Connect | blue | to be chosen (replaces the headset) |
 
 - **Moods:** `still`, `blink` (every 2.5–5 s), `idle` (blinks plus a trick every 3–5 s: the prop moves, Lumi looks around, hops), `think` (looks up, bobs; the prop's thinking move). Every mood stops under reduced motion.
 - **Sizes:** 20 px (header button), 32 px (panel header, thinking), 36 px (signed-out bubble), 80 px (empty state).
-- **Never:** a PNG or JPG Lumi, a robot, sparkles, a headset or glasses and tie, or any other assistant icon.
+- **Never:** a PNG or JPG Lumi, a robot, sparkles, a headset, or any other assistant icon; another app's prop on Lumi.
 
 ## Header button (inside the app)
 
@@ -118,8 +118,8 @@ Run per app; an item is ticked once every app passes it. **FBS Pay: every item p
 
 ### FBS People
 
-- [ ] Character: the glasses-and-tie avatar becomes the shared Lumi in crimson with People's prop.
-- [ ] Header button and panel: the 440 px sheet becomes the standard panel and header.
+- [x] Character: the glasses-and-tie avatar becomes the shared Lumi in crimson with People's prop. Done 2026-12-15: the drawing was already the shared ball, so the glasses and tie stay as the prop (owner), in `--u-accent` with the surface outline and the `still` / `blink` / `idle` / `think` moods (`components/lumi/lumi-avatar.tsx`).
+- [x] Header button and panel: the 440 px sheet becomes the standard panel and header. Done 2026-12-15 (`kit3/ask-ai/lumi-dock.tsx`): 400 px, Make wider, docked from 1440 px, over the page with a 20% backdrop from 1024 px, full screen below; the 56 px header with "Sees what you can see in {company}"; the outlined pill and Ctrl J. Left in People: stacked starter rows and "{N} credits left" in the composer line.
 - [ ] Signed-out: `LumiChat` becomes the shared window, keeping its per-page question sets (they match the standard).
 
 ### FBS Work
@@ -137,5 +137,5 @@ Run per app; an item is ticked once every app passes it. **FBS Pay: every item p
 
 ## Open questions
 
-- **The props for People, Work and Connect**, and whether People's glasses and tie become its prop.
+- **The props for Work and Connect.** (People: glasses and tie, owner 2026-12-15.)
 - **Where the shared Lumi parts live,** with the shell components ([app-shell.md](app-shell.md#open-questions)).
