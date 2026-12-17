@@ -5,7 +5,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every FBS app with an assistant.
 - **Reference:** **FBS Learn** (the character, the chat and the signed-out window) and **FBS Pay** (the panel header and the Make wider toggle). FBS People's glasses and tie are its prop on the shared ball, not a character of their own.
 - **Sources:** an audit of the five apps' code on 2026-12-04; Learn `resources/js/components/agent/*` (`LumiMascot`, `AgentLauncher`, `AgentPanel`, `ComposerExtras`), `components/auth/SupportChat.tsx`; Pay `resources/js/ops/features/lumi/*`, `landing/LumiGuide.tsx`; design profile D10 in [../rules/system-rules.md](../rules/system-rules.md); [app-shell.md](app-shell.md).
-- **Last updated:** 2026-12-15
+- **Last updated:** 2026-12-17
 
 ## Decisions (2026-12-04)
 
@@ -50,9 +50,10 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 - **Header (56 px, the same height as the app header):**
     1. Lumi (32 px, `blink`, a small accent dot)
     2. **Lumi**, and under it one line saying what Lumi can see, in the app's words: "Sees what you can see in {school}" / "FBS Pay help. I can't see your data."
-    3. Icon buttons, in this order, each with a tooltip, those the app has: What I remember · Saved reports · Chat history · New chat · Make wider / Make narrower · Open full screen · Close
+    3. Icon buttons, in this order, each with a tooltip, those the app has: What I remember · Saved reports · Chat history · New chat · Make wider / Make narrower · Open full screen · Close. Icons as FBS Learn: `ChevronsLeft` / `ChevronsRight` for Make wider, `Maximize2` for Open full screen. Make wider and Open full screen show from 1024 px only (below it the panel is already full screen). With seven buttons the line under the name is cut short in the 400 px panel, so it carries a `title` with the whole line.
+    4. A second Lumi in the same app (a staff console's) uses the same header and leaves out only what it really lacks (no memory, no saved reports), never Chat history, New chat, Make wider or Open full screen (FBS People, 2026-12-17).
 - **Header menus** (What I remember, Saved reports, Chat history): open just under the header, lined up with the right edge of the icon row, never with the right edge of their own icon, and at most the screen width minus 32 px wide. That way they always open inside the panel. The docked panel clips anything past its edge, so a menu tied to an icon in the middle of the row gets cut off on the left (FBS Learn, fixed 2026-12-04). Only one is open at a time; a click outside or `Esc` closes it.
-- **Full screen:** where the app has it, `/assistant` shows the same conversation in the page area.
+- **Full screen:** the same conversation over the whole page, its thread, box and menus kept to 760 px in the middle. FBS Learn opens its `/assistant` page; FBS People grows the panel over the page (no page load, so the box and any files keep their state), with the button turning into **Leave full screen** and `Esc` leaving full screen before it closes Lumi. Closing Lumi ends full screen.
 
 ## Conversation
 
@@ -120,6 +121,7 @@ Run per app; an item is ticked once every app passes it. **FBS Pay: every item p
 
 - [x] Character: the glasses-and-tie avatar becomes the shared Lumi in crimson with People's prop. Done 2026-12-15: the drawing was already the shared ball, so the glasses and tie stay as the prop (owner), in `--u-accent` with the surface outline and the `still` / `blink` / `idle` / `think` moods (`components/lumi/lumi-avatar.tsx`).
 - [x] Header button and panel: the 440 px sheet becomes the standard panel and header. Done 2026-12-15 (`kit3/ask-ai/lumi-dock.tsx`): 400 px, Make wider, docked from 1440 px, over the page with a 20% backdrop from 1024 px, full screen below; the 56 px header with "Sees what you can see in {company}"; the outlined pill and Ctrl J. Then the same day: stacked starter rows by role, "{N} credits left" in the composer line, and the console's Lumi on the same panel.
+- [x] Header tools as FBS Learn's (2026-12-17, `kit3/ask-ai/toolbar.tsx`): Open full screen added (the panel over the page, `useFull`), Learn's icons, 32 px buttons from 1024 px; the console's Lumi gets the same toolbar with Chat history (its conversations by first question, `GET /console/ask?thread=`) and New chat, and no memory or saved reports, which console Lumi does not keep.
 - [x] Signed-out: `LumiChat` becomes the shared window, keeping its per-page question sets (they match the standard). Done 2026-12-16 (`components/lumi-chat/`): the 48 px accent bubble springing in after 0.4 s with a green dot until opened, "Ask Lumi"; the 340 × 460 window, accent header **Lumi** with the page's topic (Questions about FBS People, Sign-in help, Sign-up help, Password help, Two-step help); the shared first message; the input pill, 500 characters, matched in the browser (`chat-input.tsx`); Back to top above the bubble on the landing.
 
 ### FBS Work
