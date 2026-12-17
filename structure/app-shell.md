@@ -172,7 +172,7 @@ The audit of 2026-12-07 found the five footers close in content but different in
 
 ## Sign in
 
-- **Layout:** split from 1024 px: a brand panel on the left (the app's colour, logo at the top left) and the form on the right, in a centred column at most 440 px wide. Below 1024 px a short brand bar with the logo, then the form.
+- **Layout:** split from 1024 px: a brand panel on the left, **45%** of the width (the app's colour, logo at the top left), and the form on the right, the other **55%** (no cap on either side; owner 2026-12-17, as FBS Learn and FBS Pay), its form in a centred column at most 440 px wide. Below 1024 px a short brand bar with the logo, then the form.
 - **Corners of the form side:** "← Back to home" at the top left, the theme switch (icon) at the top right.
 - **Form, top to bottom:**
     1. **Welcome back**, then one line: "Sign in to FBS {App}." (or the tenant's name on a tenant's own sign-in page)
