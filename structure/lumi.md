@@ -65,6 +65,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 - **Cards** (same look in every app): **Action** (white card, 288 px, "Needs your OK" pill; **Confirm** filled, **Cancel** outlined in the danger tone; "Done" / "Cancelled" / "Expired" / "Failed" afterwards), plan (**Confirm all (N)**), report (PDF, Print, Excel, CSV), chart (with "Show data", rule 9), stat tiles, **Open in page** link, and **From the guide** article rows for help answers.
 - **Errors:** a danger-tinted bubble saying what happened and what still works ("Lumi could not be reached. The guide still works.").
 - No timestamps in the thread; the history list has the dates.
+- **Toasts:** while the panel is open, toasts show at the top centre instead of the bottom right, so they never cover the composer (FBS People, owner 2026-12-18).
 
 ## Composer
 
