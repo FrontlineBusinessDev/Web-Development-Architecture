@@ -57,7 +57,7 @@ How Lumi, the FBS assistant, looks and behaves wherever it appears: the header b
 
 ## Conversation
 
-- **Empty state:** Lumi at 80 px (`idle`), then the greeting and one line: "What's on your mind, {first name}?" / "Happy to dig into whatever is next." (each app may set its own two lines; the format stays), then the starter questions as stacked, full-width rows (3–5, by role).
+- **Empty state:** Lumi at 80 px (`idle`), then the greeting and one line: "What's on your mind, {first name}?" / "Happy to dig into whatever is next." (each app may set its own two lines; the format stays), then the starter questions as stacked, full-width rows (3–5, by role) right under the greeting, in the scrolling area. Never pin them above the composer: there they take half the panel (FBS People, owner 2026-12-18).
 - **Your message:** right-aligned bubble, the accent colour with white text, `rounded-2xl` with the bottom-right corner small, at most 85% wide, 14 px text.
 - **Lumi's answer:** left-aligned bubble on the `sub` surface with ink text, bottom-left corner small, at most 85% wide. Markdown subset: bold, lists, links, tables (rule 65). Never the same colour as your bubble.
 - **Thinking:** Lumi at 32 px (`think`) beside a bubble with three bouncing dots, then the running step's friendly label ("Checking attendance…", "Step 2 · Reading invoices…"), or a short line in the app's voice while nothing is named.
@@ -83,7 +83,7 @@ Learn's `SupportChat`, renamed Lumi, in every app.
 - **Window:** 340 × 460 px, anchored above the bubble, no backdrop; full width minus 16 px on a phone. `Esc` or a click anywhere outside the window and its bubble closes it (FBS Pay, owner 2026-12-11).
 - **Header:** the accent colour, Lumi, **Lumi**, and a subtitle naming the page's topic: landing "Questions about FBS {App}", sign in "Sign-in help", sign up "Sign-up help", forgot and reset "Password help", two-step "Two-step help".
 - **First message:** "Hi! 👋 I'm Lumi. How can I help you with FBS {App}? Pick a question or type your own." (a tenant's own sign-in page names the tenant).
-- **Chips:** rounded-full with an accent border; the page's question set (landing: plans, prices, the free plan, the demo, data safety; sign in: forgot password, no code, locked out, which account; sign up: what it costs, how long it takes, what is needed).
+- **Chips:** rounded-full with an accent border; the page's question set (landing: plans, prices, the free plan, the demo, data safety; sign in: forgot password, no code, locked out, which account; sign up: what it costs, how long it takes, what is needed). Two at first and **More questions**; the tray above the input is at most three rows tall and scrolls past that, so the conversation keeps most of the window (FBS People, owner 2026-12-18).
 - **Input:** a pill, placeholder "Type your question…", at most 500 characters, Enter sends.
 - **Answers:** from the page's question list, matched in the browser, with follow-up chips. No sign-in, no personal data asked. An app that already sends landing questions to its AI (Work) keeps that behind this same window, rate-limited.
 
