@@ -4,7 +4,7 @@ The numbered rules every FBS web app follows when it plans, builds or reviews a 
 
 - **Applies to:** every FrontlineBusinessDev web app: FBS People, FBS CRM, FBS Connect, FBS Pay, FBS Learn, FCA-SMS, FBS Stock, FBS Work and FBS Suites (MCP), and every new project.
 - **Sources:** `laravel-fbs-people/SYSTEM-RULES.md` (rules 1–65 and design profile D1–D12, the base of this file), `laravel-fbs-crm/SYSTEM-RULES.md` (rules 1–62, aligned to the CRM on 2026-11-02), `laravel-fbs-pay/docs/SYSTEM-RULES.md` (an older copy of People's), and the owner's decisions of 2026-11-06.
-- **Last updated:** 2026-12-04
+- **Last updated:** 2026-12-21
 
 ## How to read this file
 
@@ -2084,7 +2084,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 
 ## Rule 84. One browser tab title: the page, then the app
 
-- **Rule:** Every FBS app's browser tab reads `{Page} · FBS {App}`: the page's name first, then the product name, joined by a middle dot with a space each side. A page with no name of its own reads `FBS {App}`. Where the organisation belongs in the tab (a school's own branding, or a person kept signed in to several companies), its short name sits between them: `{Page} · {Org} · FBS {App}`.
+- **Rule:** Every FBS app's browser tab reads `{Page} · FBS {App}`: the page's name first, then the product name, joined by a middle dot with a space each side. A page with no name of its own reads `FBS {App}`. Only while the person has accounts in **two or more organisations** kept in this browser (the account chooser), the current one's name sits between them: `{Page} · {Org} · FBS {App}`. Every app builds it with the same rule and passes the same test cases (below) (owner, 2026-12-21).
 - **Why:** Owner, 2026-12-08, unifying the suite's look: FBS Pay showed "FBS Pay" on every tab, FBS Learn showed the school's name instead of the product, and the others mixed ` - `, ` | ` and ` · `. With the launcher opening several FBS apps side by side, a tab has to say which page and which app it is. Tabs cut off from the right, so the part that changes goes first.
 - **Do:**
     - Name the page with the same words as its sidebar or menu item, so the tab, the menu and the page heading say the same thing.
@@ -2092,12 +2092,25 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
     - Use ` · ` (U+00B7 with a space each side) as the only separator, in the Inertia `title` callback, the Blade `<title>` of the app, landing, sign-up, legal, demo and public pages.
     - Public pages follow the same shape: `FBS Pay · Payroll made simple`, `Create your account · FBS Pay`, `Test Drive · FBS Pay`, `Pay invoice INV-001 · FBS Pay`.
     - Keep `og:title` and `apple-mobile-web-app-title` in step with the app's name.
+    - Decide the organisation from the kept accounts (`{kind, current}`, as the account chooser lists them): name it only when the current account is an organisation's (not `Platform · …`) and the kept accounts cover two or more organisations. A second account in the same organisation, or a platform account beside one, does not count. The name is the organisation's short name where the app has one (FBS Learn's school), else its name as the chooser shows it.
+    - The server's first `<title>` (before the page names itself) is `FBS {App}` on a signed-in page.
+    - Test these cases in every app (`{Org}` = Acme Corp, the current account's organisation):
+
+      | Page | Kept accounts | Title |
+      |---|---|---|
+      | Employees | none, or only Acme Corp | `Employees · FBS {App}` |
+      | (none) or `FBS {App}` | only Acme Corp | `FBS {App}` |
+      | Employees | Acme Corp (current), Beta Inc | `Employees · Acme Corp · FBS {App}` |
+      | (none) | Acme Corp (current), Beta Inc | `Acme Corp · FBS {App}` |
+      | Employees | two accounts in Acme Corp | `Employees · FBS {App}` |
+      | Employees | Acme Corp (current), a platform account | `Employees · FBS {App}` |
+      | Tenants | a platform account (current), Acme Corp, Beta Inc | `Tenants · FBS {App}` |
 - **Don't:**
     - Show one fixed title on every signed-in page.
     - Replace the product name with the organisation's name or brand, or use a longer product name ("FBS Payroll", "School Management System").
     - Use ` - `, ` | `, ` — ` or `:` between the parts.
-- **Reference (FBS Pay):** the top bar sets the tab from its last breadcrumb (the menu item, or the page's own heading when it says more, such as an employee's name) with Inertia `<Head>` (`resources/js/ops/components/layout/Topbar.tsx`), the sign-in pages name theirs in `resources/js/ops/OpsPage.tsx`, and `resources/js/ops/lib/layout/tabTitle.ts` builds the title (the company between only while another company's account is kept in the browser; test `tests/js/tabTitle.test.mts`), used by `resources/js/ops-app.tsx`. **FBS Learn:** `resources/js/lib/tabTitle.ts` (`tabSuffix`, `tabTitle`, check `tests/js/tab-title.check.mjs`) used by `app.tsx`, `ssr.tsx` and the demo: always the school's short name, then FBS Learn; `app.blade.php` gives the same first title. People, CRM and Connect still use ` - `.
-- **Check:** open five pages in two apps: each tab starts with the page's sidebar name and ends with `FBS {App}`, separated only by ` · `; the landing and sign-in pages follow the same shape.
+- **Reference (FBS Pay):** the top bar sets the tab from its last breadcrumb (the menu item, or the page's own heading when it says more, such as an employee's name) with Inertia `<Head>` (`resources/js/ops/components/layout/Topbar.tsx`), the sign-in pages name theirs in `resources/js/ops/OpsPage.tsx`, and `resources/js/ops/lib/layout/tabTitle.ts` builds the title (`tabOrg`, `tabTitle`, `fullTitle`; test `tests/js/tabTitle.test.mts`), used by `resources/js/ops-app.tsx`. **FBS People:** `resources/js/lib/tab-title.ts` (the same three functions; test `tab-title.test.ts`), used by `app-config.tsx` and the shell (`kit3/shell/shell.tsx`). **FBS Learn:** `resources/js/lib/tabTitle.ts` (`namesOrg`, `tabSuffix`, `tabTitle`; check `tests/js/tab-title.check.mjs`) used by `boot.tsx`, `ssr.tsx` and the demo, the school's short name as the organisation. CRM and Connect still use ` - `.
+- **Check:** open five pages in two apps: each tab starts with the page's sidebar name and ends with `FBS {App}`, separated only by ` · `; the landing and sign-in pages follow the same shape. Add a second organisation's account (Add another account): the current organisation's name appears between the two; Sign out of all accounts and sign in to one: it goes. The app's title test passes the cases above.
 
 ---
 
@@ -2258,3 +2271,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-08:** Rule 84 added (owner): one browser tab title in every app, `{Page} · FBS {App}` (`{Page} · {Org} · FBS {App}` where a person is in several organisations), page name as in the menu, ` · ` the only separator. FBS Pay done; FBS Learn, People, CRM and Connect listed as still to change.
 - **2026-12-08:** Rule 84: FBS Learn done (`{Page} · {School} · FBS Learn`, the school's short name always shown, as Learn brands each school); the organisation line now covers a school's own branding.
 - **2026-12-11:** Landing sign-up in a paid-only app (owner): an app with no free plan and no trial says **Choose a plan** wherever the others say Start free, same place, look and `/signup` link, so the page never promises a free start it does not give. [../structure/app-shell.md](../structure/app-shell.md) "Paid-only apps". FBS Pay done.
+- **2026-12-21:** Rule 84 (owner): one dynamic title rule for every app. The organisation sits between the page and the app only while two or more organisations are kept in the browser (a platform account is none), FBS Learn included (it showed the school always); the same test cases in every app. FBS People moves from ` - ` to ` · `; People, Pay and Learn done.
