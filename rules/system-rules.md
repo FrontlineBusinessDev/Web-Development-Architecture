@@ -2027,6 +2027,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
 - **Why:** Decided 2026-12-04 after an audit of FBS Learn, Pay, People, Work and Connect: the five apps said "Sign in" and "Log in", put sign-out in the header or the sidebar, and had headers from 56 to 64 px with their buttons in five different orders. A customer moves between FBS apps every day; each one should feel like the same product.
 - **Do:**
     - Build the shell once as shared components (`LandingHeader`, `LandingFooter`, `AuthLayout`, `AppShell`, `AccountMenu`, `ThemeSwitch`); an app passes in only its menu, its pages, its name and logo, and its header app slot.
+    - Fill the menu by [../structure/navigation.md](../structure/navigation.md): Overview first, Settings last, the shared words, and one icon per concept across every app.
     - Use the words in app-shell.md's word list: Sign in, Sign out, Start free (Choose a plan in an app with no free plan and no trial), Create account, Try the demo, Continue with Google, Remember me.
     - Put Sign out last in the avatar menu at the top right; put app-specific header items only in the app slot; put the tenant switcher in the context card under the sidebar logo.
     - The avatar menu offers Light · System · Dark (System in the middle); icon buttons toggle Light ↔ Dark; the first visit follows the device; one stored choice for the landing, sign-in and app.
@@ -2124,9 +2125,9 @@ A project that uses this design follows D1–D11 as written. A project with a tr
 
 The shell's exact parts, sizes, order and words are in [../structure/app-shell.md](../structure/app-shell.md) (rule 80); this section is its summary.
 
-- **Navigation:** a sidebar (256 px, folding to a 72 px rail) with the app's mark, a tenant switcher card when the person belongs to several tenants, and the hub menu (count badges where something waits). The platform console groups items under small-caps section labels. The sidebar footer has the plan card (tenant owners only), Help and Collapse; never the signed-in person or sign-out (rule 80).
-- **Top bar:** 56 px (52 px on a phone). Breadcrumb on the left; then search with `Ctrl K`; on the right: the app slot, Lumi where the app has AI, help and the page tour, the theme switch, notifications, the FBS apps grid, and the avatar menu last, which holds Sign out.
-- **Page:** tabs under the top bar, then pill-style sub-tabs when a tab has them. Title 26 px (22 px on a phone), one description line, actions on the right with the primary last. Content fills the main area with no max-width, with 32 px side padding (16 px on a phone).
+- **Navigation:** a sidebar (256 px, folding to a 72 px rail) with the app's mark, a tenant switcher card when the person belongs to several tenants, and the hub menu (count badges where something waits), its group order, words and icons as in [../structure/navigation.md](../structure/navigation.md). The platform console groups items under small-caps section labels. The sidebar footer has the plan card (tenant owners only), Help and Collapse; never the signed-in person or sign-out (rule 80).
+- **Top bar:** 56 px (52 px on a phone). Breadcrumb on the left; then search with `Ctrl K`; on the right: the app slot, Lumi where the app has AI, help and the page tour, notifications, the FBS apps grid, and the avatar menu last, which holds Sign out and the Light · System · Dark control (no theme button in the top bar, app-shell decision 11).
+- **Page:** a hub's pages are sidebar items (app-shell decision 14); a page's own sub-tabs sit under its title as pill-style tabs. Title 26 px (22 px on a phone), one description line, actions on the right with the primary last. Content fills the main area with no max-width, with 32 px side padding (16 px on a phone).
 - **Who sees what:** the menu shows only what the person's role reaches (rule 30). On a phone, the header's menu button opens the menu as a drawer; there is no bottom tab bar (owner 2026-12-15, [app-shell.md](../structure/app-shell.md) decision 14).
 
 ### D2. Grid and cards
@@ -2197,7 +2198,7 @@ The shell's exact parts, sizes, order and words are in [../structure/app-shell.m
 ### D11. Dark mode and phone
 
 - **Dark:** the same layout with each token's dark value. Subject tints never apply in dark mode. Check every screen in both modes. Print and exported documents stay light.
-- **Phone (390 px):** one column with cards at full width; tables become stacked cards; dialogs and sheets are full width; the bottom tab bar replaces the sidebar.
+- **Phone (390 px):** one column with cards at full width; tables become stacked cards; dialogs and sheets are full width; the header's menu button opens the sidebar as a drawer (no bottom tab bar, app-shell decision 14).
 
 ### D12. Each app's product profile
 
@@ -2272,3 +2273,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-08:** Rule 84: FBS Learn done (`{Page} · {School} · FBS Learn`, the school's short name always shown, as Learn brands each school); the organisation line now covers a school's own branding.
 - **2026-12-11:** Landing sign-up in a paid-only app (owner): an app with no free plan and no trial says **Choose a plan** wherever the others say Start free, same place, look and `/signup` link, so the page never promises a free start it does not give. [../structure/app-shell.md](../structure/app-shell.md) "Paid-only apps". FBS Pay done.
 - **2026-12-21:** Rule 84 (owner): one dynamic title rule for every app. The organisation sits between the page and the app only while two or more organisations are kept in the browser (a platform account is none), FBS Learn included (it showed the school always); the same test cases in every app. FBS People moves from ` - ` to ` · `; People, Pay and Learn done.
+- **2026-12-21:** Rule 80 and D1 (owner): the menu follows [../structure/navigation.md](../structure/navigation.md): group order (Overview first, Settings last), sentence-case words of at most about 24 characters, and one icon per concept across every app, after the People / Pay / Learn audit found three icons for Dashboard and one icon with three meanings. D1 and D11 no longer mention a theme button in the top bar or a bottom tab bar (app-shell decisions 11 and 14); D1's page tabs are sidebar items.

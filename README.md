@@ -4,7 +4,7 @@ The shared rules, folder structure, tech stack and deployment architecture for e
 
 - **Applies to:** FBS People (the reference project), FBS CRM, FBS Connect, FBS Pay, FBS Learn, FBS Stock, FBS Work, FCA-SMS, FBS Suites (MCP and webhook hub), and every new project.
 - **Repo:** https://github.com/FrontlineBusinessDev/Web-Development-Architecture
-- **Last updated:** 2026-12-04
+- **Last updated:** 2026-12-21
 
 This repo is the source of truth. Every project's `CLAUDE.md` links here. When a shared convention changes, update this repo in the same piece of work (system rule 66).
 
@@ -23,6 +23,7 @@ This repo is the source of truth. Every project's `CLAUDE.md` links here. When a
 | How do pages fetch data, show forms, toasts and skeletons? | [structure/frontend-patterns.md](structure/frontend-patterns.md) |
 | Which colours, fonts and tokens? | [structure/design-system.md](structure/design-system.md) |
 | What do the landing header, sign-in and sign-up pages, header, sidebar, avatar menu, sign-out and theme switch look like in every app? | [structure/app-shell.md](structure/app-shell.md) |
+| In what order, with which words and icons, does each app's menu list its pages? | [structure/navigation.md](structure/navigation.md) |
 | What does Lumi look like, inside the app and on the landing and sign-in pages? | [structure/lumi.md](structure/lumi.md) |
 | How do tenants, roles and sign-in work? | [structure/tenancy-and-auth.md](structure/tenancy-and-auth.md) |
 | What runs on the server? | [deployment/architecture.md](deployment/architecture.md) |

@@ -4,7 +4,7 @@ The shared design token names and layout rules every FBS app uses. Each app keep
 
 - **Applies to:** every FBS app's `resources/css/app.css` and components, with either UI kit ([frontend patterns](frontend-patterns.md)).
 - **Sources:** each repo's `resources/css/app.css` (Pay `ops.css`, People `ui3.css`); People `SYSTEM-RULES.md` rules 19, 37, 41, 54, 60–62, 64, 65 and design profile D1–D11; MCP `CLAUDE.md` ("style B"); Learn `docs/reusable-components-in-all-projects.md` section 9.
-- **Last updated:** 2026-12-04
+- **Last updated:** 2026-12-21
 
 ## The idea
 
@@ -13,7 +13,7 @@ The shared design token names and layout rules every FBS app uses. Each app keep
 
 A component written against the shared names works in any FBS app and picks up that app's brand.
 
-The shell (landing header, sign-in and sign-up, header, sidebar, avatar menu, sign-out, theme switch) is the same in every app, laid out in [app-shell.md](app-shell.md) (rule 80).
+The shell (landing header, sign-in and sign-up, header, sidebar, avatar menu, sign-out, theme switch) is the same in every app, laid out in [app-shell.md](app-shell.md) (rule 80); the menu's order, words and icons are in [navigation.md](navigation.md).
 
 ## Token names
 
@@ -118,7 +118,7 @@ Every floating layer renders in a portal at the end of `<body>`, flips and shift
 - **Destructive confirm:** says what will change and how many records, uses the danger tone, and may ask for a reason.
 - **Dialog over a dialog:** reuses the open backdrop (no second dark layer); the one underneath dims to match the page; the new one sits at `--z-stacked`.
 - Never the browser's `confirm`, `alert` or `prompt`.
-- **App launcher at the logo:** a popover beside the sidebar logo (hover about 300 ms, or the chevron by click or keyboard; the phone drawer's header has the chevron). Cards in two groups, "Your FBS apps" in each app's brand colour and "More FBS apps" greyed with Request and, when the app allows it, Subscribe and pay. See [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
+- **FBS apps launcher:** the header's grid button, never the sidebar logo (app-shell decision 10). Its panel opens under the button, in `<body>`. Cards in two groups, "Your FBS apps" in each app's brand colour and "More FBS apps" greyed with Request and, when the app allows it, Subscribe and pay. See [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
 
 ## Lists, stats and charts
 

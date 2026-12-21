@@ -17,7 +17,7 @@ Tick each box in the project's first plan, or name why it does not apply.
 - [ ] **Tenant model** (single tenant or multi-tenant). See [structure/tenancy-and-auth.md](../structure/tenancy-and-auth.md).
 - [ ] **UI kit:** kit A (shadcn + Radix) or kit B (the Learn kit). One only, for good. See [structure/frontend-patterns.md](../structure/frontend-patterns.md).
 - [ ] **Brand values** (primary, accent, font) behind the shared token names. See [structure/design-system.md](../structure/design-system.md).
-- [ ] **The shared app shell** (rule 80): the app writes only its sidebar menu and its pages. See [structure/app-shell.md](../structure/app-shell.md).
+- [ ] **The shared app shell** (rule 80): the app writes only its sidebar menu and its pages. See [structure/app-shell.md](../structure/app-shell.md); the menu's order, words and icons follow [structure/navigation.md](../structure/navigation.md).
 - [ ] One sample dataset that every screen will use (rule 6).
 - [ ] A spec in `docs/superpowers/specs/` from [templates/spec-template.md](../templates/spec-template.md), approved by the owner.
 

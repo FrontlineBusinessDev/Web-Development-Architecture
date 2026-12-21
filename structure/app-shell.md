@@ -4,7 +4,7 @@ The frame every FBS app shares: the landing header's buttons, the landing footer
 
 - **Applies to:** FBS Learn, FBS Pay, FBS People, FBS Work and FBS Connect first, then every other FBS app and every new project.
 - **Sources:** an audit of the five apps' code on 2026-12-04 (landing headers, auth pages, top bars, sidebars, account menus, theme toggles); the decisions of 2026-12-04 below; design profile D1, D5, D10 and D11 in [../rules/system-rules.md](../rules/system-rules.md); [design-system.md](design-system.md); [tenancy-and-auth.md](tenancy-and-auth.md) (account chooser); [../integrations/fbs-app-launcher.md](../integrations/fbs-app-launcher.md).
-- **Last updated:** 2026-12-15
+- **Last updated:** 2026-12-21
 
 ## Decisions (2026-12-04)
 
@@ -250,7 +250,7 @@ Sign out asks nothing (no confirm), runs the app's short sign-out transition, an
 - **Colour:** the app's `side` token (light in every app except FBS Learn's school colour, decision 4), with a 1 px right border.
 - **Top block:** 56 px, the same height as the header so their lines meet: the logo and app name, and nothing else. The logo opens no launcher (no hover panel, no chevron): the FBS apps grid is only in the header (decision 10, [launcher](../integrations/fbs-app-launcher.md)).
 - **Context card** (decision 7), under the logo, when the person has a tenant, branch or workspace to switch: its name and a chevron; a menu of the choices. Hidden when there is only one.
-- **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall, 8 px in from the sidebar's edges, with an 18 px stroke icon, a 12 px gap, the label at 13 px (semibold when active), a 6 px radius and an optional count badge; the first group is **Overview** (the dashboard), so its crumb reads Overview › Dashboard; at most one level of sub-items.
+- **Menu** (the app's content): uppercase group headings (11 px, tracking); items 36 px tall, 8 px in from the sidebar's edges, with an 18 px stroke icon, a 12 px gap, the label at 13 px (semibold when active), a 6 px radius and an optional count badge; the first group is **Overview** (the dashboard), so its crumb reads Overview › Dashboard; at most one level of sub-items. Group order, words and icons: [navigation.md](navigation.md) (Settings always last, one icon per concept).
 - **Active item:** the accent's soft tint, accent text and icon, and a 3 px accent bar on the left. The same for every role. Hover is a faint tint.
 - **Folded:** icons only, each with a tooltip; group headings become thin dividers; badges become dots.
 - **Bottom, top to bottom:** the plan card (tenant owners only; hidden when folded) · **Help** / **Guide** · **Collapse** (a full-width row with the `PanelLeftClose` icon; tooltip "Collapse sidebar" / "Expand sidebar").
