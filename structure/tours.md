@@ -132,9 +132,9 @@ Industry practice (Appcues, Pendo, Userpilot; the WAI-ARIA dialog pattern; NN/g 
 | ✕ "End tour", a click on the dim does nothing | ✅ | ✅ | ✅ (the checklist's ✕ is "Close guide") |
 | Resume tour (step n of N) | ✅ Help: page tour (`kit3/tour/resume.ts`, `fbs_tours_at`) and guided tour (`fbs_guided_at`, the visit) | ✅ Test Drive Help (`ops/demo/tourResume.ts`, the visit) | ✅ the checklist's Go (progress on the server) |
 | Welcome | Test Drive only | Test Drive (Quick guide) | ✅ every portal |
-| Setup checklist on the dashboard | ❌ to do | ✅ "Set up FBS Pay" card | ✅ floating checklist |
+| Setup checklist on the dashboard | ✅ Home's "Set up FBS People" card (`screens/home/setup-panel.tsx`; steps by real records in `App\Support\SetupSteps`, hidden per user in `users.setup_hidden_at`; Go spotlights the page's actions, `kit3/tour/setup-go.ts`) | ✅ "Set up FBS Pay" card | ✅ floating checklist |
 | Page tour on every page | ✅ | ❌ to do (Help asks Lumi) | Portal guides only |
-| Tabbed catalog | ❌ to do | ❌ to do | ❌ to do |
+| Tabbed catalog | ✅ Help › All tours (`kit3/tour/tour-catalog.tsx`): This page, Getting started, By hub (a page opened with `?tour=1` starts its tour) | ❌ to do | ❌ to do |
 
 **Decided:** the plain 55% dim (65% dark) in every app, owner 2026-12-21; Learn's frosted blur is gone.
 
