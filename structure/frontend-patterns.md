@@ -87,7 +87,7 @@ A project uses **one** kit and says which in its `CLAUDE.md`. Never mix primitiv
 |---|---|
 | Primitives | `components/ui/*` from shadcn (style **new-york**, `components.json`): button, input, select, dialog, sheet, dropdown-menu, tooltip, checkbox, toggle, skeleton, sonner. Radix gives portals, focus and collision handling |
 | Class helper | `lib/utils.ts` `cn()` = `clsx` + `tailwind-merge` |
-| Toasts | `sonner` through the `ui/sonner` `Toaster` (Pay's ops app uses Radix Toast; one per app) |
+| Toasts | `sonner` through the `ui/sonner` `Toaster`, one per app; look and timings in [design-system.md](design-system.md#toasts) |
 | Forms | `zod` schema per form + **one** form library: TanStack Form (People) or react-hook-form (Pay) |
 | Tables | One shared `DataTable` on `@tanstack/react-table` with server-side search, filter, sort and paging, fed by a list hook and kept in the URL (People `components/kit3/table/*`) |
 | Confirm | One host mounted once: `askConfirm({...})` / `askDiscard()` (People `kit3/confirm-host.tsx`), or a `ConfirmDialog` with `tone="danger"` (MCP `components/fbs/confirm-dialog.tsx`) |
@@ -102,7 +102,7 @@ A project uses **one** kit and says which in its `CLAUDE.md`. Never mix primitiv
 | One import | `components/ui/index.ts` re-exports the kit plus `apiErrorMessage` and `downloadCsv` |
 | Lists | The `CardGridPanel` kit (`PanelHeader`, `ListTable`, `Th`, `useSort`, `StatusPill`, `GridFooter`, `ViewToggle`) and `TableToolbar` for every filter bar |
 | Dialogs | `Modal` (`sm`–`xl`, Esc and backdrop close) and `ConfirmDialog` + `useConfirm()` (`tone`, `requireTypedConfirmation`) |
-| Toasts | `ToastProvider` / `useToast().showToast(message, { tone })`, and `FlashToastBridge` for Inertia flash messages |
+| Toasts | `ToastProvider` / `useToast().showToast(message, { tone })`, a wrapper over the shared `sonner` toast ([design-system.md](design-system.md#toasts)), and `FlashToastBridge` for Inertia flash messages |
 | Skeletons | `AppSkeleton` with `useSkeletonData(loading, rows, FIXTURE)`; `boneyard-js` generated bones (`npm run bones:build`, commit `resources/js/bones/*`) |
 | Forms | Hand-built `FormField` + local state; add zod for validation in new forms |
 
@@ -166,5 +166,5 @@ Not installed by default. When a screen needs it: `react-markdown` + `remark-gfm
 | CRM, Connect | Own PascalCase kit in `components/ui`, a `fetch` wrapper (`lib/api/client.ts`) instead of axios, custom `ToastContext`, `useState` forms (formik and zod installed but unused) |
 | Work | Own kit (one file per component, clsx + tailwind-merge), no TanStack Query |
 | People | `lib/api.ts` `fetch` wrapper still used by about 90 files while `lib/api/*` (axios) is adopted; `InputError` renders nothing when empty (rule 37) |
-| Pay | Two Inertia apps (`app.tsx` and `ops-app.tsx`); sonner in one, Radix Toast in the other |
+| Pay | Two Inertia apps (`app.tsx` and `ops-app.tsx`); the ops app's `useToast().notify` is a wrapper over the shared `sonner` toast |
 | Learn, FCA-SMS | `router-compat` shim over Inertia; no `cn()` helper (template strings) |
