@@ -33,7 +33,7 @@ A new person learns an FBS app from its tours, and many people use more than one
 
 ## The spotlight
 
-- **Dim:** the page is dimmed with the app's scrim token (`--u-tour-scrim` / `--tour-scrim`: black at about 55%, 65–70% in dark mode). Never a hard-coded colour, and never a full-screen `backdrop-filter` blur that repaints every frame.
+- **Dim:** the page is dimmed with the app's scrim token (`--u-tour-scrim` / `--tour-scrim`): black at 55%, 65% in dark mode, the same in every app (owner, 2026-12-21: the plain dim, not a frosted blur). Never a hard-coded colour and never a `backdrop-filter` blur.
 - **Ring:** a 3 px ring in the app's accent token stands 6 px out from the element, with an 8 px radius. It is one element: its box-shadow draws the ring and the dim together. With no element, it shrinks to a point in the middle, so the dim stays and the next ring grows out of it.
 - **Finding the element:**
   - The target is the first `[data-tour~="name"]` element **with a box on screen** (width and height above 0). The shell marks some things twice (a search box and its icon, the sidebar and the phone menu), and only one shows at a time.
@@ -119,14 +119,13 @@ Under `prefers-reduced-motion: reduce`, nothing glides, scales, pulses or scroll
 | Spotlight and card | ✅ one `TourSpotlight` for the page tour and the guided tour (`kit3/tour/tour-spotlight.tsx`, placement in `tour-place.ts`) | ✅ `ops/demo/DemoTour.tsx` (keys in `tourKeys.ts`) | ✅ driver.js highlight with its own footer (`components/onboarding/useSpotlight.ts`, `tourPopover.ts`, `spotlightLayer.ts`) |
 | "Step n of N", dots, Back, Next / Done | ✅ | ✅ (progress bar instead of dots) | ✅ (no Skip tour: the checklist stays) |
 | Motion above, reduced motion | ✅ `resources/css/tour.css` | ✅ `resources/css/ops-motion.css` | ✅ same-page steps glide; another page fades in |
-| `--z-tour`, scrim token | ✅ 70, `--u-tour-scrim` | ✅ 80 (Pay keeps its demo menu at 70; its toasts and loader at 100 stay above), `--tour-scrim` | ✅ 70; tint `rgb(15 23 42 / .18)` with a 5 px blur |
+| `--z-tour`, scrim token | ✅ 70, `--u-tour-scrim` | ✅ 80 (Pay keeps its demo menu at 70; its toasts and loader at 100 stay above), `--tour-scrim` | ✅ 70, `--tour-scrim` |
 | Focus, Esc, arrows | ✅ | ✅ (→ only on steps that explain) | ✅ |
 | Welcome | Test Drive only | Test Drive (Quick guide) | ✅ every portal |
 | Setup checklist on the dashboard | ❌ to do | ✅ "Set up FBS Pay" card | ✅ floating checklist |
 | Page tour on every page | ✅ | ❌ to do (Help asks Lumi) | Portal guides only |
 | Tabbed catalog | ❌ to do | ❌ to do | ❌ to do |
 
-**Open choices for the owner:**
+**Decided:** the plain 55% dim (65% dark) in every app, owner 2026-12-21; Learn's frosted blur is gone.
 
-- **The dim:** Learn's frosted look (18% tint and a blur) or People's and Pay's plain 55% dim. Pick one for every app.
-- **Leaving the tour:** Learn's popover X closes the spotlight and keeps the checklist open, and a click on Learn's dim closes it. People and Pay end the tour only from its buttons and Esc.
+**Open choice for the owner:** Learn's popover X closes the spotlight and keeps the checklist open, and a click on Learn's dim closes it; People and Pay end the tour only from its buttons and Esc.
