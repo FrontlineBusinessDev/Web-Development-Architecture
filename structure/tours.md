@@ -124,16 +124,16 @@ Industry practice (Appcues, Pendo, Userpilot; the WAI-ARIA dialog pattern; NN/g 
 
 | | FBS People | FBS Pay | FBS Learn |
 |---|---|---|---|
-| Spotlight and card | ✅ one `TourSpotlight` for the page tour and the guided tour (`kit3/tour/tour-spotlight.tsx`, placement in `tour-place.ts`) | ✅ `ops/demo/DemoTour.tsx` (keys in `tourKeys.ts`) | ✅ driver.js highlight with its own footer (`components/onboarding/useSpotlight.ts`, `tourPopover.ts`, `spotlightLayer.ts`) |
+| Spotlight and card | ✅ one `TourSpotlight` for the page tour and the guided tour (`kit3/tour/tour-spotlight.tsx`, placement in `tour-place.ts`) | ✅ Test Drive `ops/demo/DemoTour.tsx` (keys in `tourKeys.ts`); signed in `ops/components/tour/PageTourSpot.tsx` | ✅ driver.js highlight with its own footer (`components/onboarding/useSpotlight.ts`, `tourPopover.ts`, `spotlightLayer.ts`) |
 | "Step n of N", dots, Back, Next / Done | ✅ | ✅ (progress bar instead of dots) | ✅ |
 | Motion above, reduced motion | ✅ `resources/css/tour.css` | ✅ `resources/css/ops-motion.css` | ✅ same-page steps glide; another page fades in |
 | `--z-tour`, scrim token | ✅ 70, `--u-tour-scrim` | ✅ 80 (Pay keeps its demo menu at 70; its toasts and loader at 100 stay above), `--tour-scrim` | ✅ 70, `--tour-scrim` |
 | Focus, Esc, arrows | ✅ | ✅ (→ only on steps that explain) | ✅ |
 | ✕ "End tour", a click on the dim does nothing | ✅ | ✅ | ✅ (the checklist's ✕ is "Close guide") |
-| Resume tour (step n of N) | ✅ Help: page tour (`kit3/tour/resume.ts`, `fbs_tours_at`) and guided tour (`fbs_guided_at`, the visit) | ✅ Test Drive Help (`ops/demo/tourResume.ts`, the visit) | ✅ the checklist's Go (progress on the server) |
+| Resume tour (step n of N) | ✅ Help: page tour (`kit3/tour/resume.ts`, `fbs_tours_at`) and guided tour (`fbs_guided_at`, the visit) | ✅ Test Drive Help (`ops/demo/tourResume.ts`, the visit); signed-in Help and the phone's avatar menu (`pageTourStore.ts`, `fbs_pay_tours_at`) | ✅ the checklist's Go (progress on the server) |
 | Welcome | Test Drive only | Test Drive (Quick guide) | ✅ every portal |
 | Setup checklist on the dashboard | ✅ Home's "Set up FBS People" card (`screens/home/setup-panel.tsx`; steps by real records in `App\Support\SetupSteps`, hidden per user in `users.setup_hidden_at`; Go spotlights the page's actions, `kit3/tour/setup-go.ts`) | ✅ "Set up FBS Pay" card | ✅ floating checklist |
-| Page tour on every page | ✅ | ❌ to do (Help asks Lumi) | Portal guides only |
+| Page tour on every page | ✅ | ✅ signed in: starts by itself on a page's first visit, Help › Tour this page (`ops/components/tour/`: the page's intro, the role tours' steps on it, its header buttons, Help; the menu fills a tour under 3 steps); Help also asks Lumi. Not in the Test Drive, which has its role tours | Portal guides only |
 | Tabbed catalog | ✅ Help › All tours (`kit3/tour/tour-catalog.tsx`): This page, Getting started, By hub (a page opened with `?tour=1` starts its tour) | ✅ Test Drive Help › All tours (`ops/demo/TourCatalog.tsx`): This page (its tip, where the role tour visits it), Getting started (the role tour, Quick guide, Set up FBS Pay), By role (another role's demo opens and its tour starts) | ✅ Help › All tours (`components/onboarding/TourCatalog.tsx`): This page (the guide's steps on it), Getting started (welcome, the guide with Resume, the checklist), By section (every step with Go) |
 
 **Decided:** the plain 55% dim (65% dark) in every app, owner 2026-12-21; Learn's frosted blur is gone.
