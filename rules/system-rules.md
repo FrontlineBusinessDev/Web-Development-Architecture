@@ -1270,7 +1270,7 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
     - Use the native `title` attribute as a tooltip for anything people need: it doesn't show on touch or keyboard focus, and it can't be styled.
     - Render a portal during server rendering.
 - **Reference (FBS People):**
-    - **Already portaled:** the Radix primitives behind `components/ui/dialog`, `sheet`, `dropdown-menu`, `select` and `tooltip` render in portals with collision handling. `components/help-menu.tsx` portals the page tour to `body` with `createPortal` for the same reason.
+    - **Already portaled:** the Radix primitives behind `components/ui/dialog`, `sheet`, `dropdown-menu`, `select` and `tooltip` render in portals with collision handling. The page tour and the guided tour draw one spotlight (`components/kit3/tour/tour-spotlight.tsx`) in the layer root at `--z-tour` for the same reason ([../structure/tours.md](../structure/tours.md)).
     - **Still to move:**
         - `pages/people/helpdesk.tsx:104` draws its panel as an `absolute z-10` box inside the page, where a card's overflow can cut it.
         - Native `title` attributes serve as hover text in places such as the heat map cells in `components/kit/charts.tsx`. Move them to `ui/tooltip`, which only 3 files use today.
@@ -2193,7 +2193,7 @@ The shell's exact parts, sizes, order and words are in [../structure/app-shell.m
 - **Words:** plain words in sentence case, and "they" for people in sample text. Dates carry a computed weekday ("Fri, Oct 30").
 - **Money:** pesos with two decimals on payslips, invoices and receipts; "k" only in charts and stats.
 - **Lumi,** where the app has AI, is on every page, and the signed-out Lumi is on every landing and auth page (rule 81). Anything it would change shows as an approval card ("Nothing is filed until you approve", rule 20). The assistant is called **Lumi** and nothing else: no "Ask AI", "Agent" or "AI" in its name, in every FBS app, and a console's staff assistant is Lumi too (owner, Nov 17, 2026). Lumi is one character drawn in code (FBS Learn's animated ball with the FBS stripes, in the app's colour with one prop of its own), never a picture file, robot, sparkles or headset. Its button, panel, conversation and signed-out window are in [../structure/lumi.md](../structure/lumi.md) (reference: FBS Learn and FBS Pay).
-- **Page tours:** every page has a tour, and the tour catalog is tabbed.
+- **Page tours:** every page has a tour, and the tour catalog is tabbed. The welcome, setup checklist, spotlight, card, motion and keys are the same in every app: [../structure/tours.md](../structure/tours.md).
 
 ### D11. Dark mode and phone
 
@@ -2274,3 +2274,4 @@ Keep rules general enough for every FBS project; put anything specific to one pr
 - **2026-12-11:** Landing sign-up in a paid-only app (owner): an app with no free plan and no trial says **Choose a plan** wherever the others say Start free, same place, look and `/signup` link, so the page never promises a free start it does not give. [../structure/app-shell.md](../structure/app-shell.md) "Paid-only apps". FBS Pay done.
 - **2026-12-21:** Rule 84 (owner): one dynamic title rule for every app. The organisation sits between the page and the app only while two or more organisations are kept in the browser (a platform account is none), FBS Learn included (it showed the school always); the same test cases in every app. FBS People moves from ` - ` to ` · `; People, Pay and Learn done.
 - **2026-12-21:** Rule 80 and D1 (owner): the menu follows [../structure/navigation.md](../structure/navigation.md): group order (Overview first, Settings last), sentence-case words of at most about 24 characters, and one icon per concept across every app, after the People / Pay / Learn audit found three icons for Dashboard and one icon with three meanings. D1 and D11 no longer mention a theme button in the top bar or a bottom tab bar (app-shell decisions 11 and 14); D1's page tabs are sidebar items.
+- **2026-12-21:** D10 (owner): tours follow [../structure/tours.md](../structure/tours.md): a welcome, a setup checklist per user, and one spotlight and card in every app ("Step n of N", Skip tour, Back, Next / Done), one motion set with reduced motion, focus into the card and back, Esc that yields to a page dialog, the arrow keys, and `--z-tour`. After the People / Pay / Learn tour audit found three different cards and no focus handling. People, Pay and Learn fixed; the tabbed catalog and People's setup checklist are still to do.
