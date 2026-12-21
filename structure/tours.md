@@ -134,7 +134,7 @@ Industry practice (Appcues, Pendo, Userpilot; the WAI-ARIA dialog pattern; NN/g 
 | Welcome | Test Drive only | Test Drive (Quick guide) | ✅ every portal |
 | Setup checklist on the dashboard | ✅ Home's "Set up FBS People" card (`screens/home/setup-panel.tsx`; steps by real records in `App\Support\SetupSteps`, hidden per user in `users.setup_hidden_at`; Go spotlights the page's actions, `kit3/tour/setup-go.ts`) | ✅ "Set up FBS Pay" card | ✅ floating checklist |
 | Page tour on every page | ✅ | ❌ to do (Help asks Lumi) | Portal guides only |
-| Tabbed catalog | ✅ Help › All tours (`kit3/tour/tour-catalog.tsx`): This page, Getting started, By hub (a page opened with `?tour=1` starts its tour) | ❌ to do | ❌ to do |
+| Tabbed catalog | ✅ Help › All tours (`kit3/tour/tour-catalog.tsx`): This page, Getting started, By hub (a page opened with `?tour=1` starts its tour) | ✅ Test Drive Help › All tours (`ops/demo/TourCatalog.tsx`): This page (its tip, where the role tour visits it), Getting started (the role tour, Quick guide, Set up FBS Pay), By role (another role's demo opens and its tour starts) | ✅ Help › All tours (`components/onboarding/TourCatalog.tsx`): This page (the guide's steps on it), Getting started (welcome, the guide with Resume, the checklist), By section (every step with Go) |
 
 **Decided:** the plain 55% dim (65% dark) in every app, owner 2026-12-21; Learn's frosted blur is gone.
 
