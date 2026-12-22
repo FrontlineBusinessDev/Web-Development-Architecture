@@ -1229,12 +1229,14 @@ Add new rules at the end with the next number (see [Adding a rule](#adding-a-rul
         - every file field is the shared drop zone (`components/kit3/upload/drop-zone.tsx`, through `FilePick` or `UploadField`); the import sheet uses it with the re-import field list and the date order (`screens/company/import-overwrite.tsx`, `App\People\ImportRow`)
         - imports run inside the request: `Company\ImportController@store` saves all good rows in one transaction as an `ImportBatch` (`app_import_batches`), which can be undone within `ImportBatch::UNDO_HOURS`
         - exports stream inside the request (`App\Support\Csv::download`, `ListQuery::csv`)
-        - toasts are sonner through `resources/js/lib/toast.ts`, which has no progress toast
-        - so a refresh or a dropped connection loses an import or export in progress
+        - the progress toast is `components/kit3/progress-toast.tsx`, fed by `job-toaster.tsx` (the look is in `structure/design-system.md` "Progress toast")
     - **To meet this rule:**
         1. Add status, total, done and checkpoint columns to `app_import_batches`, or one shared jobs table for imports and exports, and run both as queued jobs in chunks (rule 33).
         2. Add a progress toast to `lib/toast.ts` and a hook that loads the person's running jobs on every page.
         3. Write finished exports to Spaces under the tenant's prefix and hand them out as signed links (rule 10).
+- **The other apps (2026-12-22, the same progress toast):**
+    - **FBS Learn:** Settings › Manage Data imports and exports are server jobs (`data_transfers`, `RunImportTransfer`, `RunExportTransfer`, on the `files` queue); `components/settings/TransferTray.tsx` shows them as progress toasts, with Cancel, Minimize and Download or View result. No pause or resume yet.
+    - **FBS Pay:** the employee, biometrics and service charge collection imports run in the background when the screen sends `background: true` (`App\Imports\Background` keeps the request encrypted on an `ImportRun`, `App\Jobs\RunImport` replays the same controller action on the `heavy` connection, `ImportProgress` counts the rows in the cache); `GET api/imports` and `POST api/imports/{run}/cancel` feed `ops/components/ui/ImportToaster.tsx`. A file is at most 500 rows and saved all or nothing in one transaction, so Cancel rolls everything back and there is no pause or resume. Exports are built in the browser and need no job.
 - **Check:**
     - Start a 5,000-row import and refresh the page: the toast comes back at the same percent and keeps going.
     - Minimize the toast to the pill, refresh the page: it stays minimized with the percent still moving. Maximize it: it shows the counts, Cancel and the result again. When the job finishes while minimized, it opens by itself.

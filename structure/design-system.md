@@ -132,6 +132,19 @@ One toast for every FBS app (owner 2026-12-21: FBS People's toast, plus FBS Lear
 - **Where:** bottom right, at most 3 showing (the rest stack behind and open on hover); on a phone, above the tab bar. While Lumi's panel is open, top centre ([lumi.md](lumi.md)). Above every other layer (`--z-toast`).
 - **Reduced motion:** under `prefers-reduced-motion: reduce`, no icon pop and no time-left line; sonner itself drops the slide and fade (it appears in place), and the toast still closes on time.
 - **Long jobs:** imports and exports use the progress toast instead (rule 40).
+
+## Progress toast
+
+One progress toast for every FBS app (owner 2026-12-22: FBS People's, brought to FBS Learn and FBS Pay). It is a sonner `toast.custom`, one per import or export, keyed by the job's id so each update replaces it in place.
+
+- **Card:** 360 px wide (never wider than the screen less 2 rem), radius 12 px, the card colour with its border and a large shadow, 12 px padding. The name semibold 13.5 px ("Importing employees.csv"), the counts under it in 12.5 px muted ("1,240 of 3,000 · 12 errors", "Checking 240 of 500"), then a 6 px bar on the muted track with the percent beside it (`role="progressbar"`).
+- **Bar tone:** running in the app's accent (People crimson, Learn the school's brand, Pay its primary), done in the ok green, paused or offline in the warning tone, failed in the danger tone. With no honest percent yet (waiting for the worker) the bar pulses at a third and the percent reads "…".
+- **Buttons, top right:** Cancel (secondary) while running, Resume (primary) while paused or failed, the result (primary: Download for an export, View results for an import) when done, and Minimize (a ghost chevron) always.
+- **Minimized:** a 260 px pill with the name and the bar, and Maximize. It remembers being minimized across a refresh and other tabs, and opens by itself when the job finishes.
+- **How long:** never closes on its own while the job runs; done stays 8 s and can be closed. A job that fails or that the server refuses ends as an error toast (above) with the reason; a cancelled one just goes.
+- **Notes under the bar:** paused ("Paused. Resume to carry on from where it stopped."), offline ("Offline. It keeps running on the server."), failed ("It stopped. Nothing is lost; resume to try again.").
+- **Where:** the toasts' corner and stack (above). On every page of the signed-in app: on load it asks the server for the person's jobs, so a refresh or another tab brings each back at its current count.
+- **In each app:** People `components/kit3/progress-toast.tsx` + `job-toaster.tsx`; Learn `components/ProgressToast.tsx` + `components/settings/TransferTray.tsx` (Manage Data's transfers); Pay `ops/components/ui/ProgressToast.tsx` + `ImportToaster.tsx` (`api/imports`).
 - **Server flash:** an Inertia flash message (`success`, `error`, `info`) shows as the same toast.
 
 ## Lists, stats and charts
