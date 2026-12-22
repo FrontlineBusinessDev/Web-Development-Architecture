@@ -316,7 +316,7 @@ Behaviour worth knowing:
 4. **`Http::fake` keeps the first answer** for a URL; a second fake in the same test is ignored. Swap in a fresh client between steps (`Http::swap(new Factory)`).
 5. **`Http::preventStrayRequests()` breaks Inertia SSR's local health call.** Give tests a default fake for the provider's endpoints instead.
 6. **SQLite cannot drop a column that has a unique index**; drop the index first (matters for rollbacks in local development).
-7. **Do not send an event to another system if its contract rejects the value.** Here the FBS Suites hub only accepts `payment.provider` = `stripe|paymongo|manual`, so Xendit payments are not reported to it until the contract adds `xendit` (update the shared architecture repo first).
+7. **Do not send an event to another system if its contract rejects the value.** The FBS Suites hub's `payment.provider` is `stripe|paymongo|xendit|manual` (`xendit` since 2026-12-08), so Xendit payments are reported as `subscription.paid` with provider `xendit` and the Xendit payment id as `reference`: renewals and first payments (`recordPayment`) and one-off charges for upgrades and add-ons (`chargeNow`); a quiet catch-up copy sends nothing. Check the contract before adding a new provider.
 8. **Pesos vs centavos**: Stripe and your database use integers, Xendit uses decimals. Convert in one function.
 9. **A refund is not settled when it is approved** (Xendit answers `PENDING`). Handle the later failure.
 10. **The modal bug**: a page that stays mounted does not re-run `useState` initial values. Watch props with an effect.
