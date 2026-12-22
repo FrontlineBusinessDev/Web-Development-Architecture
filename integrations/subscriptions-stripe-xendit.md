@@ -169,9 +169,10 @@ Only advance `current_period_end` once per charge: skip it when the invoice for 
 
 ### 7.3 Failed payments (the ladder)
 - Provider retries on its own schedule (Stripe "smart retries"; Xendit retry settings above).
-- First failure: set `payment_failed_at`, tell the admins **once**.
-- A daily job: failed for 7 days → read-only; 14 days → suspended; a paid invoice lifts the lock. Staff-set locks are never claimed by the job.
-- Xendit with `failed_cycle_action = STOP`: when retries run out the plan goes inactive (`recurring.plan.inactivated`) and the account ends (7.8).
+- First failure: set `payment_failed_at`, tell the admins **once**. A due date that passes with nothing paid counts as the failure even when no failure event came (ask the provider first: a paid renewal whose webhook was missed moves the period ahead instead).
+- An hourly job: unpaid → read-only the same day (everyone still signs in, view only); 30 days → suspended (only the person who pays signs in, to Billing only); a paid invoice lifts the lock. Staff-set locks are never claimed by the job.
+- A failed renewal shows on the client's Invoices as a "Payment failed" line (amount, due date, nothing charged); a paid retry turns that line paid; when the provider gives up it becomes "Not paid" (`uncollectible`).
+- **Retries running out is not a cancellation** (both providers alike): Xendit with `failed_cycle_action = STOP` closes the plan (`recurring.plan.inactivated`), Stripe ends the subscription (`customer.subscription.deleted`, `cancellation_details.reason = payment_failed`). While `payment_failed_at` is set, drop only the provider's plan / subscription id, keep the plan, the data and the ladder, and let the owner pay through a fresh checkout, which lifts the lock. The hourly job also asks the provider about every unpaid account's plan, so an end whose webhook never came is let go the same way. Refuse to change or charge an ended plan before calling the provider.
 
 ### 7.4 Changing plan or interval
 Follow section 4. Validate first (more users than the lower plan includes → refuse), then for Xendit: the one-off payment (upgrades only), then the provider call that sets what the **renewal** charges, then local state (`plan` now for an upgrade, `pending_*` for a scheduled change) and a `PlanChange` row. The renewal's plan and interval are `pending ?? current`; use that one helper for the plan amount, the payment method change and "next invoice".
@@ -196,7 +197,7 @@ Add: access now. Xendit: take the prorated price as a one-off payment (nothing i
 - **Xendit**: create a **replacement plan** with the same price and renewal date, **no method** and no immediate charge; Xendit answers `REQUIRES_ACTION` with a linking page (Verified). Store it as `xendit_replacing_plan_id`. When it turns `ACTIVE` (the client returns to `/billing?method=updated`, or the `recurring.plan.activated` webhook for that id) it takes over and the old plan is closed, with the same undo-on-failure rule as 7.4. Close an abandoned replacement before starting another.
 
 ### 7.8 Ending a plan
-Set `cancelled_at`; the account goes through the same "cancelled" state staff use (data kept for a purge window). **Ignore** "inactivated" events that your own code caused: an unpaid checkout plan you closed (`pending` set), a cancellation you made (`cancel_at_period_end` set), a plan you replaced (the id no longer matches).
+A cancellation (the client's, or the provider ending a plan with nothing unpaid). An unpaid plan the provider ended after its retries is not one: see 7.3. Set `cancelled_at`; the account goes through the same "cancelled" state staff use (data kept for a purge window). **Ignore** "inactivated" events that your own code caused: an unpaid checkout plan you closed (`pending` set), a cancellation you made (`cancel_at_period_end` set), a plan you replaced (the id no longer matches).
 
 ### 7.9 Invoices and the "upcoming charge"
 - A real invoice exists **only when money was taken**: the webhook creates it, keyed by the provider's charge id.
