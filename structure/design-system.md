@@ -126,10 +126,11 @@ One toast for every FBS app (owner 2026-12-21: FBS People's toast, plus FBS Lear
 
 - **Library:** `sonner`, one `Toaster` per app, called through the app's one `toast` helper. An app that had its own toast API keeps it as a thin wrapper over that helper, so its screens don't change.
 - **Kinds:** `success` (label "Done"), `error` ("Error"), `warning` ("Warning"), `info` ("Info"), and a plain message with no icon or label. The label is small, uppercase, above the title, so the kind never rests on colour alone.
-- **Look:** a card (radius 14 px, 12 × 14 px padding, soft shadow) on the popover colour; a 30 px icon square tinted in the kind's tone (ok, danger, warn, info; green is only success); the title semibold; an optional description under it; an action button (such as Undo) in the app's primary button colour (People: ink).
+- **Look:** a card (radius 14 px, 12 × 14 px padding, soft shadow) on the popover colour; a 30 px icon square tinted in the kind's tone (ok, danger, warn, info; green is only success); the title semibold; an optional description under it in the muted text colour (`--muted-foreground` or the app's equal, never sonner's own per-theme grey); an action button (such as Undo) in the app's primary button colour (People: ink).
 - **Close:** every toast has an X at the top right.
 - **How long:** success, info and plain 4 s; warning and any toast with an action 8 s (time to press Undo, rule 44); **an error stays until it is closed**, since it says what to fix. A 2 px line in the tone shows the time left and pauses on hover; an error has none.
 - **Where:** bottom right, at most 3 showing (the rest stack behind and open on hover); on a phone, above the tab bar. While Lumi's panel is open, top centre ([lumi.md](lumi.md)). Above every other layer (`--z-toast`).
+- **Reduced motion:** under `prefers-reduced-motion: reduce`, no icon pop and no time-left line; sonner itself drops the slide and fade (it appears in place), and the toast still closes on time.
 - **Long jobs:** imports and exports use the progress toast instead (rule 40).
 - **Server flash:** an Inertia flash message (`success`, `error`, `info`) shows as the same toast.
 
